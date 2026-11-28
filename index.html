@@ -140,7 +140,7 @@
     <p class="intro-lead"><strong>Hermit is your persistent, embodied creative companion: a partner in the work of imagining, building, exploring, and improving digital experiences.</strong> Hermit is designed to stay with a developer across the environments they use, learning what each environment makes possible without taking ownership of it.</p>
     <p>Think of Hermit as a hermit crab: the companion brings its identity, planning, and way of working, while each host provides the shell it inhabits. A shell might be a desktop application, browser, server, developer workspace, or the Workshop itself. The host supplies the context, tools, identity, lifecycle, and rules of that place.</p>
     <p class="intro-note"><strong>The Workshop is now enterable.</strong> <a href="./experience.html">Enter the inhabited Workshop →</a> — meet Hermit in a persistent room rather than starting with the documentation page.</p>
-  <nav class="hero-links" aria-label="Experience navigation"><a href="#what-is-hermit">What Hermit is</a><a href="#hermit-playground">Meet Hermit in action</a><a href="#neural-lesson">Explore the neural lesson</a><a href="./docs/ROADMAP.md">Domain roadmap</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Hermit/tree/development">Source and tests</a></nav>
+  <nav class="hero-links" aria-label="Experience navigation"><a href="#what-is-hermit">What Hermit is</a><a href="#hermit-playground">Meet Hermit in action</a><a href="#portable-builds">Portable bot builds</a><a href="#neural-lesson">Explore the neural lesson</a><a href="./docs/ROADMAP.md">Domain roadmap</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Hermit/tree/development">Source and tests</a></nav>
   </header>
 
   <section id="hermit-meet" class="hermit-meet" data-state="idle" aria-labelledby="hermit-meet-title">
@@ -355,7 +355,44 @@
     <p class="domain-status target"><strong>Next integration boundary:</strong> versioned world-state and affordance contracts, then narrow Gestures/Physics adapters. Neural motion proposals, MicroBundle construction choreography, persistent memory and real host shells are not implemented by this page.</p>
   </section>
 
-  <section id="neural-lesson" class="panel" aria-labelledby="neural-lesson-title">
+    <section id="portable-builds" class="panel" aria-labelledby="portable-builds-title">
+    <div class="eyebrow">Next system · Builds that travel</div>
+    <h2 id="portable-builds-title">One authored build. Multiple bot runtimes.</h2>
+    <p>Hermit is being shaped to author and validate builds that other bots can consume. The portable layer describes intent and requirements; each target adapter translates that intent into its own native configuration, and each bot keeps control of its runtime, safety rules, and authoritative outcomes.</p>
+    <div class="domain-map">
+      <article class="domain-lane">
+        <h3>1. Author portable intent</h3>
+        <ol>
+          <li><strong>Human author</strong> chooses goals, priorities, constraints, and bounded conditions.</li>
+          <li><strong>Hermit Studio</strong> composes a versioned, data-only build and explains its trade-offs.</li>
+          <li><strong>Build contract</strong> preserves intent without embedding executable code or assuming one bot's action model.</li>
+        </ol>
+        <p><a href="./schemas/portable-bot-intent.schema.json">Inspect the Draft 2020-12 intent schema</a> · <a href="./docs/PORTABLE_BOT_BUILDS.md">Read the portable-build contract</a></p>
+      </article>
+      <article class="domain-lane">
+        <h3>2. Negotiate with a target adapter</h3>
+        <ol>
+          <li><strong>Target manifest</strong> declares the bot's real capabilities, versions, parameters, and constraints.</li>
+          <li><strong>Adapter</strong> resolves every requested construct against that exact manifest.</li>
+          <li><strong>Compatibility result</strong> explains unsupported, stale, missing, or conflicting requirements instead of silently substituting behavior.</li>
+        </ol>
+        <p class="domain-status">The adapter is target-specific. Hermit does not invent a universal bot command vocabulary.</p>
+      </article>
+      <article class="domain-lane">
+        <h3>3. Execute inside the bot</h3>
+        <ol>
+          <li><strong>Host</strong> supplies identity, permissions, and explicit authorization.</li>
+          <li><strong>Bot runtime</strong> revalidates the immutable build and authorization at its own boundary.</li>
+          <li><strong>Bot and host</strong> retain execution safety, match lifecycle, and authoritative evidence.</li>
+        </ol>
+        <p class="domain-status">A build result is evidence for human review—not permission to auto-promote or release it.</p>
+      </article>
+    </div>
+    <p class="domain-status target"><strong>Proof status:</strong> the architecture contract and structural intent-schema draft exist. SingularityBot is the intended first consumer; a second independent runtime must consume overlapping intent before portability is proven. The package builder, runtime validator, target adapters, and multi-bot execution are not implemented yet. This section explains the design boundary; it is not presented as a live multi-bot demo.</p>
+    <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/12">Follow the multi-bot build milestone</a></p>
+  </section>
+
+<section id="neural-lesson" class="panel" aria-labelledby="neural-lesson-title">
     <div class="eyebrow">Learning module · Computation made visible</div>
     <h2 id="neural-lesson-title">2. A neural network you can follow</h2>
     <h3>Choose the inputs</h3>

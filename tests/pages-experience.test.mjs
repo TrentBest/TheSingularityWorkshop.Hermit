@@ -345,3 +345,15 @@ test("Pages publishes the portable bot intent schema at its declared public path
   assert.equal(portableIntentSchema.$schema, "https://json-schema.org/draft/2020-12/schema");
   assert.equal(portableIntentSchema.properties.schema.const, "hermit.portable-bot-intent");
 });
+
+
+test("Pages explains the portable multi-bot build boundary without overstating implementation", () => {
+  assert.match(page, /href="#portable-builds">Portable bot builds/);
+  assert.match(page, /id="portable-builds"/);
+  assert.match(page, /One authored build\. Multiple bot runtimes\./);
+  assert.match(page, /href="\.\/schemas\/portable-bot-intent\.schema\.json"/);
+  assert.match(page, /href="\.\/docs\/PORTABLE_BOT_BUILDS\.md"/);
+  assert.match(page, /SingularityBot is the intended first consumer/);
+  assert.match(page, /second independent runtime must consume overlapping intent/);
+  assert.match(page, /package builder, runtime validator, target adapters, and multi-bot execution are not implemented yet/);
+});

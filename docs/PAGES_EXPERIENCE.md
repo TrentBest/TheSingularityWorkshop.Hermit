@@ -60,6 +60,12 @@ The fixture grammar understands a small set of requests such as `inspect the gla
 
 The playground uses local fixture objects and deterministic adapters. It does not invoke a live model, connect to the user's computer, control a physical device, use GPU motion inference, or establish that Gestures/Physics integration is complete. The environment host supplies the policy decision; a model proposal would not grant authority.
 
+## Portable bot-build learning surface
+
+The home page includes a design-level introduction to Hermit's portable bot-build direction. It separates human-authored, versioned intent from target adapter negotiation and bot-owned execution. Visitors can inspect the [Draft 2020-12 intent schema](../schemas/portable-bot-intent.schema.json) and the [portable-build contract](PORTABLE_BOT_BUILDS.md).
+
+This is intentionally labeled as a design boundary, not a live multi-bot demonstration. The architecture contract and structural schema draft exist; the package builder, runtime validator, target adapters, and multi-bot execution remain unimplemented. SingularityBot is the intended first consumer, and a second independent runtime is required before portability can be claimed.
+
 ## Pages build and deployment
 
 The workflow follows the GUI showcase's artifact pattern:
