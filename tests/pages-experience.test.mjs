@@ -215,10 +215,10 @@ test("Workshop scene focus updates bounded session context and Hermit's response
 test("host scene observations are versioned, provenance-checked, allowlisted, and revision-monotonic", () => {
   assert.match(experience, /hermit-host-observation\.js/);
   assert.match(sceneObservationSource, /hermit\.scene-observation\.v1/);
-  assert.match(hostObservation, /value\.source !== "host"/);
-  assert.match(hostObservation, /value\.revision <= latestRevision/);
-  assert.match(hostObservation, /acceptedKinds/);
-  assert.match(hostObservation, /allowedEntities/);
+  assert.match(sceneObservationSource, /value\.source !== "host"/);
+  assert.match(sceneObservationSource, /value\.revision <= latestRevision/);
+  assert.match(sceneObservationSource, /acceptedKinds/);
+  assert.match(sceneObservationSource, /allowedEntities/);
   assert.match(hostObservation, /hermit:host-observation-accepted/);
   assert.match(hostObservation, /hermit:host-observation-rejected/);
   assert.match(world, /hermit:host-observation-accepted/);
