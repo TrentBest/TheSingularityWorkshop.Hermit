@@ -18,6 +18,8 @@ const surpsRoleContext = await readFile(new URL("../src/surps-role-context.js", 
 const roleProfiles = JSON.parse(await readFile(new URL("../assets/embassy-reception-role-profiles.json", import.meta.url), "utf8"));
 const sessionFixture = JSON.parse(await readFile(new URL("../assets/embassy-reception-session.fixture.json", import.meta.url), "utf8"));
 const roadmap = await readFile(new URL("../docs/ROADMAP.md", import.meta.url), "utf8");
+const pagesWorkflow = await readFile(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+const portableIntentSchema = JSON.parse(await readFile(new URL("../schemas/portable-bot-intent.schema.json", import.meta.url), "utf8"));
 const surpsIntegration = await readFile(new URL("../docs/SURPS_INTEGRATION.md", import.meta.url), "utf8");
 
 test("Hermit documentation uses the renamed FSM_Execution domain consistently", () => {
@@ -329,4 +331,16 @@ test("embodiment adapter submits only validated requests and distinguishes host 
   assert.deepEqual(await submitFailure.express(request), {
     status: "failed", stage: "submit-expression", rigId: "avatar-rig"
   });
+});
+
+
+test("Pages publishes the portable bot intent schema at its declared public path", () => {
+  assert.match(pagesWorkflow, /cp -R schemas _site\/schemas/);
+  assert.match(pagesWorkflow, /test -s _site\/schemas\/portable-bot-intent\.schema\.json/);
+  assert.equal(
+    portableIntentSchema.$id,
+    "https://thesingularityworkshop.github.io/TheSingularityWorkshop.Hermit/schemas/portable-bot-intent.schema.json"
+  );
+  assert.equal(portableIntentSchema.$schema, "https://json-schema.org/draft/2020-12/schema");
+  assert.equal(portableIntentSchema.properties.schema.const, "hermit.portable-bot-intent");
 });
