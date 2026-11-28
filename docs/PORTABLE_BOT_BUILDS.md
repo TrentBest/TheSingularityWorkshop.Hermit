@@ -87,7 +87,7 @@ Every executable meaning must resolve to a capability registered by the target a
 }
 ```
 
-The machine-readable shape is now captured in [`schemas/portable-bot-intent.schema.json`](../schemas/portable-bot-intent.schema.json) using JSON Schema Draft 2020-12. It is a draft 0.1.0 structural contract only: it does not prove that capability IDs exist, that goal references resolve, that a target supports the predicates, or that any package is compatible or executable. The example capability IDs remain illustrative. The schema deliberately restricts predicates to one bounded field/operator/value comparison and rejects unknown fields; arbitrary expressions, scripts, templates, reflection, and code are forbidden. Schema conformance fixtures and a runtime validator remain open work.
+The machine-readable shape is captured in [`schemas/portable-bot-intent.schema.json`](../schemas/portable-bot-intent.schema.json) using JSON Schema Draft 2020-12. A deterministic, contract-specific validator now checks the supported 0.1.0 field shapes and limits, rejects unknown fields and unsupported operators, enforces scalar-versus-membership and numeric-comparison value rules, detects duplicate goal/branch IDs, and resolves branch goal references. Positive and negative fixtures exercise those rules. This is not a general JSON Schema Draft 2020-12 validator, and no claim of full JSON Schema conformance is made. It does not prove that capability IDs exist, that a target supports the predicates, or that any package is compatible or executable. The example capability IDs remain illustrative. Arbitrary expressions, scripts, templates, reflection, and code are forbidden.
 
 ## 4. Target capability manifest
 
@@ -179,7 +179,7 @@ This contract does not define:
 ## 11. Implementation sequence and proof gates
 
 1. Review this vocabulary against actual Hermit and target-bot conventions; freeze no field merely because it appears in this draft.
-2. Define a machine-readable schema and bounded predicate grammar with positive and negative fixtures.
+2. Define a machine-readable schema and bounded predicate grammar with positive and negative fixtures. A contract-specific validator and cross-field fixtures now cover the draft 0.1.0 intent subset; full JSON Schema validator conformance is not claimed.
 3. Define the manifest and adapter contract using a real target-owned catalog, not invented capability IDs.
 4. Add deterministic negotiation diagnostics and adversarial tests for unknown, stale, missing, conflicting, tampered and unauthorized inputs.
 5. Implement SingularityBot as the first adapter only after its canonical composition/configuration contract is available.

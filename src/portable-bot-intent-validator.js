@@ -1,6 +1,5 @@
 const ROOT_FIELDS = new Set(["schema", "version", "intentId", "goals", "constraints", "branches", "fallback", "rationale"]);
 const GOAL_FIELDS = new Set(["id", "capability", "capabilityVersion", "parameters", "priority"]);
-const CONSTRAINT_FIELDS = new Set(["kind", "name", "maximum", "capability"]);
 const BRANCH_FIELDS = new Set(["id", "when", "goals"]);
 const PREDICATE_FIELDS = new Set(["field", "operator", "value"]);
 const FALLBACK_FIELDS = new Set(["behavior", "reason"]);
@@ -84,7 +83,12 @@ export function validatePortableBotIntent(value) {
           add("invalid-constraint", path, "Constraint must be an object.");
           return;
         }
-        checkFields(constraint, CONSTRAINT_FIELDS, path);
+        const allowedConstraintFields = constraint.kind === "budget"
+          ? new Set(["kind", "name", "maximum"])
+          : constraint.kind === "prohibit"
+            ? new Set(["kind", "capability"])
+            : new Set(["kind"]);
+        checkFields(constraint, allowedConstraintFields, path);
         if (constraint.kind === "budget") {
           required(constraint, ["kind", "name", "maximum"], path);
           if (own(constraint, "name")) boundedString(constraint.name, `${path}.name`, 1, 128, IDENTIFIER);
