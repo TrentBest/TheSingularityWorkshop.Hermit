@@ -154,7 +154,7 @@ export function validatePortableBotIntent(value) {
             branch.goals.forEach((goalId, goalIndex) => {
               const goalPath = `${path}.goals[${goalIndex}]`;
               if (!boundedString(goalId, goalPath, 1, 128, IDENTIFIER)) return;
-              if (goalIds.size && !goalIds.has(goalId)) add("unknown-goal-reference", goalPath, "Branch references a goal ID that is not declared.");
+              if (!goalIds.has(goalId)) add("unknown-goal-reference", goalPath, "Branch references a goal ID that is not declared.");
             });
           }
         }
