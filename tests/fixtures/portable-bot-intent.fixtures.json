@@ -1,0 +1,224 @@
+{
+  "valid": [
+    {
+      "name": "minimal-goal",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:opening:minimal",
+        "goals": [
+          {
+            "id": "economy-opening",
+            "capability": "bot.strategy.economy-posture",
+            "capabilityVersion": "1.0",
+            "parameters": { "posture": "measured" },
+            "priority": 100
+          }
+        ]
+      }
+    },
+    {
+      "name": "membership-predicate-and-branch-reference",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:opening:branch",
+        "goals": [
+          {
+            "id": "scout",
+            "capability": "bot.strategy.scouting-policy",
+            "capabilityVersion": "1.0",
+            "parameters": {},
+            "priority": 70
+          }
+        ],
+        "branches": [
+          {
+            "id": "terran-matchup",
+            "when": {
+              "field": "match.opponentRace",
+              "operator": "in",
+              "value": ["terran", "random"]
+            },
+            "goals": ["scout"]
+          }
+        ],
+        "fallback": { "behavior": "reject", "reason": "No declared branch matched." }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "unknown-root-field",
+      "code": "unknown-field",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:invalid:unknown",
+        "goals": [
+          {
+            "id": "scout",
+            "capability": "bot.strategy.scouting-policy",
+            "capabilityVersion": "1.0",
+            "parameters": {},
+            "priority": 70
+          }
+        ],
+        "executeScript": "not allowed"
+      }
+    },
+    {
+      "name": "duplicate-goal-id",
+      "code": "duplicate-goal-id",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:invalid:duplicate",
+        "goals": [
+          {
+            "id": "same",
+            "capability": "bot.strategy.scouting-policy",
+            "capabilityVersion": "1.0",
+            "parameters": {},
+            "priority": 70
+          },
+          {
+            "id": "same",
+            "capability": "bot.strategy.economy-posture",
+            "capabilityVersion": "1.0",
+            "parameters": {},
+            "priority": 80
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown-branch-goal-reference",
+      "code": "unknown-goal-reference",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:invalid:reference",
+        "goals": [
+          {
+            "id": "scout",
+            "capability": "bot.strategy.scouting-policy",
+            "capabilityVersion": "1.0",
+            "parameters": {},
+            "priority": 70
+          }
+        ],
+        "branches": [
+          {
+            "id": "branch-a",
+            "when": { "field": "match.opponentRace", "operator": "equals", "value": "terran" },
+            "goals": ["missing-goal"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "unsupported-predicate-operator",
+      "code": "unsupported-operator",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:invalid:operator",
+        "goals": [
+          {
+            "id": "scout",
+            "capability": "bot.strategy.scouting-policy",
+            "capabilityVersion": "1.0",
+            "parameters": {},
+            "priority": 70
+          }
+        ],
+        "branches": [
+          {
+            "id": "branch-a",
+            "when": { "field": "match.opponentRace", "operator": "matchesRegex", "value": "terran" },
+            "goals": ["scout"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ordered-comparison-requires-number",
+      "code": "invalid-comparison-value",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:invalid:comparison",
+        "goals": [
+          {
+            "id": "scout",
+            "capability": "bot.strategy.scouting-policy",
+            "capabilityVersion": "1.0",
+            "parameters": {},
+            "priority": 70
+          }
+        ],
+        "branches": [
+          {
+            "id": "branch-a",
+            "when": { "field": "economy.minerals", "operator": "greaterThan", "value": "100" },
+            "goals": ["scout"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "membership-requires-array",
+      "code": "invalid-membership-value",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:invalid:membership",
+        "goals": [
+          {
+            "id": "scout",
+            "capability": "bot.strategy.scouting-policy",
+            "capabilityVersion": "1.0",
+            "parameters": {},
+            "priority": 70
+          }
+        ],
+        "branches": [
+          {
+            "id": "branch-a",
+            "when": { "field": "match.opponentRace", "operator": "in", "value": "terran" },
+            "goals": ["scout"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "fallback-must-reject",
+      "code": "unsafe-fallback",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:invalid:fallback",
+        "goals": [
+          {
+            "id": "scout",
+            "capability": "bot.strategy.scouting-policy",
+            "capabilityVersion": "1.0",
+            "parameters": {},
+            "priority": 70
+          }
+        ],
+        "fallback": { "behavior": "continue-anyway", "reason": "unsafe" }
+      }
+    },
+    {
+      "name": "missing-required-goals",
+      "code": "required",
+      "intent": {
+        "schema": "hermit.portable-bot-intent",
+        "version": "0.1.0",
+        "intentId": "urn:example:invalid:no-goals"
+      }
+    }
+  ]
+}
