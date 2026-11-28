@@ -69,7 +69,7 @@ This roadmap distinguishes the domain vision from current executable evidence.
 ## Portable bot-build ecosystem
 
 - [x] Establish the cross-bot build-system architecture and ownership boundaries in [Hermit #12](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/12).
-- [ ] Define the smallest useful platform-neutral, versioned, data-only bot-build intent schema and its explicit non-goals.
+- [x] Draft the smallest useful platform-neutral, versioned, data-only bot-build intent vocabulary and explicit non-goals ([contract draft](PORTABLE_BOT_BUILDS.md)); machine-readable schema and conformance tests remain open.
 - [ ] Define machine-readable bot capability manifests, adapter contracts, supported contract versions, and version negotiation.
 - [ ] Implement deterministic, fail-closed compatibility diagnostics; unsupported semantics must never be silently dropped or improvised.
 - [ ] Define immutable package identity/revisions, integrity, dependencies, provenance, and host-attested approval as separate records.
