@@ -66,6 +66,18 @@ This roadmap distinguishes the domain vision from current executable evidence.
 - [ ] Tie Mini/Titan construction manifestations to idempotent microbundle task events and measured representation budgets.
 - [ ] Evaluate an Oracle retrieval prototype against held-out Workshop API/contract questions; preserve provenance and explicit uncertainty.
 
+## Portable bot-build ecosystem
+
+- [x] Establish the cross-bot build-system architecture and ownership boundaries in [Hermit #12](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/12).
+- [ ] Define the smallest useful platform-neutral, versioned, data-only bot-build intent schema and its explicit non-goals.
+- [ ] Define machine-readable bot capability manifests, adapter contracts, supported contract versions, and version negotiation.
+- [ ] Implement deterministic, fail-closed compatibility diagnostics; unsupported semantics must never be silently dropped or improvised.
+- [ ] Define immutable package identity/revisions, integrity, dependencies, provenance, and host-attested approval as separate records.
+- [ ] Add adversarial contract tests for unknown capabilities, unsupported constructs, stale adapters/bot builds, missing dependencies, conflicts, tampering, and unauthorized execution.
+- [ ] Complete SingularityBot as the first end-to-end consumer by adapting its canonical tactic catalog and native validation; do not duplicate executable definitions in Hermit.
+- [ ] Prove portability with a second independent bot/runtime and shared intent over explicitly overlapping capabilities.
+- [ ] Compare builds through target-owned authoritative evidence and repeatable experiments; keep outcome evidence separate from authorization and promotion.
+
 ## StarCraft strategic player
 - [x] Define Hermit's role as strategic player/commander over SingularityBot's existing runtime, with controller composition as the control surface ([architecture](STARCRAFT_STRATEGIC_PLAYER.md); not a live integration).
 - [x] Record cross-repository implementation scope, ownership, player-observation fairness, proposal lifecycle, and acceptance gates in [Hermit #10](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/10).
