@@ -7,6 +7,7 @@ const experience = await readFile(new URL("../experience.html", import.meta.url)
 const world = await readFile(new URL("../assets/hermit-world.js", import.meta.url), "utf8");
 const hostObservation = await readFile(new URL("../assets/hermit-host-observation.js", import.meta.url), "utf8");
 const sceneObservation = await import("../src/hermit-scene-observation.js");
+const sceneObservationSource = await readFile(new URL("../src/hermit-scene-observation.js", import.meta.url), "utf8");
 const playground = await readFile(new URL("../assets/hermit-playground.js", import.meta.url), "utf8");
 const voice = await readFile(new URL("../assets/hermit-voice.js", import.meta.url), "utf8");
 const playgroundCore = await readFile(new URL("../src/hermit-playground.js", import.meta.url), "utf8");
