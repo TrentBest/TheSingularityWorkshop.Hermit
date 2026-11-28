@@ -87,7 +87,7 @@ Every executable meaning must resolve to a capability registered by the target a
 }
 ```
 
-This is a vocabulary example, not a JSON Schema, executable plan, or claim that any current bot exposes these capability IDs. The predicate grammar must be separately bounded and versioned; arbitrary expressions, scripts, templates, reflection, and code are forbidden.
+The machine-readable shape is now captured in [`schemas/portable-bot-intent.schema.json`](../schemas/portable-bot-intent.schema.json) using JSON Schema Draft 2020-12. It is a draft 0.1.0 structural contract only: it does not prove that capability IDs exist, that goal references resolve, that a target supports the predicates, or that any package is compatible or executable. The example capability IDs remain illustrative. The schema deliberately restricts predicates to one bounded field/operator/value comparison and rejects unknown fields; arbitrary expressions, scripts, templates, reflection, and code are forbidden. Schema conformance fixtures and a runtime validator remain open work.
 
 ## 4. Target capability manifest
 
