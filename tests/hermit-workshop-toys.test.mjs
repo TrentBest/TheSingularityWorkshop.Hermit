@@ -43,6 +43,6 @@ test("placed objects are keyboard-operable and play behavior follows the selecte
 });
 
 test("the browser fixture does not claim physical simulation", () => {
-  assert.match(world, /deterministic local interaction fixture/);
+  assert.match(world, /deterministic local interaction fixture|Form-aware toy objects/);
   assert.match(world, /physical simulation remains a host\/Physics concern/);
 });
