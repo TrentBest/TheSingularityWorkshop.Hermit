@@ -1,4 +1,4 @@
-import { HERMIT_RIGS, getRigToys } from "../src/hermit-rig-catalog.js";
+import { HERMIT_RIGS, getRigToys } from "../src/hermit-rig-catalog.js";\nimport { HERMIT_ENVIRONMENTS, getEnvironmentRigs, createEnvironmentDemonstration } from "../src/hermit-environment-catalog.js";
 import { createToyInteractionRequest } from "../src/hermit-toy-interaction.js";
 const $=id=>document.getElementById(id);
 const room=$("room"), speech=$("hermit-speech"), title=$("context-title"), detail=$("context-detail"), state=$("presence-state");
@@ -113,4 +113,40 @@ rigPicker.addEventListener("change",()=>{
   toyFeedback.textContent="Changed Hermit's form to "+HERMIT_RIGS[activeRig].label+". Previous form's toys were cleared from the room.";
   say("A new form! Let's see what toys suit this body.","Form changed · "+HERMIT_RIGS[activeRig].label);
 });
-renderRigOptions();renderToyShelf();
+rigPicker.replaceChildren();rigPicker.disabled=true;toyShelf.replaceChildren();environmentStage.hidden=true;
+
+
+// Environment-first experience: the visitor's world choice constrains forms and affordances.
+const environmentPicker=$("active-environment");
+const environmentDescription=$("environment-description");
+const environmentStage=$("environment-stage");
+const demoStatus=$("environment-demo-status");
+const demoStart=$("environment-demo-start"),demoNext=$("environment-demo-next"),demoReset=$("environment-demo-reset");
+let activeEnvironment=null,environmentDemo=null;
+function renderEnvironment(environmentId){
+  const environment=HERMIT_ENVIRONMENTS[environmentId];if(!environment)return;
+  activeEnvironment=environmentId;environmentDemo=createEnvironmentDemonstration(environmentId);
+  room.dataset.environment=environmentId;delete room.dataset.demoStep;
+  environmentDescription.textContent=environment.description;
+  environmentStage.replaceChildren();environmentStage.hidden=false;
+  for(const item of environment.objects){const element=document.createElement("div");element.className="environment-object";element.dataset.object=item.id;element.dataset.role=item.role;const glyph=document.createElement("span");glyph.className="glyph";glyph.setAttribute("aria-hidden","true");glyph.textContent=item.glyph;const label=document.createElement("small");label.textContent=item.label;element.append(glyph,label);environmentStage.append(element);}
+  rigPicker.replaceChildren();for(const rig of getEnvironmentRigs(environmentId)){const option=document.createElement("option");option.value=rig.id;option.textContent=rig.label;rigPicker.append(option);}
+  rigPicker.disabled=false;rigPicker.value=environment.defaultRig;activeRig=environment.defaultRig;renderToyShelf();
+  for(const button of [demoStart,demoNext,demoReset])button.disabled=false;
+  demoStatus.textContent="Environment ready. Choose Hermit's form, then start the authored scene demonstration.";
+  title.textContent=environment.name;detail.textContent=environment.description;
+  say("A new place! Let me look around and learn what belongs here.","Environment · "+environment.name);
+  demoNext.disabled=true;demoReset.disabled=true;
+}
+function presentDemoState(result){
+  if(result.status==="ready"){demoStatus.textContent="Ready to begin.";room.removeAttribute("data-demo-step");demoNext.disabled=true;demoReset.disabled=true;return;}
+  if(result.status==="complete"){demoStatus.textContent="Demonstration complete. Reset to explore the sequence again.";room.removeAttribute("data-demo-step");demoNext.disabled=true;demoReset.disabled=false;return;}
+  const step=result.step;room.dataset.demoStep=step.id;demoStatus.textContent=(result.index+1)+"/"+result.total+" · "+step.title+" — "+step.detail;
+  title.textContent=step.title;detail.textContent="Gesture intent: "+step.gesture+" · authored preview";
+  say(step.title+". "+step.detail,"Demonstration · "+(result.index+1)+"/"+result.total);
+  demoNext.disabled=false;demoReset.disabled=false;
+}
+environmentPicker.addEventListener("change",()=>{if(!environmentPicker.value){activeEnvironment=null;rigPicker.disabled=true;toyShelf.replaceChildren();environmentStage.hidden=true;room.removeAttribute("data-environment");environmentDescription.textContent="Your choice determines the scene, available forms, and interactions.";return;}renderEnvironment(environmentPicker.value);});
+demoStart.addEventListener("click",()=>{if(!environmentDemo)return;presentDemoState(environmentDemo.start());});
+demoNext.addEventListener("click",()=>{if(!environmentDemo)return;presentDemoState(environmentDemo.advance());});
+demoReset.addEventListener("click",()=>{if(!environmentDemo)return;presentDemoState(environmentDemo.reset());});
