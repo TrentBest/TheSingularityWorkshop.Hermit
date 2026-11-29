@@ -185,3 +185,77 @@ export function createToyInteractionAdapter({
     }
   });
 }
+
+
+const COMPLETION_OUTCOMES = new Set(["completed", "rejected", "cancelled"]);
+
+/**
+ * Correlates post-submission observations to accepted requests. Authenticity
+ * comes from the injected trusted host transport verifier, never a source flag.
+ */
+export function createToyInteractionCompletionTracker({ verifyHostObservation } = {}) {
+  if (typeof verifyHostObservation !== "function") {
+    throw new TypeError("A trusted host-observation verifier is required.");
+  }
+  const pending = new Map();
+  const completed = new Set();
+  let latestRevision = 0;
+
+  return Object.freeze({
+    trackAccepted(value) {
+      const request = validateToyInteractionRequest(value);
+      if (!request) return false;
+      if (pending.has(request.requestId) || completed.has(request.requestId)) return false;
+      pending.set(request.requestId, request);
+      return true;
+    },
+
+    async observe(value) {
+      if (!value || typeof value !== "object" || Array.isArray(value) ||
+          Object.getPrototypeOf(value) !== Object.prototype) {
+        return Object.freeze({ status: "rejected", reason: "invalid-observation" });
+      }
+      const keys = Object.keys(value);
+      const expected = ["schema", "requestId", "sessionId", "sequence", "rigId", "toyId",
+        "requestedSceneRevision", "observedSceneRevision", "outcome", "observedAt"];
+      if (keys.length !== expected.length || expected.some(key => !Object.hasOwn(value, key)) ||
+          value.schema !== "hermit.toy-interaction-completion.v1" ||
+          typeof value.requestId !== "string" || typeof value.sessionId !== "string" ||
+          !Number.isSafeInteger(value.sequence) || value.sequence < 1 ||
+          typeof value.rigId !== "string" || typeof value.toyId !== "string" ||
+          !Number.isSafeInteger(value.requestedSceneRevision) || value.requestedSceneRevision < 1 ||
+          !Number.isSafeInteger(value.observedSceneRevision) ||
+          value.observedSceneRevision < value.requestedSceneRevision ||
+          !COMPLETION_OUTCOMES.has(value.outcome) ||
+          typeof value.observedAt !== "string" || !Number.isFinite(Date.parse(value.observedAt))) {
+        return Object.freeze({ status: "rejected", reason: "invalid-observation" });
+      }
+      const request = pending.get(value.requestId);
+      if (!request || request.sessionId !== value.sessionId ||
+          request.sequence !== value.sequence || request.rigId !== value.rigId ||
+          request.toyId !== value.toyId || request.sceneRevision !== value.requestedSceneRevision) {
+        return Object.freeze({ status: "rejected", reason: "request-correlation-failed" });
+      }
+      if (value.observedSceneRevision <= latestRevision ||
+          (value.outcome === "completed" && value.observedSceneRevision <= request.sceneRevision)) {
+        return Object.freeze({ status: "rejected", reason: "stale-completion-observation" });
+      }
+      let trusted = false;
+      try {
+        trusted = await verifyHostObservation(Object.freeze({ ...value })) === true;
+      } catch {
+        return Object.freeze({ status: "rejected", reason: "host-observation-verification-failed" });
+      }
+      if (!trusted) return Object.freeze({ status: "rejected", reason: "host-observation-untrusted" });
+      pending.delete(value.requestId);
+      completed.add(value.requestId);
+      latestRevision = value.observedSceneRevision;
+      return Object.freeze({
+        status: value.outcome,
+        requestId: value.requestId,
+        observedSceneRevision: value.observedSceneRevision,
+        observedAt: value.observedAt
+      });
+    }
+  });
+}

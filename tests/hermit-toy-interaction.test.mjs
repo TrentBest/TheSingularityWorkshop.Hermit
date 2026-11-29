@@ -4,7 +4,8 @@ import {
   createToyInteractionRequest,
   validateToyInteractionRequest,
   createToyInteractionAdapter,
-  createToyInteractionCapabilityProvider
+  createToyInteractionCapabilityProvider,
+  createToyInteractionCompletionTracker
 } from "../src/hermit-toy-interaction.js";
 
 const makeRequest = (sequence = 1, sceneRevision = 7) => createToyInteractionRequest({

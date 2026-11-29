@@ -63,3 +63,21 @@ closed.
 This is a reusable integration seam, not a production provider: the repository
 still has no concrete handler connected to a running Physics/Gestures world.
 The catalog declaration alone grants no authority or capability.
+
+
+## Host-authenticated completion observations
+
+`createToyInteractionCompletionTracker` provides the next boundary after
+submission. The trusted host calls `trackAccepted(request)` only after its
+submission adapter has accepted that exact request. Later observations must
+use `hermit.toy-interaction-completion.v1`, correlate every request identity
+field, identify the requested and observed scene revisions, and report a
+bounded outcome. A completed outcome must advance the scene revision.
+
+The tracker requires a host transport verifier callback and accepts only its
+literal boolean `true`; a browser-controlled `source: "host"` field is neither
+required nor trusted. Observations are one-shot per request and must advance
+the tracker's observed revision. This verifies provenance and correlation at
+the seam; the host verifier and Physics/Gestures implementation remain
+responsible for proving that the observed world state actually reflects the
+requested physical interaction.
