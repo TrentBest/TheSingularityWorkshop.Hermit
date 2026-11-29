@@ -1,4 +1,5 @@
-import { HERMIT_RIGS, getRigToys } from "../src/hermit-rig-catalog.js";\nimport { HERMIT_ENVIRONMENTS, getEnvironmentRigs, createEnvironmentDemonstration } from "../src/hermit-environment-catalog.js";
+import { HERMIT_RIGS, getRigToys } from "../src/hermit-rig-catalog.js";
+import { HERMIT_ENVIRONMENTS, getEnvironmentRigs, createEnvironmentDemonstration } from "../src/hermit-environment-catalog.js";
 import { createToyInteractionRequest } from "../src/hermit-toy-interaction.js";
 const $=id=>document.getElementById(id);
 const room=$("room"), speech=$("hermit-speech"), title=$("context-title"), detail=$("context-detail"), state=$("presence-state");
