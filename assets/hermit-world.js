@@ -1,4 +1,5 @@
 import { HERMIT_RIGS, getRigToys } from "../src/hermit-rig-catalog.js";
+import { createToyInteractionRequest } from "../src/hermit-toy-interaction.js";
 const $=id=>document.getElementById(id);
 const room=$("room"), speech=$("hermit-speech"), title=$("context-title"), detail=$("context-detail"), state=$("presence-state");
 const session={revision:1,focusedEntity:null,lastIntent:null,turns:0};
@@ -59,19 +60,6 @@ const toyGlyphs = {
   "branch-maze":"🌿","meadow-course":"🌼","treasure-sort":"💰","wind-ribbons":"🎀",
   "crystal-puzzle":"💎","mountain-perch":"⛰️","glittering-hoard":"✨"
 };
-const rigPlayCopy = {
-  snake:"slithers around it and gives it a curious nudge",
-  dog:"bounds after it, catches it, and proudly brings it back",
-  bird:"flutters over, perches nearby, and investigates it with a peck",
-  humanoid:"reaches out, handles it, and starts making something",
-  horse:"approaches with a careful step and nudges it into motion",
-  cat:"stalks it, pauses, then makes a playful pounce",
-  fox:"circles it, investigates the clues, and tests a hiding place",
-  wolf:"tracks its trail and invites a cooperative turn",
-  rabbit:"hops closer, noses it, and explores the nearest shelter",
-  deer:"steps carefully closer and investigates the forage or course",
-  dragon:"sweeps in on broad wings, carefully grasps it, and arranges it"
-};
 let activeRig = "dog";
 let selectedToy = null;
 let nextToyX = 38;
@@ -112,11 +100,13 @@ function placeToy(toyId){
 function playWithToy(toyId,object){
   if(!HERMIT_RIGS[activeRig].toys.includes(toyId))return;
   const toy=getRigToys(activeRig).find(item=>item.id===toyId);if(!toy)return;
-  object.classList.remove("is-played");void object.offsetWidth;object.classList.add("is-played");
-  const response="Hermit "+rigPlayCopy[activeRig]+" the "+toy.name.toLowerCase()+".";
-  toyFeedback.textContent=response;title.textContent="Play · "+toy.name;detail.textContent=response;
-  say(response,"Playing · "+HERMIT_RIGS[activeRig].label);
-  session.lastIntent={kind:"toy-play",rigId:activeRig,toyId,revision:session.revision};
+  const request=createToyInteractionRequest({rigId:activeRig,toyId,sceneRevision:session.revision});
+  session.lastIntent={kind:"toy-interaction-request",request};
+  object.setAttribute("aria-pressed","true");
+  window.dispatchEvent(new CustomEvent("hermit:toy-interaction-requested",{detail:request}));
+  const response="Interaction requested for "+toy.name+". The Workshop is waiting for its host to confirm Physics and Gestures capability before any movement is reported.";
+  toyFeedback.textContent=response;title.textContent="Request · "+toy.name;detail.textContent=response;
+  say("I would like to play with the "+toy.name.toLowerCase()+". I'm asking the host to check whether this rig can do that safely.","Request pending · "+HERMIT_RIGS[activeRig].label);
 }
 rigPicker.addEventListener("change",()=>{
   activeRig=rigPicker.value;renderToyShelf();
