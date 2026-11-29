@@ -91,9 +91,12 @@ jobs:
           test -s _site/docs/CAPABILITY_CATALOG.md
           test -s _site/docs/ROADMAP.md
           test -s _site/docs/PAGES_EXPERIENCE.md
+          test -s _site/docs/SINGULARITY_LABORATORY_INTEGRATION.md
+          test -s _site/assets/hermit-laboratory-host.js
           test -s _site/schemas/portable-bot-intent.schema.json
           test -s _site/docs/SURPS_ROLE_CONTEXT.md
           grep -F '<script type="module" src="./assets/hermit-stage.js"></script>' _site/index.html
+          grep -F '<script type="module" src="./assets/hermit-laboratory-host.js"></script>' _site/experience.html
           grep -F '<script type="module" src="./assets/hermit-playground.js"></script>' _site/guide.html
           grep -F '<script type="module" src="./assets/neural-network-demo.js"></script>' _site/guide.html
           grep -F '<script type="module" src="./assets/hermit-voice.js"></script>' _site/guide.html
