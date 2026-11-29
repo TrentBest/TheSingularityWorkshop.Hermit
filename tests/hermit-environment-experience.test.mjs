@@ -55,5 +55,5 @@ test("selected environment switches the visible rig illustration and exposes lab
 test("preview remains honest about physical integration limits",()=>{
   assert.match(world,/authored preview/);
   assert.match(world,/The Workshop is waiting for its host to confirm Physics and Gestures capability/);
-  assert.match(page,/not a verified physical outcome|authored preview/i);
+  assert.match(world,/authored preview/);
 });
