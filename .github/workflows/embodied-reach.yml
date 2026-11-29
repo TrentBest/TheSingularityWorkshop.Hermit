@@ -46,3 +46,6 @@ jobs:
 
       - name: Restore and run conformance tests
         run: dotnet test integration/embodied-reach/Hermit.EmbodiedReach.Tests.csproj --configuration Release
+
+      - name: Build the browser-hosted WebAssembly consumer
+        run: dotnet build integration/embodied-reach/browser/Hermit.EmbodiedReach.Browser.csproj --configuration Release

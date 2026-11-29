@@ -1,0 +1,176 @@
+<main class="page-shell">
+    <header class="topbar">
+        <a class="back-link" href="../experience.html">← Back to Hermit</a>
+        <span class="runtime-label">.NET 10 · WebAssembly · browser-local</span>
+    </header>
+
+    <section class="intro">
+        <p class="eyebrow">Hermit / Gestures / NeuralNetworks</p>
+        <h1>Embodied reach lab</h1>
+        <p class="lede">A real, deterministic two-joint kinematic controller running in the browser's .NET WebAssembly runtime. Adjust the target, advance the armature, and inspect what was requested, accepted, and actually achieved.</p>
+    </section>
+
+    <section class="lab-grid">
+        <article class="visual-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Live armature state</p>
+                    <h2>Two-link planar reference</h2>
+                </div>
+                <span class="step-chip">Step @_observation.StepIndex</span>
+            </div>
+            <svg class="armature" viewBox="0 0 500 340" role="img" aria-label="Two-link armature showing the achieved shoulder, elbow, and end-effector positions">
+                <defs>
+                    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+                        <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1" />
+                    </pattern>
+                </defs>
+                <rect x="0" y="0" width="500" height="340" rx="18" fill="url(#grid)" />
+                <line x1="250" y1="280" x2="250" y2="25" stroke="#8aa49a" stroke-opacity=".35" stroke-dasharray="5 7" />
+                <line x1="65" y1="280" x2="435" y2="280" stroke="#8aa49a" stroke-opacity=".35" />
+                <line x1="@SvgX(_observation.RootAnchor)" y1="@SvgY(_observation.RootAnchor)" x2="@SvgX(_armature.Shoulder.WorldEnd)" y2="@SvgY(_armature.Shoulder.WorldEnd)" class="upper-link" />
+                <line x1="@SvgX(_armature.Shoulder.WorldEnd)" y1="@SvgY(_armature.Shoulder.WorldEnd)" x2="@SvgX(_observation.AchievedEndEffectorPosition)" y2="@SvgY(_observation.AchievedEndEffectorPosition)" class="lower-link" />
+                <circle cx="@SvgX(_observation.RootAnchor)" cy="@SvgY(_observation.RootAnchor)" r="12" class="root-joint" />
+                <circle cx="@SvgX(_armature.Shoulder.WorldEnd)" cy="@SvgY(_armature.Shoulder.WorldEnd)" r="11" class="hinge-joint" />
+                <circle cx="@SvgX(_observation.AchievedEndEffectorPosition)" cy="@SvgY(_observation.AchievedEndEffectorPosition)" r="9" class="end-effector" />
+                <text x="250" y="316" text-anchor="middle" class="axis-label">Root anchor · world-space endpoint positions</text>
+            </svg>
+            <div class="pose-readout">
+                <span><small>Shoulder achieved</small><strong>@Radians(_observation.ShoulderAngleRadians)</strong></span>
+                <span><small>Elbow achieved</small><strong>@Radians(_observation.ElbowAngleRadians)</strong></span>
+                <span><small>End effector X / Y</small><strong>@Vector(_observation.AchievedEndEffectorPosition)</strong></span>
+            </div>
+        </article>
+
+        <aside class="control-panel">
+            <p class="eyebrow">User-authored target</p>
+            <h2>Choose joint targets</h2>
+            <label for="shoulder-target">Shoulder angle <output>@Radians(_targetShoulder)</output></label>
+            <input id="shoulder-target" type="range" min="-1.57" max="1.57" step="0.01" @bind="_targetShoulder" />
+            <label for="elbow-target">Elbow angle <output>@Radians(_targetElbow)</output></label>
+            <input id="elbow-target" type="range" min="-1.57" max="1.57" step="0.01" @bind="_targetElbow" />
+            <div class="target-summary">
+                <span>Proposal bound</span><strong>±@Radians(MaximumCorrection) per step</strong>
+                <span>Fixed timestep</span><strong>100 ms</strong>
+                <span>Gestures speed limit</span><strong>0.5 rad/s per joint</strong>
+            </div>
+            <div class="actions">
+                <button @onclick="Advance">Advance one step</button>
+                <button class="secondary" @onclick="ResetEpisode">Reset episode</button>
+            </div>
+            <p class="status" role="status" aria-live="polite">@_status</p>
+        </aside>
+    </section>
+
+    <section class="evidence-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">Inspectable result</p>
+                <h2>Requested → accepted → achieved</h2>
+            </div>
+            <span class="evidence-chip">Kinematic evidence</span>
+        </div>
+        @if (_lastStep is { } evidence)
+        {
+            <div class="evidence-grid">
+                <div><small>Neural proposal · shoulder / elbow</small><strong>@Radians(evidence.RawShoulderCorrectionRadians) / @Radians(evidence.RawElbowCorrectionRadians)</strong></div>
+                <div><small>Bounded proposal</small><strong>@Radians(evidence.BoundedShoulderCorrectionRadians) / @Radians(evidence.BoundedElbowCorrectionRadians)</strong></div>
+                <div><small>Requested targets</small><strong>@Radians(evidence.RequestedShoulderTargetRadians) / @Radians(evidence.RequestedElbowTargetRadians)</strong></div>
+                <div><small>Gestures accepted targets</small><strong>@Radians(evidence.GesturesAcceptedShoulderTargetRadians) / @Radians(evidence.GesturesAcceptedElbowTargetRadians)</strong></div>
+                <div><small>Achieved joint state</small><strong>@Radians(evidence.AchievedShoulderAngleRadians) / @Radians(evidence.AchievedElbowAngleRadians)</strong></div>
+                <div><small>Episode / seed</small><strong>@evidence.EpisodeId · @evidence.Seed</strong></div>
+            </div>
+            <div class="trace">
+                <strong>Bounded evaluator trace</strong>
+                @if (evidence.TraceRecords.Count == 0)
+                {
+                    <p>Trace was not captured for this step.</p>
+                }
+                else
+                {
+                    @foreach (var record in evidence.TraceRecords)
+                    {
+                        <div class="trace-row"><code>@record.NodeId</code><span>@string.Join(", ", record.Values.Select(value => value.ToString("0.000", CultureInfo.InvariantCulture)))</span></div>
+                    }
+                }
+            </div>
+            <p class="diagnostics">Diagnostic ticks · validation @evidence.ValidationElapsedTicks · inference @evidence.InferenceElapsedTicks · command mapping @evidence.CommandMappingElapsedTicks · Gestures advance @evidence.GesturesAdvanceElapsedTicks</p>
+        }
+        else
+        {
+            <p class="empty-state">No step has been executed yet. Move either target and advance the armature to produce a measured result.</p>
+        }
+    </section>
+
+    <footer class="boundary-note">
+        <strong>What this proves:</strong> the browser can execute the pinned .NET Gestures armature and bounded NeuralNetworks proposal adapter through WebAssembly.
+        <strong>What it does not prove:</strong> physical forces, collision, contact, balance, locomotion, a trained policy, or a live bridge into the JavaScript Hermit shell. Physics is not invoked here.
+    </footer>
+</main>
+
+@code {
+    private const double MaximumCorrection = 0.12;
+    private const float DeltaTimeSeconds = 0.1f;
+    private readonly StatefulPlanarArmature _armature = CreateArmature();
+    private PlanarArmatureObservation _observation;
+    private ReachStepEvidence? _lastStep;
+    private double _targetShoulder = 0.8;
+    private double _targetElbow = -0.4;
+    private string _status = "Reset the episode or advance one deterministic step.";
+
+    protected override void OnInitialized() => ResetEpisode();
+
+    private void Advance()
+    {
+        try
+        {
+            _lastStep = ReachAdapter.Step(
+                _armature,
+                _observation,
+                _targetShoulder,
+                _targetElbow,
+                MaximumCorrection,
+                DeltaTimeSeconds,
+                captureTrace: true);
+            _observation = _armature.Observe();
+            _status = $"Advanced to step {_observation.StepIndex}. The displayed pose is the achieved kinematic state.";
+        }
+        catch (Exception exception)
+        {
+            _status = $"Step rejected: {exception.Message}";
+        }
+    }
+
+    private void ResetEpisode()
+    {
+        _observation = _armature.Reset("browser-reach", 42);
+        _lastStep = null;
+        _status = "Episode reset to the recorded initial state.";
+    }
+
+    private static StatefulPlanarArmature CreateArmature()
+    {
+        var limits = new JointAngleLimits(-MathF.PI / 2f, MathF.PI / 2f);
+        return new PlanarArmatureDefinition(
+            "hermit-reach-fixture",
+            "shoulder-joint", "upper-arm",
+            "elbow-joint", "forearm", "hand-tip",
+            Vector2.Zero,
+            1f, 1f,
+            limits, limits,
+            0f, 0f,
+            0.5f, 0.5f).CreateArmature();
+    }
+
+    private static string SvgX(Vector2 point) =>
+        (250f + point.X * 110f).ToString("0.0", CultureInfo.InvariantCulture);
+
+    private static string SvgY(Vector2 point) =>
+        (280f - point.Y * 110f).ToString("0.0", CultureInfo.InvariantCulture);
+
+    private static string Radians(double value) =>
+        value.ToString("0.000", CultureInfo.InvariantCulture) + " rad";
+
+    private static string Vector(Vector2 value) =>
+        $"({value.X.ToString("0.000", CultureInfo.InvariantCulture)}, {value.Y.ToString("0.000", CultureInfo.InvariantCulture)})";
+}

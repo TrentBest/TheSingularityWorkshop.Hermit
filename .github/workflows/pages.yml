@@ -27,6 +27,28 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check out pinned Gestures source for the browser runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Gestures
+          ref: 8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8
+          path: integration/dependencies/Gestures
+
+      - name: Check out pinned NeuralNetworks source for the browser runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
+        with:
+          repository: TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks
+          ref: 5b8c9163c8f33e3d5c26940942d96cb9316b9e2c
+          path: integration/dependencies/NeuralNetworks
+
+      - name: Set up .NET 10 for the browser-hosted consumer
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish the browser-hosted embodied reach lab
+        run: dotnet publish integration/embodied-reach/browser/Hermit.EmbodiedReach.Browser.csproj --configuration Release --output "$RUNNER_TEMP/hermit-reach"
+
       - name: Verify the runtime, playground, and learning modules
         run: |
           npm test
@@ -41,12 +63,16 @@ jobs:
           cp experience.html _site/experience.html
           cp -R assets/. _site/assets/
           cp -R src _site/src
+          mkdir -p _site/embodied-reach
+          cp -R "$RUNNER_TEMP/hermit-reach/wwwroot/." _site/embodied-reach/
           cp -R docs _site/docs
           cp -R schemas _site/schemas
           touch _site/.nojekyll
           test -s _site/index.html
           test -s _site/guide.html
           test -s _site/experience.html
+          test -s _site/embodied-reach/index.html
+          test -s _site/embodied-reach/_framework/blazor.webassembly.js
           test -s _site/src/hermit-playground.js
           test -s _site/src/hermit-runtime.js
           test -s _site/assets/hermit-playground.js
