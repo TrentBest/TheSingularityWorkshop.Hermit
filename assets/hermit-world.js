@@ -110,7 +110,7 @@ function playWithToy(toyId,object){
   say("I would like to play with the "+toy.name.toLowerCase()+". I'm asking the host to check whether this rig can do that safely.","Request pending · "+HERMIT_RIGS[activeRig].label);
 }
 rigPicker.addEventListener("change",()=>{
-  activeRig=rigPicker.value;renderToyShelf();
+  activeRig=rigPicker.value;updateRigArt();renderToyShelf();
   toyFeedback.textContent="Changed Hermit's form to "+HERMIT_RIGS[activeRig].label+". Previous form's toys were cleared from the room.";
   say("A new form! Let's see what toys suit this body.","Form changed · "+HERMIT_RIGS[activeRig].label);
 });
@@ -119,6 +119,8 @@ rigPicker.replaceChildren();rigPicker.disabled=true;toyShelf.replaceChildren();
 
 // Environment-first experience: the visitor's world choice constrains forms and affordances.
 const environmentPicker=$("active-environment");
+const activeRigArt=$("active-rig-art");
+function updateRigArt(){if(activeRigArt)activeRigArt.setAttribute("href","./assets/hermit-rigs.svg#rig-"+activeRig);}
 const environmentDescription=$("environment-description");
 const environmentStage=$("environment-stage");
 const demoStatus=$("environment-demo-status");
@@ -132,7 +134,7 @@ function renderEnvironment(environmentId){
   environmentStage.replaceChildren();environmentStage.hidden=false;
   for(const item of environment.objects){const element=document.createElement("div");element.className="environment-object";element.dataset.object=item.id;element.dataset.role=item.role;const glyph=document.createElement("span");glyph.className="glyph";glyph.setAttribute("aria-hidden","true");glyph.textContent=item.glyph;const label=document.createElement("small");label.textContent=item.label;element.append(glyph,label);environmentStage.append(element);}
   rigPicker.replaceChildren();for(const rig of getEnvironmentRigs(environmentId)){const option=document.createElement("option");option.value=rig.id;option.textContent=rig.label;rigPicker.append(option);}
-  rigPicker.disabled=false;rigPicker.value=environment.defaultRig;activeRig=environment.defaultRig;renderToyShelf();
+  rigPicker.disabled=false;rigPicker.value=environment.defaultRig;activeRig=environment.defaultRig;updateRigArt();renderToyShelf();
   for(const button of [demoStart,demoNext,demoReset])button.disabled=false;
   demoStatus.textContent="Environment ready. Choose Hermit's form, then start the authored scene demonstration.";
   title.textContent=environment.name;detail.textContent=environment.description;
