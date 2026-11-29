@@ -1,6 +1,6 @@
 # Browser-hosted embodied reach lab
 
-**Status: browser runtime proof under development.** This is a static Pages-hosted .NET 10 WebAssembly consumer, not a production physical simulation or a live bridge into the main Hermit JavaScript shell.
+**Status: browser-hosted .NET WebAssembly proof implemented and verified; JavaScript-shell bridge remains open.** This is a static Pages-hosted .NET 10 WebAssembly consumer, not a production physical simulation or a live bridge into the main Hermit JavaScript shell.
 
 ## Why this is the first host slice
 
@@ -43,3 +43,12 @@ The Pages workflow checks out:
 Then it publishes `integration/embodied-reach/browser/Hermit.EmbodiedReach.Browser.csproj` and copies the generated static web assets into the Pages artifact. The dedicated embodied-reach workflow builds this browser project alongside the existing .NET conformance tests.
 
 No NuGet package is published. No server or secret is required at runtime.
+
+## Verification evidence
+
+The browser app and the existing adapter tests were built from Hermit commit `177afa79ec2f1c31beb562f42503f30ae108a7b8`:
+
+- [Hermit embodied reach conformance run 46225307604](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46225307604) — existing six tests passed and the browser WebAssembly project built successfully.
+- [Hermit Pages run 46225307871](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46225307871) — browser app published, static artifact assembled, and Pages deployment succeeded.
+
+The Pages URL is `https://thesingularityworkshop.github.io/TheSingularityWorkshop.Hermit/embodied-reach/`. The app is a separate browser runtime proof; it is not yet connected to the main JavaScript shell.

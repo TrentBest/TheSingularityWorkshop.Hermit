@@ -102,7 +102,7 @@ This roadmap distinguishes the domain vision from current executable evidence.
 ## Embodiment and interaction
 - [x] Add an isolated .NET consumer conformance harness for the Gestures v1 two-joint armature and NeuralNetworks stateless reach-proposal fixture ([adapter contract and limits](EMBODIED_REACH_ADAPTER.md); live Hermit shell integration is not claimed).
 - [x] Verify the pinned-source .NET harness through exact-commit CI and retain its test evidence ([Hermit #9](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/9)). The run on `b6eece2d9c802cb9eb78ba83e6a43f3fa372780d` passed all 6 tests (0 failed, 0 skipped) against the pinned Gestures and NeuralNetworks snapshots: [run 46090780281](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46090780281).
-- [ ] Publish the same pinned Gestures/NeuralNetworks consumer as a browser-hosted .NET WebAssembly lab on Pages; expose actual kinematic observations and adapter evidence without claiming physical simulation.
+- [x] Publish the same pinned Gestures/NeuralNetworks consumer as a browser-hosted .NET WebAssembly lab on Pages; expose actual kinematic observations and adapter evidence without claiming physical simulation.
 - [ ] Connect the JavaScript Hermit shell to that browser runtime through a versioned, origin-checked bridge with session/step correlation and host-owned policy.
 
 - [ ] Select and test the actual host/runtime handoff for Hermit's JavaScript shell; do not invent an in-process .NET reference or cross-process protocol.
