@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const page = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const page = await readFile(new URL("../guide.html", import.meta.url), "utf8");
+const stagePage = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const experience = await readFile(new URL("../experience.html", import.meta.url), "utf8");
 const world = await readFile(new URL("../assets/hermit-world.js", import.meta.url), "utf8");
 const hostObservation = await readFile(new URL("../assets/hermit-host-observation.js", import.meta.url), "utf8");
@@ -357,3 +358,8 @@ test("Pages explains the portable multi-bot build boundary without overstating i
   assert.match(page, /second independent runtime must consume overlapping intent/);
   assert.match(page, /package builder, runtime validator, target adapters, and multi-bot execution are not implemented yet/);
 });
+
+
+test("root encounter stages Hermit behind curtains and supports a reveal",()=>{assert.match(stagePage,/id="theatre-stage"/);assert.match(stagePage,/class="curtain left"/);assert.match(stagePage,/id="reveal-skip"/);assert.match(stagePage,/hermit-stage.css/);assert.match(stagePage,/hermit-stage.js/)});
+test("stage introduces four replaceable shells and a turntable chooser",()=>{for(const shell of ["crab","maker","dog","bird"])assert.match(stagePage,new RegExp("data-choice=\\""+shell+"\\""));assert.match(stagePage,/id="shell-chooser"/);assert.match(stagePage,/id="turntable"/);assert.match(stagePage,/Shells change how I move through a place/)});
+test("curiosity demonstration labels its authored scene changes",()=>{assert.match(stagePage,/data-prop="workbench"/);assert.match(stagePage,/data-prop="tool"/);assert.match(stagePage,/data-prop="prototype"/);assert.match(stagePage,/scripted demonstration/) });

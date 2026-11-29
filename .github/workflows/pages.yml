@@ -37,12 +37,16 @@ jobs:
         run: |
           mkdir -p _site/assets
           cp index.html _site/index.html
+          cp guide.html _site/guide.html
+          cp experience.html _site/experience.html
           cp -R assets/. _site/assets/
           cp -R src _site/src
           cp -R docs _site/docs
           cp -R schemas _site/schemas
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/guide.html
+          test -s _site/experience.html
           test -s _site/src/hermit-playground.js
           test -s _site/src/hermit-runtime.js
           test -s _site/assets/hermit-playground.js
@@ -63,9 +67,10 @@ jobs:
           test -s _site/docs/PAGES_EXPERIENCE.md
           test -s _site/schemas/portable-bot-intent.schema.json
           test -s _site/docs/SURPS_ROLE_CONTEXT.md
-          grep -F '<script type="module" src="./assets/hermit-playground.js"></script>' _site/index.html
-          grep -F '<script type="module" src="./assets/neural-network-demo.js"></script>' _site/index.html
-          grep -F '<script type="module" src="./assets/hermit-voice.js"></script>' _site/index.html
+          grep -F '<script type="module" src="./assets/hermit-stage.js"></script>' _site/index.html
+          grep -F '<script type="module" src="./assets/hermit-playground.js"></script>' _site/guide.html
+          grep -F '<script type="module" src="./assets/neural-network-demo.js"></script>' _site/guide.html
+          grep -F '<script type="module" src="./assets/hermit-voice.js"></script>' _site/guide.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # pinned commit SHA
