@@ -383,7 +383,7 @@ test("Hermit's rig catalog has eleven forms and each has valid form-specific toy
 });
 
 test("the stage lets visitors select the western golden dragon and see its toy shelf", () => {
-  assert.match(stagePage, /data-choice="dragon">Golden Dragon/);
+  assert.match(stagePage, /data-choice="dragon"[^>]*>Golden Dragon/);
   assert.match(rigArtwork, /id="rig-dragon"/);
   assert.match(rigArtwork, /dragon-wing/);
   assert.match(stagePage, /id="toy-shelf"/);
