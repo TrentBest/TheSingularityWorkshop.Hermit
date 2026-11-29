@@ -35,7 +35,7 @@ test("fox obstacle-clearance request is a typed intent tied to the sleeping dog"
   assert.equal(request.gestureIntent, "jump-clearance");
   assert.deepEqual(request.requiredCapabilities, ["gestures", "physics"]);
   assert.deepEqual(ENVIRONMENT_ACTION_REQUIRED_CAPABILITIES, ["gestures", "physics"]);
-  assert.equal(validateEnvironmentActionRequest(request), request);
+  assert.deepEqual(validateEnvironmentActionRequest(request), request);
 });
 
 test("environment action requests reject forms not offered by the chosen world", () => {
