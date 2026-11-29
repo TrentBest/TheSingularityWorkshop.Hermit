@@ -2,7 +2,7 @@ import { HERMIT_RIGS, getRigToys } from "../src/hermit-rig-catalog.js";
 import { createToyInteractionRequest } from "../src/hermit-toy-interaction.js";
 const $=id=>document.getElementById(id);
 const room=$("room"), speech=$("hermit-speech"), title=$("context-title"), detail=$("context-detail"), state=$("presence-state");
-const session={revision:1,focusedEntity:null,lastIntent:null,turns:0};
+const session={revision:1,focusedEntity:null,lastIntent:null,turns:0,toySequence:0,toySessionId:"workshop-browser-demo"};
 const entities={workbench:{name:"Workbench",detail:"A sturdy place for making, testing, and improving things.",reply:"The workbench has seen a few ambitious projects. What are we building today?"},lamp:{name:"Lantern",detail:"A warm pool of light. It makes this corner feel a little more welcoming.",reply:"I like the lantern too. It makes the Workshop feel lived in, doesn't it?"},book:{name:"Field notes",detail:"A stack of notes waiting for an idea worth recording.",reply:"Field notes! We can capture an idea here. What should we remember from this session?"}};
 function say(text,mode="Here together"){speech.textContent=text;state.textContent=mode;}
 function focusEntity(id){const entity=entities[id];if(!entity)return;session.focusedEntity=id;session.revision++;for(const button of room.querySelectorAll("[data-prop]"))button.setAttribute("aria-pressed",String(button.dataset.prop===id));$("scene-revision").textContent=`Workshop · scene ${session.revision}`;title.textContent=entity.name;detail.textContent=entity.detail;say(entity.reply,"Attending · "+entity.name);}
@@ -100,7 +100,7 @@ function placeToy(toyId){
 function playWithToy(toyId,object){
   if(!HERMIT_RIGS[activeRig].toys.includes(toyId))return;
   const toy=getRigToys(activeRig).find(item=>item.id===toyId);if(!toy)return;
-  const request=createToyInteractionRequest({rigId:activeRig,toyId,sceneRevision:session.revision});
+  const request=createToyInteractionRequest({sessionId:session.toySessionId,sequence:++session.toySequence,rigId:activeRig,toyId,sceneRevision:session.revision});
   session.lastIntent={kind:"toy-interaction-request",request};
   object.setAttribute("aria-pressed","true");
   window.dispatchEvent(new CustomEvent("hermit:toy-interaction-requested",{detail:request}));

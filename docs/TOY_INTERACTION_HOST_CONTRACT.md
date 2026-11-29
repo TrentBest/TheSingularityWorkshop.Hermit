@@ -1,34 +1,44 @@
 # Hermit toy interaction host contract
 
-The Workshop toy shelf is now an intent surface, not a pretend physics simulation.
+The Workshop toy shelf is an intent surface, not a pretend physics simulation.
 
 ## Request
 
 Selecting a placed toy emits `hermit:toy-interaction-requested` with a validated
-`hermit.toy-interaction-request.v1` payload. The request binds the active rig,
-catalogued toy, and current local scene revision. Every physical toy interaction
-requires both `physics` and `gestures` capabilities.
+`hermit.toy-interaction-request.v1` payload. Each request includes a host-issued
+session ID, a strictly increasing per-session sequence, a request ID derived
+from that pair, the active rig, catalogued toy, and current scene revision.
+Every physical toy interaction requires both `physics` and `gestures`.
 
-The pure contract and optional host adapter live in
-`src/hermit-toy-interaction.js`. The adapter fails closed when the active rig
-does not match, a required capability is missing, or the host provider fails.
-It reports `accepted-by-host` only when the host returns a matching request ID
-and explicit acceptance receipt.
+The pure contract and host adapter live in `src/hermit-toy-interaction.js`.
+The adapter rejects malformed, replayed, or out-of-order requests; mismatched
+rigs; stale scene revisions; missing capabilities; and host-policy denials.
+It re-resolves the rig, capabilities, and scene revision after authorization
+and immediately before dispatch. A matching host receipt means only
+`accepted-by-host`, never physical completion.
 
 ## Authority and completion
 
 A browser event is not an authorization boundary. A production host must
-authenticate the caller, re-check the active rig and toy allowlist, enforce
-permissions and safety policy, and execute through its own Physics/Gestures
-providers. The browser must not treat a submitted or accepted request as proof
-that movement occurred. A future completion observation must be separately
-versioned, host-authenticated, and correlated to the request before the UI may
-narrate a completed action.
+authenticate the caller, issue the session ID, re-check the active rig and toy
+allowlist, enforce permissions and safety policy, and execute through its own
+Physics/Gestures providers. The host adapter requires an explicit authorization
+callback and rechecks mutable state after that callback. The host must still
+bind authorization to the exact request and principal; the callback's
+`allowed: true` is an input from trusted host code, not a browser assertion.
+
+The browser must not treat a submitted or accepted request as proof that
+movement occurred. A future completion observation must be separately
+versioned, host-authenticated by the transport/host boundary (not merely a
+forgeable `source: "host"` field), correlated to the request, and validated
+against authoritative post-action state before the UI may narrate completion.
 
 ## Current implementation boundary
 
-The page emits the request and remains in a pending state. No Physics provider,
-Gestures provider, authenticated host bridge, or completion receipt is currently
-connected to the Pages demo. Therefore no physical movement is claimed. This is
-the explicit integration contract for connecting those systems without
-fabricating success.
+The page emits the request and remains in a pending state. Repository inspection
+found capability catalogs, a generic host capability dispatcher, semantic rig
+expression requests, scene observations, and an isolated Gestures reach
+conformance harness. It did not find a live JavaScript-to-Physics/Gestures host
+bridge or a toy-interaction provider. Therefore this adapter is a stricter,
+testable host seam, not a connected simulation. No physical movement is
+claimed.

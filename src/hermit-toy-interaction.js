@@ -2,18 +2,27 @@ import { HERMIT_RIGS } from "./hermit-rig-catalog.js";
 
 const REQUIRED_CAPABILITIES = Object.freeze(["physics", "gestures"]);
 const schema = "hermit.toy-interaction-request.v1";
+const SESSION_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,95}$/;
 
-export function createToyInteractionRequest({ rigId, toyId, sceneRevision } = {}) {
+export function createToyInteractionRequest({ sessionId, sequence, rigId, toyId, sceneRevision } = {}) {
   const rig = HERMIT_RIGS[rigId];
   if (!rig || typeof toyId !== "string" || !rig.toys.includes(toyId)) {
     throw new TypeError("The selected toy is not available to the active rig.");
+  }
+  if (typeof sessionId !== "string" || !SESSION_PATTERN.test(sessionId)) {
+    throw new TypeError("A valid host-issued interaction session ID is required.");
+  }
+  if (!Number.isSafeInteger(sequence) || sequence < 1) {
+    throw new RangeError("Request sequence must be a positive safe integer.");
   }
   if (!Number.isSafeInteger(sceneRevision) || sceneRevision < 1) {
     throw new RangeError("Scene revision must be a positive safe integer.");
   }
   return Object.freeze({
     schema,
-    requestId: "toy:" + rigId + ":" + toyId + ":" + sceneRevision,
+    requestId: "toy:" + sessionId + ":" + sequence,
+    sessionId,
+    sequence,
     rigId,
     toyId,
     sceneRevision,
@@ -27,7 +36,9 @@ export function validateToyInteractionRequest(value) {
   const rig = HERMIT_RIGS[value.rigId];
   if (value.schema !== schema || !rig || typeof value.toyId !== "string" ||
       !rig.toys.includes(value.toyId) ||
-      value.requestId !== "toy:" + value.rigId + ":" + value.toyId + ":" + value.sceneRevision ||
+      typeof value.sessionId !== "string" || !SESSION_PATTERN.test(value.sessionId) ||
+      !Number.isSafeInteger(value.sequence) || value.sequence < 1 ||
+      value.requestId !== "toy:" + value.sessionId + ":" + value.sequence ||
       !Number.isSafeInteger(value.sceneRevision) || value.sceneRevision < 1 ||
       value.intent !== "interact" ||
       !Array.isArray(value.requiredCapabilities) ||
@@ -37,6 +48,8 @@ export function validateToyInteractionRequest(value) {
   return Object.freeze({
     schema,
     requestId: value.requestId,
+    sessionId: value.sessionId,
+    sequence: value.sequence,
     rigId: value.rigId,
     toyId: value.toyId,
     sceneRevision: value.sceneRevision,
@@ -46,29 +59,81 @@ export function validateToyInteractionRequest(value) {
 }
 
 /**
- * Provider-neutral host seam. A submitted request is not a completed action.
- * The host must independently authorize it and emit a separately validated
- * completion observation before the UI may report movement as performed.
+ * Host-owned gate. Authorization, active rig, capabilities, and scene revision
+ * are re-resolved for every request. Sequence numbers are monotonic per
+ * session and consumed before dispatch, so retries need a new sequence.
  */
-export function createToyInteractionAdapter({ getActiveRig, requestInteraction } = {}) {
-  if (typeof getActiveRig !== "function" || typeof requestInteraction !== "function") {
-    throw new TypeError("Active-rig and interaction host providers are required.");
+export function createToyInteractionAdapter({
+  getActiveRig,
+  getSceneRevision,
+  authorizeInteraction,
+  requestInteraction
+} = {}) {
+  if (typeof getActiveRig !== "function" ||
+      typeof getSceneRevision !== "function" ||
+      typeof authorizeInteraction !== "function" ||
+      typeof requestInteraction !== "function") {
+    throw new TypeError("Active-rig, scene-revision, authorization, and interaction host providers are required.");
   }
+  const latestSequenceBySession = new Map();
   return Object.freeze({
     async request(value) {
       const request = validateToyInteractionRequest(value);
       if (!request) return Object.freeze({ status: "rejected", reason: "invalid-request" });
+      const latest = latestSequenceBySession.get(request.sessionId) ?? 0;
+      if (request.sequence <= latest) {
+        return Object.freeze({ status: "rejected", reason: "replayed-or-out-of-order-request", requestId: request.requestId });
+      }
+      // Consume before awaiting host callbacks: concurrent duplicate requests
+      // cannot both pass the sequence gate.
+      latestSequenceBySession.set(request.sessionId, request.sequence);
+
       let active;
-      try { active = await getActiveRig(); }
-      catch { return Object.freeze({ status: "failed", stage: "resolve-rig" }); }
+      let sceneRevision;
+      try {
+        [active, sceneRevision] = await Promise.all([getActiveRig(), getSceneRevision()]);
+      } catch {
+        return Object.freeze({ status: "failed", stage: "resolve-host-state" });
+      }
       if (!active || active.id !== request.rigId) {
         return Object.freeze({ status: "rejected", reason: "active-rig-mismatch" });
+      }
+      if (!Number.isSafeInteger(sceneRevision) || sceneRevision !== request.sceneRevision) {
+        return Object.freeze({ status: "rejected", reason: "stale-scene-revision", currentRevision: Number.isSafeInteger(sceneRevision) ? sceneRevision : null });
       }
       const capabilities = Array.isArray(active.capabilities) ? active.capabilities : [];
       const missing = REQUIRED_CAPABILITIES.filter(capability => !capabilities.includes(capability));
       if (missing.length) return Object.freeze({ status: "unsupported", rigId: active.id, missing });
+
+      let authorization;
       try {
-        const receipt = await requestInteraction(request);
+        authorization = await authorizeInteraction(Object.freeze({
+          request,
+          activeRigId: active.id,
+          sceneRevision
+        }));
+      } catch {
+        return Object.freeze({ status: "denied", reason: "host-authorization-error" });
+      }
+      if (!authorization || authorization.allowed !== true) {
+        return Object.freeze({ status: "denied", reason: "host-policy-denied" });
+      }
+
+      // Re-resolve mutable domain state immediately before dispatch.
+      try {
+        const [currentRig, currentRevision] = await Promise.all([getActiveRig(), getSceneRevision()]);
+        if (!currentRig || currentRig.id !== request.rigId ||
+            !Number.isSafeInteger(currentRevision) || currentRevision !== request.sceneRevision ||
+            !Array.isArray(currentRig.capabilities) ||
+            REQUIRED_CAPABILITIES.some(capability => !currentRig.capabilities.includes(capability))) {
+          return Object.freeze({ status: "rejected", reason: "host-state-changed-before-dispatch" });
+        }
+      } catch {
+        return Object.freeze({ status: "failed", stage: "revalidate-host-state" });
+      }
+
+      try {
+        const receipt = await requestInteraction(Object.freeze({ request, authorization }));
         if (!receipt || receipt.accepted !== true || receipt.requestId !== request.requestId) {
           return Object.freeze({ status: "unconfirmed", requestId: request.requestId });
         }
