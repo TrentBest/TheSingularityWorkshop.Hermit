@@ -34,7 +34,7 @@ test("placed objects are keyboard-operable and play behavior follows the selecte
   assert.match(world, /object\.type="button"/);
   assert.match(world, /object\.setAttribute\("aria-label"/);
   assert.match(world, /object\.addEventListener\("click",\(\)=>playWithToy/);
-  assert.match(world, /createToyInteractionRequest\(\{rigId:activeRig,toyId,sceneRevision:session\.revision\}\)/);
+  assert.match(world, /createToyInteractionRequest\(\{sessionId:session\.toySessionId,sequence:\+\+session\.toySequence,rigId:activeRig,toyId,sceneRevision:session\.revision\}\)/);
   assert.match(world, /hermit:toy-interaction-requested/);
   assert.match(world, /Request pending/);
   assert.doesNotMatch(world, /rigPlayCopy/);
