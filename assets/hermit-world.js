@@ -1,3 +1,4 @@
+import { HERMIT_RIGS, getRigToys } from "../src/hermit-rig-catalog.js";
 const $=id=>document.getElementById(id);
 const room=$("room"), speech=$("hermit-speech"), title=$("context-title"), detail=$("context-detail"), state=$("presence-state");
 const session={revision:1,focusedEntity:null,lastIntent:null,turns:0};
@@ -37,3 +38,89 @@ window.addEventListener("hermit:host-observation-accepted",event=>{
   detail.textContent=`Host-confirmed scene update · revision ${observation.revision}`;
   say(observation.kind==="scene-entered"?"I see the Workshop has opened around us.":"Something in our surroundings has changed. Let's take a look.","Attending · host update");
 });
+
+
+// Form-aware toy objects in the inhabited Workshop. This is a deterministic
+// local interaction fixture; physical simulation remains a host/Physics concern.
+const rigPicker = $("active-rig");
+const toyShelf = $("toy-shelf");
+const roomToys = $("room-toys");
+const toyFeedback = $("toy-feedback");
+const toyGlyphs = {
+  "warm-rock":"🪨","scent-trail":"👃","tunnel":"🕳️","rolling-orb":"🔮",
+  "fetch-ball":"⚽","tug-rope":"🪢","scent-puzzle":"🧩","chew-toy":"🦴",
+  "feather-wand":"🪶","hanging-bell":"🔔","perch-maze":"🪜","shiny-chime":"✨",
+  "building-blocks":"🧱","paint-kit":"🎨","marble-run":"⚪","puppet-theatre":"🎭",
+  "rolling-barrel":"🛢️","ground-poles":"🪵","grooming-brush":"🪥","treat-puzzle":"🍪",
+  "rolling-mouse":"🐁","scratching-post":"🪵","sunbeam-platform":"☀️",
+  "burrow-box":"📦","rattle-ball":"🟠","hide-and-seek":"🫣","pack-tug":"🪢",
+  "tracking-puzzle":"🧭","howl-echo":"🔊","hay-maze":"🌾","dig-box":"🪴",
+  "willow-ball":"🟢","tunnel-run":"🕳️","forage-board":"🥬","soft-bell":"🔔",
+  "branch-maze":"🌿","meadow-course":"🌼","treasure-sort":"💰","wind-ribbons":"🎀",
+  "crystal-puzzle":"💎","mountain-perch":"⛰️","glittering-hoard":"✨"
+};
+const rigPlayCopy = {
+  snake:"slithers around it and gives it a curious nudge",
+  dog:"bounds after it, catches it, and proudly brings it back",
+  bird:"flutters over, perches nearby, and investigates it with a peck",
+  humanoid:"reaches out, handles it, and starts making something",
+  horse:"approaches with a careful step and nudges it into motion",
+  cat:"stalks it, pauses, then makes a playful pounce",
+  fox:"circles it, investigates the clues, and tests a hiding place",
+  wolf:"tracks its trail and invites a cooperative turn",
+  rabbit:"hops closer, noses it, and explores the nearest shelter",
+  deer:"steps carefully closer and investigates the forage or course",
+  dragon:"sweeps in on broad wings, carefully grasps it, and arranges it"
+};
+let activeRig = "dog";
+let selectedToy = null;
+let nextToyX = 38;
+function renderRigOptions(){
+  for(const [id,rig] of Object.entries(HERMIT_RIGS)){
+    const option=document.createElement("option");option.value=id;option.textContent=rig.label;rigPicker.append(option);
+  }
+  rigPicker.value=activeRig;
+}
+function renderToyShelf(){
+  toyShelf.replaceChildren();roomToys.replaceChildren();selectedToy=null;
+  for(const toy of getRigToys(activeRig)){
+    const button=document.createElement("button");button.type="button";button.dataset.toy=toy.id;
+    button.textContent=toy.name;button.title=toy.description;button.setAttribute("aria-pressed","false");
+    button.addEventListener("click",()=>placeToy(toy.id));
+    toyShelf.append(button);
+  }
+  toyFeedback.textContent=HERMIT_RIGS[activeRig].label+" toys are ready. Select one to place it in the room.";
+}
+function placeToy(toyId){
+  const toy=getRigToys(activeRig).find(item=>item.id===toyId);if(!toy)return;
+  selectedToy=toyId;
+  const existing=roomToys.querySelector('[data-room-toy="'+toyId+'"]');
+  if(existing){existing.focus();existing.setAttribute("aria-pressed","true");}
+  else{
+    const object=document.createElement("button");object.type="button";object.className="room-toy";
+    object.dataset.roomToy=toyId;object.style.setProperty("--toy-x",(34+(nextToyX%4)*12)+"%");
+    object.style.setProperty("--toy-y",(42+Math.floor(nextToyX/4)*10)+"%");nextToyX++;
+    object.setAttribute("aria-pressed","true");object.setAttribute("aria-label",toy.name+": play with this toy");
+    const glyph=document.createElement("span");glyph.className="glyph";glyph.setAttribute("aria-hidden","true");glyph.textContent=toyGlyphs[toyId]||"🧸";
+    const label=document.createElement("small");label.textContent=toy.name;
+    object.append(glyph,label);object.addEventListener("click",()=>playWithToy(toyId,object));roomToys.append(object);
+  }
+  for(const button of toyShelf.querySelectorAll("button"))button.setAttribute("aria-pressed",String(button.dataset.toy===toyId));
+  toyFeedback.textContent=toy.name+" is now in the room. Select the object to see how "+HERMIT_RIGS[activeRig].label+" Hermit plays with it.";
+  title.textContent=toy.name;detail.textContent=toy.description;say("Oh, a "+toy.name.toLowerCase()+"! Let's see what we can do with it.","Exploring · "+HERMIT_RIGS[activeRig].label);
+}
+function playWithToy(toyId,object){
+  if(!HERMIT_RIGS[activeRig].toys.includes(toyId))return;
+  const toy=getRigToys(activeRig).find(item=>item.id===toyId);if(!toy)return;
+  object.classList.remove("is-played");void object.offsetWidth;object.classList.add("is-played");
+  const response="Hermit "+rigPlayCopy[activeRig]+" the "+toy.name.toLowerCase()+".";
+  toyFeedback.textContent=response;title.textContent="Play · "+toy.name;detail.textContent=response;
+  say(response,"Playing · "+HERMIT_RIGS[activeRig].label);
+  session.lastIntent={kind:"toy-play",rigId:activeRig,toyId,revision:session.revision};
+}
+rigPicker.addEventListener("change",()=>{
+  activeRig=rigPicker.value;renderToyShelf();
+  toyFeedback.textContent="Changed Hermit's form to "+HERMIT_RIGS[activeRig].label+". Previous form's toys were cleared from the room.";
+  say("A new form! Let's see what toys suit this body.","Form changed · "+HERMIT_RIGS[activeRig].label);
+});
+renderRigOptions();renderToyShelf();
