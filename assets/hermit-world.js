@@ -113,7 +113,7 @@ rigPicker.addEventListener("change",()=>{
   toyFeedback.textContent="Changed Hermit's form to "+HERMIT_RIGS[activeRig].label+". Previous form's toys were cleared from the room.";
   say("A new form! Let's see what toys suit this body.","Form changed · "+HERMIT_RIGS[activeRig].label);
 });
-rigPicker.replaceChildren();rigPicker.disabled=true;toyShelf.replaceChildren();environmentStage.hidden=true;
+rigPicker.replaceChildren();rigPicker.disabled=true;toyShelf.replaceChildren();
 
 
 // Environment-first experience: the visitor's world choice constrains forms and affordances.
