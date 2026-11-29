@@ -132,7 +132,7 @@ function renderEnvironment(environmentId){
   room.dataset.environment=environmentId;delete room.dataset.demoStep;
   environmentDescription.textContent=environment.description;
   environmentStage.replaceChildren();environmentStage.hidden=false;
-  for(const item of environment.objects){const element=document.createElement("div");element.className="environment-object";element.dataset.object=item.id;element.dataset.role=item.role;const glyph=document.createElement("span");glyph.className="glyph";glyph.setAttribute("aria-hidden","true");glyph.textContent=item.glyph;const label=document.createElement("small");label.textContent=item.label;element.append(glyph,label);environmentStage.append(element);}
+  for(const item of environment.objects){const element=document.createElement("div");element.className="environment-object";element.dataset.object=item.id;element.dataset.role=item.role;element.setAttribute("role","img");element.setAttribute("aria-label",item.label+" — "+item.role);const glyph=document.createElement("span");glyph.className="glyph";glyph.setAttribute("aria-hidden","true");glyph.textContent=item.glyph;const label=document.createElement("small");label.textContent=item.label;element.append(glyph,label);environmentStage.append(element);}
   rigPicker.replaceChildren();for(const rig of getEnvironmentRigs(environmentId)){const option=document.createElement("option");option.value=rig.id;option.textContent=rig.label;rigPicker.append(option);}
   rigPicker.disabled=false;rigPicker.value=environment.defaultRig;activeRig=environment.defaultRig;updateRigArt();renderToyShelf();
   for(const button of [demoStart,demoNext,demoReset])button.disabled=false;
