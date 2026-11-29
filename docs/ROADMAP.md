@@ -99,6 +99,14 @@ This roadmap distinguishes the domain vision from current executable evidence.
 - [ ] Validate and freeze the approved configuration in SingularityBot and the ServerSC2 match manifest, then execute fire-and-forget.
 - [ ] Trace the human-authored configuration and approval to authoritative match/replay evidence; reject stale, unknown, incompatible, malformed, or unauthorized configurations.
 
+## Singularity Laboratories companion integration
+- [x] Define and test a bounded, versioned, host-neutral Laboratory discovery projection and intent-only proposal contract ([integration contract](SINGULARITY_LABORATORY_INTEGRATION.md)).
+- [x] Add an explicit Laboratory connection status surface to the Hermit Pages experience; it remains disconnected until a trusted host supplies a validated snapshot.
+- [ ] Receive the canonical Laboratory-owned discovery/facility/result projection and mounting guidance from [Singularity Laboratories issue #8](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/8).
+- [ ] Mount Hermit as a companion inside the Laboratory campus/experience without transferring Hermit identity or agency to the Laboratory.
+- [ ] Connect a trusted host adapter with authenticated origin/source, session binding, replay protection, and host-owned authorization.
+- [ ] Demonstrate a read-only laboratory inspection and a host-approved campaign-draft proposal; do not execute campaigns until the Laboratory's admission and evidence path is integrated.
+
 ## Embodiment and interaction
 - [x] Add an isolated .NET consumer conformance harness for the Gestures v1 two-joint armature and NeuralNetworks stateless reach-proposal fixture ([adapter contract and limits](EMBODIED_REACH_ADAPTER.md); live Hermit shell integration is not claimed).
 - [x] Verify the pinned-source .NET harness through exact-commit CI and retain its test evidence ([Hermit #9](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/9)). The run on `b6eece2d9c802cb9eb78ba83e6a43f3fa372780d` passed all 6 tests (0 failed, 0 skipped) against the pinned Gestures and NeuralNetworks snapshots: [run 46090780281](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46090780281).
