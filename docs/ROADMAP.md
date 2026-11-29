@@ -159,6 +159,14 @@ This roadmap distinguishes the domain vision from current executable evidence.
 - [x] Compare Hermit and GUI Pages workflow deployment mechanics and record the pre-step failure evidence.
 - [ ] Identify and resolve the Hermit-specific Pages deployment job admission failure; verify a completed deployment.
 
+## Creative expression
+
+- [x] Add a small model-injected creative session: Hermit chooses a surprising topic, creates a piece in a self-selected form, reflects on it, and produces one bounded revision ([creative-session contract](CREATIVE_SESSIONS.md)). Tests use a fake adapter; a live model connection remains open.
+- [ ] Connect the creative session to a real host-supplied HeadlessAi model adapter.
+- [ ] Give Hermit a simple reviewable creative journal of drafts and accepted revisions, with host-owned persistence and explicit retention.
+- [ ] Explore rendering selected creations as SVGs, diagrams, experiments, or interactive Experiences without making every creation follow the same template.
+- [ ] Consider CreatorNetwork publication only after the CreatorNetwork domain/trust gate is satisfied and a separate publication authorization exists.
+
 ## Definition of done for an embodied vertical slice
 
 A user places a glass container on a counter. Hermit notices it, approaches within safe range, inspects it, proposes a harmless interaction, receives host policy approval where required, performs it through physics-aware adapters, verifies the actual result, and yields immediately when interrupted. Tests cover success, denial, unreachable object, physics rejection, interruption and recovery.
