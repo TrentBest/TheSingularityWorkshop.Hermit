@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {
   createToyInteractionRequest,
   validateToyInteractionRequest,
-  createToyInteractionAdapter
+  createToyInteractionAdapter,
+  createToyInteractionCapabilityProvider
 } from "../src/hermit-toy-interaction.js";
 
 const makeRequest = (sequence = 1, sceneRevision = 7) => createToyInteractionRequest({
@@ -103,4 +104,77 @@ test("adapter contains provider failures and rejects invalid payloads before hos
   assert.equal((await adapter.request(makeRequest())).stage, "resolve-host-state");
   assert.equal((await adapter.request({ ...makeRequest(), requestId: "forged" })).status, "rejected");
   assert.equal(calls, 0);
+});
+
+const toyCapabilityCatalog = () => ({
+  version: 1,
+  capabilities: [{
+    id: "toy.interact", shell: "workshop", title: "Interact with toy",
+    description: "Submit a validated physical toy interaction to the host.",
+    risk: "consequential", approvalRequired: true, examples: ["Play with the selected toy"],
+    inputSchema: {
+      type: "object",
+      properties: {
+        requestId: { type: "string", maxLength: 160 },
+        sessionId: { type: "string", maxLength: 96 },
+        sequence: { type: "integer", minimum: 1 },
+        rigId: { type: "string", maxLength: 32 },
+        toyId: { type: "string", maxLength: 64 },
+        sceneRevision: { type: "integer", minimum: 1 }
+      },
+      required: ["requestId", "sessionId", "sequence", "rigId", "toyId", "sceneRevision"],
+      additionalProperties: false
+    }
+  }]
+});
+
+test("toy capability provider routes exact request through host policy and approval", async () => {
+  const order = [];
+  let handled;
+  const provider = createToyInteractionCapabilityProvider({
+    catalog: toyCapabilityCatalog(), shell: "workshop",
+    authorize: async ({ capability, input }) => {
+      order.push("authorize");
+      assert.equal(capability.id, "toy.interact");
+      assert.equal(input.requestId, "toy:workshop-test-session:1");
+      return { allowed: true };
+    },
+    requestApproval: async ({ input }) => {
+      order.push("approval");
+      assert.equal(input.toyId, "wind-ribbons");
+      return true;
+    },
+    handleInteraction: async input => {
+      order.push("trusted-physics-gestures-handler");
+      handled = input;
+      return { accepted: true, requestId: input.requestId };
+    }
+  });
+  const request = makeRequest();
+  const receipt = await provider.request({ request, authorization: { allowed: false } });
+  assert.deepEqual(order, ["authorize", "approval", "authorize", "trusted-physics-gestures-handler"]);
+  assert.equal(handled.requestId, request.requestId);
+  assert.equal(handled.approvalGranted, true);
+  assert.deepEqual(receipt, { accepted: true, requestId: request.requestId });
+});
+
+test("toy capability provider fails closed on denial and mismatched receipts", async t => {
+  const cases = [
+    ["policy denial", { authorize: async () => ({ allowed: false }) }, "host-policy-denied"],
+    ["approval denial", { requestApproval: async () => false }, "approval-denied"],
+    ["receipt mismatch", { handleInteraction: async () => ({ accepted: true, requestId: "other" }) }, "unconfirmed-host-receipt"]
+  ];
+  for (const [name, overrides, expected] of cases) {
+    await t.test(name, async () => {
+      const provider = createToyInteractionCapabilityProvider({
+        catalog: toyCapabilityCatalog(), shell: "workshop",
+        authorize: async () => ({ allowed: true }), requestApproval: async () => true,
+        handleInteraction: async input => ({ accepted: true, requestId: input.requestId }),
+        ...overrides
+      });
+      const result = await provider.request({ request: makeRequest() });
+      assert.equal(result.accepted, false);
+      assert.equal(result.reason, expected);
+    });
+  }
 });

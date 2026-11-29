@@ -42,3 +42,24 @@ conformance harness. It did not find a live JavaScript-to-Physics/Gestures host
 bridge or a toy-interaction provider. Therefore this adapter is a stricter,
 testable host seam, not a connected simulation. No physical movement is
 claimed.
+
+
+## Generic capability-dispatch integration
+
+Hosts can use `createToyInteractionCapabilityProvider` to route toy requests
+through `createCapabilityDispatcher`. The host must advertise the selected
+capability (default ID `toy.interact`) in its own validated catalog, with a
+closed input schema for `requestId`, `sessionId`, `sequence`, `rigId`,
+`toyId`, and `sceneRevision`. The host supplies its own authorization
+callback, optional approval callback, and trusted interaction handler.
+
+Caller-supplied authorization data is deliberately ignored; the dispatcher
+obtains fresh host policy decisions. Consequential catalog entries pass through
+the dispatcher's approval requirement and post-approval authorization recheck.
+The handler result is not accepted unless it contains `accepted: true` and
+the exact matching request ID. Denials, failures, and mismatched receipts fail
+closed.
+
+This is a reusable integration seam, not a production provider: the repository
+still has no concrete handler connected to a running Physics/Gestures world.
+The catalog declaration alone grants no authority or capability.

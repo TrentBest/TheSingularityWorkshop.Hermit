@@ -1,4 +1,5 @@
 import { HERMIT_RIGS } from "./hermit-rig-catalog.js";
+import { createCapabilityDispatcher } from "./capability-dispatcher.js";
 
 const REQUIRED_CAPABILITIES = Object.freeze(["physics", "gestures"]);
 const schema = "hermit.toy-interaction-request.v1";
@@ -55,6 +56,46 @@ export function validateToyInteractionRequest(value) {
     sceneRevision: value.sceneRevision,
     intent: value.intent,
     requiredCapabilities: REQUIRED_CAPABILITIES
+  });
+}
+
+/**
+ * Adapts the generic host capability dispatcher to the toy interaction request contract.
+ * The host catalog must advertise the selected capability with a closed scalar
+ * input schema for these exact request fields. Only the injected trusted handler
+ * may touch Physics/Gestures.
+ */
+export function createToyInteractionCapabilityProvider({
+  catalog, shell, authorize, requestApproval, handleInteraction,
+  capabilityId = "toy.interact"
+} = {}) {
+  if (typeof handleInteraction !== "function") {
+    throw new TypeError("A trusted host toy-interaction handler is required.");
+  }
+  const dispatcher = createCapabilityDispatcher({
+    catalog, shell, authorize, requestApproval,
+    handlers: {
+      [capabilityId]: async ({ input, approvalGranted }) =>
+        handleInteraction(Object.freeze({ ...input, approvalGranted }))
+    }
+  });
+  return Object.freeze({
+    async request({ request } = {}) {
+      const validated = validateToyInteractionRequest(request);
+      if (!validated) return Object.freeze({ accepted: false, reason: "invalid-request" });
+      const result = await dispatcher.invoke(capabilityId, {
+        requestId: validated.requestId, sessionId: validated.sessionId,
+        sequence: validated.sequence, rigId: validated.rigId,
+        toyId: validated.toyId, sceneRevision: validated.sceneRevision
+      });
+      if (result.status !== "completed") {
+        return Object.freeze({ accepted: false, reason: result.reason ?? result.status });
+      }
+      if (result.result?.accepted !== true || result.result?.requestId !== validated.requestId) {
+        return Object.freeze({ accepted: false, reason: "unconfirmed-host-receipt" });
+      }
+      return Object.freeze({ accepted: true, requestId: validated.requestId });
+    }
   });
 }
 
