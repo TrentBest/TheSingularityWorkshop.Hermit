@@ -13,11 +13,11 @@ export const HERMIT_ENVIRONMENTS = Object.freeze({
       {id:"woodland-exit",label:"Woodland path",glyph:"🌳",role:"destination"}
     ]),
     demonstration:Object.freeze([
-      {id:"approach-grass",title:"Approach through the tall grass",detail:"The fox keeps low and uses the grass as cover while approaching the coop.",gesture:"low-prowl"},
-      {id:"observe-coop",title:"Observe the chickens",detail:"The fox pauses, attends to the coop, and selects a chicken as its target.",gesture:"orient-and-attend"},
-      {id:"take-chicken",title:"Take a chicken",detail:"The fox performs a careful grab-and-carry proposal. The demo illustrates the intended interaction; it is not a simulated animal capture.",gesture:"reach-and-grasp"},
-      {id:"jump-sleeping-dog",title:"Hop over the sleeping dog",detail:"The fox clears the sleeping dog in an authored motion preview. A real result requires Gestures motion and Physics collision evidence.",gesture:"jump-clearance"},
-      {id:"leave",title:"Leave along the woodland path",detail:"The fox exits with the chicken. This is the end of the authored storyboard, not a verified physical outcome.",gesture:"carry-and-trot"}
+      {id:"approach-grass",actionId:"approach-cover",targetId:"tall-grass",title:"Approach through the tall grass",detail:"The fox keeps low and uses the grass as cover while approaching the coop.",gesture:"low-prowl"},
+      {id:"observe-coop",actionId:"attend-to-prey",targetId:"chicken-one",title:"Observe the chickens",detail:"The fox pauses, attends to the coop, and selects a chicken as its target.",gesture:"orient-and-attend"},
+      {id:"take-chicken",actionId:"grasp-and-carry",targetId:"chicken-one",title:"Take a chicken",detail:"The fox performs a careful grab-and-carry proposal. The demo illustrates the intended interaction; it is not a simulated animal capture.",gesture:"reach-and-grasp"},
+      {id:"jump-sleeping-dog",actionId:"clear-obstacle",targetId:"sleeping-dog",title:"Hop over the sleeping dog",detail:"The fox clears the sleeping dog in an authored motion preview. A real result requires Gestures motion and Physics collision evidence.",gesture:"jump-clearance"},
+      {id:"leave",actionId:"carry-to-exit",targetId:"woodland-exit",title:"Leave along the woodland path",detail:"The fox exits with the chicken. This is the end of the authored storyboard, not a verified physical outcome.",gesture:"carry-and-trot"}
     ])
   }),
   "snake-terrarium": Object.freeze({
@@ -30,9 +30,9 @@ export const HERMIT_ENVIRONMENTS = Object.freeze({
       {id:"terrarium-tunnel",label:"Tunnel",glyph:"🕳️",role:"passage"}
     ]),
     demonstration:Object.freeze([
-      {id:"sense",title:"Investigate the habitat",detail:"The snake attends to nearby environmental cues.",gesture:"orient"},
-      {id:"slither",title:"Slither through the tunnel",detail:"A low, undulating movement preview follows the tunnel route.",gesture:"lateral-undulation"},
-      {id:"rest",title:"Settle on the warm stone",detail:"The snake reaches a resting place and becomes still.",gesture:"coil-and-rest"}
+      {id:"sense",actionId:"investigate-habitat",targetId:"shelter",title:"Investigate the habitat",detail:"The snake attends to nearby environmental cues.",gesture:"orient"},
+      {id:"slither",actionId:"traverse-passage",targetId:"terrarium-tunnel",title:"Slither through the tunnel",detail:"A low, undulating movement preview follows the tunnel route.",gesture:"lateral-undulation"},
+      {id:"rest",actionId:"settle-at-rest",targetId:"warm-stone",title:"Settle on the warm stone",detail:"The snake reaches a resting place and becomes still.",gesture:"coil-and-rest"}
     ])
   }),
   "workshop-room": Object.freeze({
@@ -44,9 +44,9 @@ export const HERMIT_ENVIRONMENTS = Object.freeze({
       {id:"field-notes",label:"Field notes",glyph:"📚",role:"knowledge"}
     ]),
     demonstration:Object.freeze([
-      {id:"look-around",title:"Look around",detail:"Hermit attends to the room and its available objects.",gesture:"orient"},
-      {id:"approach-workbench",title:"Approach the workbench",detail:"Hermit moves toward a selected object in the authored preview.",gesture:"approach"},
-      {id:"inspect",title:"Inspect the workbench",detail:"Hermit requests an inspection from the environment host.",gesture:"inspect"}
+      {id:"look-around",actionId:"orient-in-scene",targetId:"workbench",title:"Look around",detail:"Hermit attends to the room and its available objects.",gesture:"orient"},
+      {id:"approach-workbench",actionId:"approach-object",targetId:"workbench",title:"Approach the workbench",detail:"Hermit moves toward a selected object in the authored preview.",gesture:"approach"},
+      {id:"inspect",actionId:"inspect-object",targetId:"workbench",title:"Inspect the workbench",detail:"Hermit requests an inspection from the environment host.",gesture:"inspect"}
     ])
   })
 });
