@@ -366,3 +366,29 @@ test("root encounter stages Hermit behind curtains and supports a reveal",()=>{a
 test("curiosity demonstration labels its authored scene changes",()=>{assert.match(stagePage,/data-prop="workbench"/);assert.match(stagePage,/data-prop="tool"/);assert.match(stagePage,/data-prop="prototype"/);assert.match(stagePage,/scripted demonstration/) });
 
 test("root stage provides ten distinct original SVG character rigs",()=>{const rigs=["snake","dog","bird","humanoid","horse","cat","fox","wolf","rabbit","deer"];for(const rig of rigs){assert.match(stagePage,new RegExp('data-choice="'+rig+'"'));assert.match(rigArtwork,new RegExp('id="rig-'+rig+'"'));}assert.equal((stagePage.match(/data-choice="/g)||[]).length,10);assert.match(stagePage,/id="chosen-hermit"/);assert.match(stageScript,/function setRig\(element,name\)/);assert.match(stagePage,/hand-authored 2D SVG rig illustrations/)});
+
+test("Hermit's rig catalog has eleven forms and each has valid form-specific toys", async () => {
+  const { HERMIT_RIGS, getRigToys, validateRigCatalog } = await import("../src/hermit-rig-catalog.js");
+  const validation = validateRigCatalog();
+  assert.equal(validation.valid, true, validation.errors.join("; "));
+  assert.equal(validation.rigCount, 11);
+  assert.ok(HERMIT_RIGS.dragon);
+  assert.equal(HERMIT_RIGS.dragon.label, "Golden Dragon");
+  assert.equal(getRigToys("dragon").length, 5);
+  for (const [id, rig] of Object.entries(HERMIT_RIGS)) {
+    assert.ok(rig.toys.length >= 4, id + " should have a meaningful toy set");
+    assert.equal(getRigToys(id).length, rig.toys.length);
+    assert.ok(getRigToys(id).every(toy => toy.name && toy.description));
+  }
+  assert.deepEqual(getRigToys("unknown"), []);
+});
+
+test("the stage lets visitors select the western golden dragon and see its toy shelf", () => {
+  assert.match(stagePage, /data-choice="dragon">Golden Dragon/);
+  assert.match(rigArtwork, /id="rig-dragon"/);
+  assert.match(stagePage, /id="toy-shelf"/);
+  assert.match(stagePage, /id="rig-toys"/);
+  assert.match(stageScript, /getRigToys/);
+  assert.match(stageScript, /function renderToys\(name\)/);
+  assert.match(rigArtwork, /dragon-wing/);
+});

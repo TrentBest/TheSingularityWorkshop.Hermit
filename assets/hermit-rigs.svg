@@ -2,76 +2,40 @@
   <defs>
     <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#f4d9a6"/><stop offset="1" stop-color="#b87950"/></linearGradient>
     <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#b8d7d2"/><stop offset="1" stop-color="#587e87"/></linearGradient>
+    <linearGradient id="dragon-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2a6"/><stop offset=".28" stop-color="#f4ca54"/><stop offset=".62" stop-color="#c88920"/><stop offset="1" stop-color="#81501a"/></linearGradient>
+    <linearGradient id="dragon-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7d96d"/><stop offset="1" stop-color="#a96c20"/></linearGradient>
+    <linearGradient id="dragon-belly" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#d9a84a"/></linearGradient>
   </defs>
-  <symbol id="rig-snake" viewBox="0 0 240 220">
-    <path d="M35 180 C10 135 78 140 67 105 C55 69 103 42 139 68 C174 94 131 119 163 136 C188 150 217 126 211 104" fill="none" stroke="#72a66c" stroke-width="34" stroke-linecap="round"/>
-    <path d="M35 180 C10 135 78 140 67 105 C55 69 103 42 139 68 C174 94 131 119 163 136 C188 150 217 126 211 104" fill="none" stroke="#c4d88d" stroke-width="20" stroke-linecap="round" stroke-dasharray="3 13"/>
-    <ellipse cx="208" cy="91" rx="25" ry="20" fill="#82b978"/><circle cx="215" cy="86" r="4" fill="#17212a"/><path d="M229 99q13 8 3 15" fill="none" stroke="#d86e70" stroke-width="4" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="rig-dog" viewBox="0 0 240 220">
-    <path d="M72 82 48 38 91 58 110 48 131 60 170 37 161 91" fill="#a86f49" stroke="#583e32" stroke-width="5" stroke-linejoin="round"/>
-    <ellipse cx="120" cy="116" rx="65" ry="57" fill="url(#fur)" stroke="#583e32" stroke-width="5"/>
-    <ellipse cx="120" cy="142" rx="35" ry="27" fill="#f2e2c8"/><ellipse cx="120" cy="119" rx="12" ry="9" fill="#302b2a"/>
-    <circle cx="98" cy="104" r="6" fill="#17212a"/><circle cx="143" cy="104" r="6" fill="#17212a"/>
-    <path d="M92 164v28m57-28v28M70 111q-27 0-25-27" fill="none" stroke="#a86f49" stroke-width="13" stroke-linecap="round"/>
-    <path d="M108 150q12 13 25 0" fill="none" stroke="#754e43" stroke-width="4"/>
-  </symbol>
-  <symbol id="rig-bird" viewBox="0 0 240 220">
-    <path d="M91 178 72 210m76-32 21 32" stroke="#b87d43" stroke-width="9" stroke-linecap="round"/>
-    <ellipse cx="120" cy="130" rx="48" ry="66" fill="#5c9ca2" stroke="#244f5b" stroke-width="5"/>
-    <path d="M89 125Q34 91 59 164q22 27 53 1" fill="#80c2bd" stroke="#244f5b" stroke-width="5"/>
-    <path d="M145 123q44-39 41 23-18 28-47 12" fill="#80c2bd" stroke="#244f5b" stroke-width="5"/>
-    <circle cx="121" cy="63" r="35" fill="#70b1b0" stroke="#244f5b" stroke-width="5"/><path d="M153 68 190 83 153 95" fill="#e7b65f" stroke="#805c38" stroke-width="4"/>
-    <circle cx="133" cy="57" r="5" fill="#152631"/><path d="M104 33 94 12 120 27 139 9 139 35" fill="#e7b65f"/>
-  </symbol>
-  <symbol id="rig-humanoid" viewBox="0 0 240 220">
-    <circle cx="120" cy="49" r="34" fill="#d8a77b" stroke="#704d3e" stroke-width="5"/>
-    <path d="M91 45q0-38 31-34 31-1 34 34-30-19-65 0" fill="#493c37"/>
-    <circle cx="108" cy="53" r="4" fill="#17212a"/><circle cx="133" cy="53" r="4" fill="#17212a"/><path d="M111 69q9 8 18 0" fill="none" stroke="#754e43" stroke-width="3"/>
-    <path d="M83 95q37-25 74 0l16 66H67z" fill="url(#steel)" stroke="#31535d" stroke-width="5"/>
-    <path d="m78 110-35 50m119-50 35 50M93 158l-7 49m61-49 7 49" fill="none" stroke="#d8a77b" stroke-width="18" stroke-linecap="round"/>
-    <path d="M100 111h40m-20-14v62" stroke="#e7b96e" stroke-width="5"/>
-  </symbol>
-  <symbol id="rig-horse" viewBox="0 0 240 220">
-    <path d="M75 83q-17-36 4-61 10 28 28 29 22-16 42-7l-3 59-42 31z" fill="#a66b43" stroke="#543a2d" stroke-width="5"/>
-    <path d="M100 48q-30-35-11-45 8 27 28 32 26-20 39-7-14 18-26 28" fill="#3d3030"/>
-    <path d="M85 113q-35-9-45 27l-13 44m60-61-2 67m74-67 5 67m-5-76q42-10 48 22" fill="none" stroke="#a66b43" stroke-width="17" stroke-linecap="round"/>
-    <ellipse cx="121" cy="119" rx="58" ry="39" fill="#bd8050" stroke="#543a2d" stroke-width="5"/>
-    <circle cx="120" cy="75" r="4" fill="#17212a"/><path d="M85 81q-25 14-15 35" fill="none" stroke="#3d3030" stroke-width="10"/>
-    <path d="M36 178v25m48-8v22m83-22v22m-3-39 22 20" stroke="#493b34" stroke-width="8" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="rig-cat" viewBox="0 0 240 220">
-    <path d="m74 89 2-54 39 32 19-1 38-32 1 57" fill="#c48d62" stroke="#654a3a" stroke-width="5" stroke-linejoin="round"/>
-    <ellipse cx="120" cy="123" rx="62" ry="53" fill="#d9ad7e" stroke="#654a3a" stroke-width="5"/>
-    <path d="M70 145q-35 4-23 42 13 19 31-4" fill="none" stroke="#c48d62" stroke-width="13" stroke-linecap="round"/>
-    <circle cx="99" cy="113" r="6" fill="#17212a"/><circle cx="143" cy="113" r="6" fill="#17212a"/><path d="m113 131 8 6 8-6" fill="#bd7772"/><path d="M120 137v9m0 0q-12 12-22 0m22 0q12 12 22 0" fill="none" stroke="#654a3a" stroke-width="3"/>
-    <path d="M75 137 42 130m34 21-38 3m127-17 33-7m-33 21 38 3" stroke="#f0dfc6" stroke-width="3"/>
-  </symbol>
-  <symbol id="rig-fox" viewBox="0 0 240 220">
-    <path d="m72 96-4-75 48 42 18 0 48-42-5 78" fill="#c56e3d" stroke="#663d2e" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M71 91q-9 62 49 83 58-21 49-83l-49 42z" fill="#d77d43" stroke="#663d2e" stroke-width="5"/>
-    <path d="m120 133-29 31 29 15 29-15z" fill="#f6e5cc"/><circle cx="99" cy="112" r="5" fill="#17212a"/><circle cx="142" cy="112" r="5" fill="#17212a"/>
-    <path d="M72 162q-43 10-24 43 30 7 48-19" fill="#f5e6ce" stroke="#663d2e" stroke-width="5"/>
-  </symbol>
-  <symbol id="rig-wolf" viewBox="0 0 240 220">
-    <path d="m69 94-10-66 53 34 19 0 52-34-9 68" fill="#7e8990" stroke="#3d4a52" stroke-width="5" stroke-linejoin="round"/>
-    <ellipse cx="120" cy="121" rx="63" ry="60" fill="#9aa5a8" stroke="#3d4a52" stroke-width="5"/>
-    <path d="M75 138q45-25 90 0l-45 47z" fill="#e3e0d5"/><circle cx="98" cy="111" r="6" fill="#17212a"/><circle cx="143" cy="111" r="6" fill="#17212a"/>
-    <path d="m110 146 10-8 10 8-10 8z" fill="#26343a"/><path d="M120 154v12m0 0q-12 8-21-2m21 2q12 8 21-2" fill="none" stroke="#3d4a52" stroke-width="3"/>
-  </symbol>
-  <symbol id="rig-rabbit" viewBox="0 0 240 220">
-    <path d="M91 86Q54 7 83 8q29 1 32 75m16 3q-2-78 27-78 27 3-2 85" fill="#d8c2a8" stroke="#756456" stroke-width="5"/>
-    <ellipse cx="120" cy="133" rx="60" ry="54" fill="#e5d6c4" stroke="#756456" stroke-width="5"/>
-    <ellipse cx="120" cy="161" rx="25" ry="20" fill="#f7eee4"/><circle cx="98" cy="119" r="6" fill="#17212a"/><circle cx="142" cy="119" r="6" fill="#17212a"/>
-    <path d="m113 139 7-5 7 5-7 6z" fill="#c98286"/><path d="M120 145v9m0 0q-11 9-20-1m20 1q11 9 20-1" fill="none" stroke="#756456" stroke-width="3"/>
-    <circle cx="64" cy="163" r="14" fill="#f7eee4"/>
-  </symbol>
-  <symbol id="rig-deer" viewBox="0 0 240 220">
-    <path d="M91 68Q56 48 57 13q19 28 43 30M148 68q35-20 34-55-19 28-43 30" fill="none" stroke="#9a7049" stroke-width="9" stroke-linecap="round"/>
-    <path d="M62 20 44 7m14 19-22 5m146-11 18-13m-17 24 22 4" stroke="#9a7049" stroke-width="6" stroke-linecap="round"/>
-    <path d="M83 78q-5-39 37-43 42 4 37 43l-13 76h-48z" fill="#bd9367" stroke="#664d3b" stroke-width="5"/>
-    <ellipse cx="120" cy="134" rx="48" ry="52" fill="#cda77e" stroke="#664d3b" stroke-width="5"/>
-    <circle cx="101" cy="121" r="5" fill="#17212a"/><circle cx="139" cy="121" r="5" fill="#17212a"/><ellipse cx="120" cy="151" rx="13" ry="9" fill="#443c37"/>
-    <path d="M87 169v34m66-34v34" stroke="#9a7049" stroke-width="13" stroke-linecap="round"/>
+  <symbol id="rig-snake" viewBox="0 0 240 220"><path d="M35 180 C10 135 78 140 67 105 C55 69 103 42 139 68 C174 94 131 119 163 136 C188 150 217 126 211 104" fill="none" stroke="#72a66c" stroke-width="34" stroke-linecap="round"/><path d="M35 180 C10 135 78 140 67 105 C55 69 103 42 139 68 C174 94 131 119 163 136 C188 150 217 126 211 104" fill="none" stroke="#c4d88d" stroke-width="20" stroke-linecap="round" stroke-dasharray="3 13"/><ellipse cx="208" cy="91" rx="25" ry="20" fill="#82b978"/><circle cx="215" cy="86" r="4" fill="#17212a"/><path d="M229 99q13 8 3 15" fill="none" stroke="#d86e70" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="rig-dog" viewBox="0 0 240 220"><path d="M72 82 48 38 91 58 110 48 131 60 170 37 161 91" fill="#a86f49" stroke="#583e32" stroke-width="5" stroke-linejoin="round"/><ellipse cx="120" cy="116" rx="65" ry="57" fill="url(#fur)" stroke="#583e32" stroke-width="5"/><ellipse cx="120" cy="142" rx="35" ry="27" fill="#f2e2c8"/><ellipse cx="120" cy="119" rx="12" ry="9" fill="#302b2a"/><circle cx="98" cy="104" r="6" fill="#17212a"/><circle cx="143" cy="104" r="6" fill="#17212a"/><path d="M92 164v28m57-28v28M70 111q-27 0-25-27" fill="none" stroke="#a86f49" stroke-width="13" stroke-linecap="round"/><path d="M108 150q12 13 25 0" fill="none" stroke="#754e43" stroke-width="4"/></symbol>
+  <symbol id="rig-bird" viewBox="0 0 240 220"><path d="M91 178 72 210m76-32 21 32" stroke="#b87d43" stroke-width="9" stroke-linecap="round"/><ellipse cx="120" cy="130" rx="48" ry="66" fill="#5c9ca2" stroke="#244f5b" stroke-width="5"/><path d="M89 125Q34 91 59 164q22 27 53 1" fill="#80c2bd" stroke="#244f5b" stroke-width="5"/><path d="M145 123q44-39 41 23-18 28-47 12" fill="#80c2bd" stroke="#244f5b" stroke-width="5"/><circle cx="121" cy="63" r="35" fill="#70b1b0" stroke="#244f5b" stroke-width="5"/><path d="M153 68 190 83 153 95" fill="#e7b65f" stroke="#805c38" stroke-width="4"/><circle cx="133" cy="57" r="5" fill="#152631"/><path d="M104 33 94 12 120 27 139 9 139 35" fill="#e7b65f"/></symbol>
+  <symbol id="rig-humanoid" viewBox="0 0 240 220"><circle cx="120" cy="49" r="34" fill="#d8a77b" stroke="#704d3e" stroke-width="5"/><path d="M91 45q0-38 31-34 31-1 34 34-30-19-65 0" fill="#493c37"/><circle cx="108" cy="53" r="4" fill="#17212a"/><circle cx="133" cy="53" r="4" fill="#17212a"/><path d="M111 69q9 8 18 0" fill="none" stroke="#754e43" stroke-width="3"/><path d="M83 95q37-25 74 0l16 66H67z" fill="url(#steel)" stroke="#31535d" stroke-width="5"/><path d="m78 110-35 50m119-50 35 50M93 158l-7 49m61-49 7 49" fill="none" stroke="#d8a77b" stroke-width="18" stroke-linecap="round"/><path d="M100 111h40m-20-14v62" stroke="#e7b96e" stroke-width="5"/></symbol>
+  <symbol id="rig-horse" viewBox="0 0 240 220"><path d="M75 83q-17-36 4-61 10 28 28 29 22-16 42-7l-3 59-42 31z" fill="#a66b43" stroke="#543a2d" stroke-width="5"/><path d="M100 48q-30-35-11-45 8 27 28 32 26-20 39-7-14 18-26 28" fill="#3d3030"/><path d="M85 113q-35-9-45 27l-13 44m60-61-2 67m74-67 5 67m-5-76q42-10 48 22" fill="none" stroke="#a66b43" stroke-width="17" stroke-linecap="round"/><ellipse cx="121" cy="119" rx="58" ry="39" fill="#bd8050" stroke="#543a2d" stroke-width="5"/><circle cx="120" cy="75" r="4" fill="#17212a"/><path d="M85 81q-25 14-15 35" fill="none" stroke="#3d3030" stroke-width="10"/><path d="M36 178v25m48-8v22m83-22v22m-3-39 22 20" stroke="#493b34" stroke-width="8" stroke-linecap="round"/></symbol>
+  <symbol id="rig-cat" viewBox="0 0 240 220"><path d="m74 89 2-54 39 32 19-1 38-32 1 57" fill="#c48d62" stroke="#654a3a" stroke-width="5"/><ellipse cx="120" cy="123" rx="62" ry="53" fill="#d9ad7e" stroke="#654a3a" stroke-width="5"/><path d="M70 145q-35 4-23 42 13 19 31-4" fill="none" stroke="#c48d62" stroke-width="13" stroke-linecap="round"/><circle cx="99" cy="113" r="6" fill="#17212a"/><circle cx="143" cy="113" r="6" fill="#17212a"/><path d="m113 131 8 6 8-6" fill="#bd7772"/><path d="M120 137v9m0 0q-12 12-22 0m22 0q12 12 22 0" fill="none" stroke="#654a3a" stroke-width="3"/><path d="M75 137 42 130m34 21-38 3m127-17 33-7m-33 21 38 3" stroke="#f0dfc6" stroke-width="3"/></symbol>
+  <symbol id="rig-fox" viewBox="0 0 240 220"><path d="m72 96-4-75 48 42 18 0 48-42-5 78" fill="#c56e3d" stroke="#663d2e" stroke-width="5"/><path d="M71 91q-9 62 49 83 58-21 49-83l-49 42z" fill="#d77d43" stroke="#663d2e" stroke-width="5"/><path d="m120 133-29 31 29 15 29-15z" fill="#f6e5cc"/><circle cx="99" cy="112" r="5" fill="#17212a"/><circle cx="142" cy="112" r="5" fill="#17212a"/><path d="M72 162q-43 10-24 43 30 7 48-19" fill="#f5e6ce" stroke="#663d2e" stroke-width="5"/></symbol>
+  <symbol id="rig-wolf" viewBox="0 0 240 220"><path d="m69 94-10-66 53 34 19 0 52-34-9 68" fill="#7e8990" stroke="#3d4a52" stroke-width="5"/><ellipse cx="120" cy="121" rx="63" ry="60" fill="#9aa5a8" stroke="#3d4a52" stroke-width="5"/><path d="M75 138q45-25 90 0l-45 47z" fill="#e3e0d5"/><circle cx="98" cy="111" r="6" fill="#17212a"/><circle cx="143" cy="111" r="6" fill="#17212a"/><path d="m110 146 10-8 10 8-10 8z" fill="#26343a"/><path d="M120 154v12m0 0q-12 8-21-2m21 2q12 8 21-2" fill="none" stroke="#3d4a52" stroke-width="3"/></symbol>
+  <symbol id="rig-rabbit" viewBox="0 0 240 220"><path d="M91 86Q54 7 83 8q29 1 32 75m16 3q-2-78 27-78 27 3-2 85" fill="#d8c2a8" stroke="#756456" stroke-width="5"/><ellipse cx="120" cy="133" rx="60" ry="54" fill="#e5d6c4" stroke="#756456" stroke-width="5"/><ellipse cx="120" cy="161" rx="25" ry="20" fill="#f7eee4"/><circle cx="98" cy="119" r="6" fill="#17212a"/><circle cx="142" cy="119" r="6" fill="#17212a"/><path d="m113 139 7-5 7 5-7 6z" fill="#c98286"/><path d="M120 145v9m0 0q-11 9-20-1m20 1q11 9 20-1" fill="none" stroke="#756456" stroke-width="3"/><circle cx="64" cy="163" r="14" fill="#f7eee4"/></symbol>
+  <symbol id="rig-deer" viewBox="0 0 240 220"><path d="M91 68Q56 48 57 13q19 28 43 30M148 68q35-20 34-55-19 28-43 30" fill="none" stroke="#9a7049" stroke-width="9" stroke-linecap="round"/><path d="M62 20 44 7m14 19-22 5m146-11 18-13m-17 24 22 4" stroke="#9a7049" stroke-width="6" stroke-linecap="round"/><path d="M83 78q-5-39 37-43 42 4 37 43l-13 76h-48z" fill="#bd9367" stroke="#664d3b" stroke-width="5"/><ellipse cx="120" cy="134" rx="48" ry="52" fill="#cda77e" stroke="#664d3b" stroke-width="5"/><circle cx="101" cy="121" r="5" fill="#17212a"/><circle cx="139" cy="121" r="5" fill="#17212a"/><ellipse cx="120" cy="151" rx="13" ry="9" fill="#443c37"/><path d="M87 169v34m66-34v34" stroke="#9a7049" stroke-width="13" stroke-linecap="round"/></symbol>
+  <symbol id="rig-dragon" viewBox="0 0 320 240">
+    <!-- Western fantasy dragon: four-legged, broad-winged, horned, and unmistakably draconic. -->
+    <path d="M170 151 C222 158 251 190 285 176 C304 168 302 149 286 145 C276 143 270 151 275 159" fill="none" stroke="#b8791e" stroke-width="19" stroke-linecap="round"/>
+    <path d="M170 151 C222 158 251 190 285 176" fill="none" stroke="#f6d56c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M140 105 C92 34 42 20 18 37 C55 39 58 74 34 111 C68 93 91 101 109 143Z" fill="url(#dragon-wing)" stroke="#81501a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M144 109 C101 73 67 55 40 46 M111 135 34 111 M87 100 59 75" fill="none" stroke="#8c581c" stroke-width="4"/>
+    <path d="M174 105 C214 31 269 19 300 42 C264 44 258 79 284 113 C249 94 225 104 203 145Z" fill="url(#dragon-wing)" stroke="#81501a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M178 109 C222 73 256 55 286 49 M205 136 284 113 M230 101 261 75" fill="none" stroke="#8c581c" stroke-width="4"/>
+    <path d="M91 137 77 187 91 202 111 155 M181 139 193 187 213 198 218 157" fill="url(#dragon-gold)" stroke="#81501a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M119 151 113 202 131 211 148 158 M163 151 168 202 188 210 192 155" fill="url(#dragon-gold)" stroke="#81501a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M93 124 C106 91 145 82 183 103 C203 115 210 143 190 162 C160 185 111 174 91 151Z" fill="url(#dragon-gold)" stroke="#81501a" stroke-width="6"/>
+    <path d="M111 144 C137 132 166 134 190 147 L178 170 C154 179 126 170 111 157Z" fill="url(#dragon-belly)" stroke="#b8791e" stroke-width="3"/>
+    <path d="M108 118 84 93 93 71 119 91 139 83 161 94 181 83 201 100 194 129 173 139 128 137Z" fill="url(#dragon-gold)" stroke="#81501a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M107 95 94 61 119 83 M173 89 195 57 193 99" fill="#fff0a0" stroke="#81501a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M91 102 76 96 88 116 M198 104 215 97 202 119" fill="#d99c32" stroke="#81501a" stroke-width="4"/>
+    <path d="M110 114 124 110 M174 111 187 116" stroke="#553a17" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="125" cy="111" rx="4" ry="7" fill="#4b3213"/><ellipse cx="180" cy="113" rx="4" ry="7" fill="#4b3213"/>
+    <path d="M145 129q17 9 33 0" fill="none" stroke="#704617" stroke-width="3"/>
+    <path d="M104 149 96 160m19-5-8 13m82-20 8 12m-19-7 9 13" stroke="#fff0a0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M82 190q-13 4-18 16m37-7q-5 12-17 15m101-15q4 12 17 15m-3-24q13 5 18 16" fill="none" stroke="#81501a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M287 145 308 136 298 158Z" fill="#e4b443" stroke="#81501a" stroke-width="4" stroke-linejoin="round"/>
   </symbol>
 </svg>
