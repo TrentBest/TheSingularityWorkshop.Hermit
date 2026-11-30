@@ -73,10 +73,11 @@ test("requires host search and rejects invalid or cancelled requests", async () 
   await assert.rejects(research.research("compass", { signal: controller.signal }), /Host stopped research/);
 });
 
-test("does not accept page HTML or executable result payloads as source content", () => {
+test("rejects page HTML, unknown payloads, and accessor-backed source fields", () => {
   assert.throws(() => normalizeHermitResearchResults([{
-    title: "Example",
-    url: "https://example.org",
-    html: "<script>run()</script>"
-  }]), /snippet/);
+    title: "Example", url: "https://example.org", html: "<script>run()</script>"
+  }]), /plain data record/);
+  const hostile = { url: "https://example.org" };
+  Object.defineProperty(hostile, "title", { enumerable: true, get() { throw new Error("must not execute"); } });
+  assert.throws(() => normalizeHermitResearchResults([hostile]), /plain data record/);
 });
