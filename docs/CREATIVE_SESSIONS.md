@@ -48,7 +48,8 @@ The blog assembler should create a reviewable draft, not publish automatically. 
 
 - Implemented: provider-neutral creative-session orchestration, bounded self-review/revision, cancellation checks, and deterministic tests using a fake model adapter.
 - Existing but separate: browser Workshop, local playground fixture, toy-play demonstration, and voice presentation.
-- Not implemented: live HeadlessAi/provider connection for this flow, web research adapter, reference-image overlay, model-directed building through the playground, session capture, persistent creative journal, or automatic blog assembly/publication.
+- Implemented: a provider-neutral bounded research adapter in `src/hermit-research.js` with host-injected search, query/result budgets, HTTPS-only source URLs, deduplication, retrieval timestamps, immutable source records, cancellation and fail-closed record validation ([contract](HERMIT_RESEARCH_ADAPTER.md)). Its tests use a fake host search function; this is not a live search integration.
+- Not implemented: live HeadlessAi/provider connection for this flow, production search provider, reference panel/overlay, model-directed building through the playground, session capture, persistent creative journal, or automatic blog assembly/publication.
 - Next integration: a single small, host-authorized making session. Do not give the creative loop provider credentials, arbitrary browser access, or publication authority.
 
 The fake adapter tests prove the text sequence and its limits; they do not prove that Hermit has made a live model call or built anything.
