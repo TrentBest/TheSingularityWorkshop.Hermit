@@ -14,9 +14,9 @@ function snapshot(revision, x = 0) {
     }]
   };
 }
-function request(expectedRevision = 0) {
+function request(expectedRevision = 0, requestId = "request-1") {
   return {
-    schemaVersion: 1, requestId: "request-1",
+    schemaVersion: 1, requestId,
     environmentId: "physics-fixture", expectedRevision,
     actorId: "hermit", actionId: "push", targetId: "crate",
     parameters: { force: 2 }
@@ -96,4 +96,42 @@ test("the adapter rejects regressing and cross-environment observations", async 
     })
   });
   await assert.rejects(foreign.perform(request()), /same environment/);
+});
+
+test("a request ID can be attempted only once within one adapter instance", async () => {
+  let executions = 0;
+  const adapter = createPhysicalEnvironmentAdapter({
+    observe: async () => snapshot(0),
+    execute: async () => {
+      executions += 1;
+      return { status: "achieved", observation: snapshot(1, 1) };
+    }
+  });
+  const first = await adapter.perform(request(0, "single-use"));
+  const replay = await adapter.perform(request(1, "single-use"));
+  assert.equal(first.status, "achieved");
+  assert.equal(replay.status, "duplicate-request");
+  assert.equal(executions, 1);
+});
+
+test("concurrent actions serialize and the second stale revision cannot execute", async () => {
+  let revision = 0;
+  let executions = 0;
+  const adapter = createPhysicalEnvironmentAdapter({
+    observe: async () => snapshot(revision),
+    execute: async () => {
+      executions += 1;
+      await new Promise(resolve => setTimeout(resolve, 5));
+      revision += 1;
+      return { status: "achieved", observation: snapshot(revision, revision) };
+    }
+  });
+  const [first, second] = await Promise.all([
+    adapter.perform(request(0, "concurrent-a")),
+    adapter.perform(request(0, "concurrent-b"))
+  ]);
+  assert.equal(first.status, "achieved");
+  assert.equal(second.status, "stale-observation");
+  assert.equal(executions, 1);
+  assert.equal(second.observation.revision, 1);
 });
