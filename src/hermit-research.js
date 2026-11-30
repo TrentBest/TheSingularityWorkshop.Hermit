@@ -31,8 +31,13 @@ function safeHttpsUrl(value, label, { optional = false } = {}) {
 }
 
 function plainRecord(value) {
-  return value !== null && typeof value === "object" && !Array.isArray(value) &&
-    [Object.prototype, null].includes(Object.getPrototypeOf(value));
+  if (value === null || typeof value !== "object" || Array.isArray(value) ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(value))) return false;
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  const allowed = new Set(["title", "url", "snippet", "sourceName", "previewUrl"]);
+  return Reflect.ownKeys(descriptors).every(key =>
+    typeof key === "string" && allowed.has(key) &&
+    descriptors[key].enumerable && Object.hasOwn(descriptors[key], "value"));
 }
 
 /**
