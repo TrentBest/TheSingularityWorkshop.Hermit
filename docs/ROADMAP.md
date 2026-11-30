@@ -162,7 +162,12 @@ This roadmap distinguishes the domain vision from current executable evidence.
 ## Creative expression
 
 - [x] Add a small model-injected creative session: Hermit chooses a surprising topic, creates a piece in a self-selected form, reflects on it, and produces one bounded revision ([creative-session contract](CREATIVE_SESSIONS.md)). Tests use a fake adapter; a live model connection remains open.
-- [ ] Connect the creative session to a real host-supplied HeadlessAi model adapter.
+- [x] Publish the first creative-making field note describing topic discovery, source research, Workshop toys, visible narration, and a source-linked blog/video outcome ([field note](blog/2026-11-30-the-workshop-is-the-story.md)); this documents the direction and does not claim the integrated experience exists.
+- [ ] Connect one real model session to the existing Workshop playground and a small set of host-registered building actions.
+- [ ] Add a bounded web-research adapter and source-aware reference panel; preserve URL, title, retrieval context, attribution and image-reuse restrictions.
+- [ ] Let Hermit propose small building steps, then validate, authorize, execute and verify each step through existing host capability boundaries.
+- [ ] Add explicit, visible host-controlled screen/audio capture for making-session documentation.
+- [ ] Assemble a reviewable blog draft from the session trace, verified facts, source links, selected media and Hermit's commentary; do not auto-publish.
 - [ ] Give Hermit a simple reviewable creative journal of drafts and accepted revisions, with host-owned persistence and explicit retention.
 - [ ] Explore rendering selected creations as SVGs, diagrams, experiments, or interactive Experiences without making every creation follow the same template.
 - [ ] Consider CreatorNetwork publication only after the CreatorNetwork domain/trust gate is satisfied and a separate publication authorization exists.
