@@ -1,6 +1,7 @@
 import { validateWorldStateSnapshot } from "./world-state.js";
 
 export const PHYSICAL_ACTION_SCHEMA_VERSION = 1;
+const MAX_REMEMBERED_REQUESTS = 4096;
 const ID = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/;
 
 function invalid(message) {
@@ -74,6 +75,11 @@ export function createPhysicalActionRequest(value) {
 /**
  * Adapts an owner-supplied environment without implementing physics.
  * The trusted host must authorize a proposal before calling perform().
+ *
+ * Calls are serialized and request IDs are remembered within this adapter
+ * instance. This is process-local defense in depth, not durable replay
+ * protection; the authoritative host must enforce idempotency across restarts
+ * and concurrent adapter instances.
  */
 export function createPhysicalEnvironmentAdapter({ observe, execute } = {}) {
   if (typeof observe !== "function" || typeof execute !== "function") {
@@ -81,6 +87,8 @@ export function createPhysicalEnvironmentAdapter({ observe, execute } = {}) {
   }
   let highestRevision = -1;
   let environmentId = null;
+  const seenRequestIds = new Set();
+  let operationTail = Promise.resolve();
 
   async function readObservation() {
     const snapshot = validateWorldStateSnapshot(await observe());
@@ -95,32 +103,59 @@ export function createPhysicalEnvironmentAdapter({ observe, execute } = {}) {
     return snapshot;
   }
 
+  async function performExclusive(value) {
+    const request = createPhysicalActionRequest(value);
+    if (seenRequestIds.has(request.requestId)) {
+      return Object.freeze({
+        status: "duplicate-request",
+        verified: false,
+        requestId: request.requestId
+      });
+    }
+    if (seenRequestIds.size >= MAX_REMEMBERED_REQUESTS) {
+      return Object.freeze({
+        status: "request-budget-exhausted",
+        verified: false,
+        requestId: request.requestId
+      });
+    }
+    // Consume the ID before observing or invoking. A failed/uncertain attempt
+    // must not be replayed under the same identity within this process.
+    seenRequestIds.add(request.requestId);
+
+    const before = await readObservation();
+    if (request.environmentId !== before.environmentId ||
+        request.expectedRevision !== before.revision) {
+      return Object.freeze({
+        status: "stale-observation", verified: false,
+        requestId: request.requestId, observation: before
+      });
+    }
+    const raw = plainData(await execute(Object.freeze({ request, before })), "execution result");
+    if (!["achieved", "rejected", "interrupted"].includes(raw.status)) {
+      invalid("execution result status must be achieved, rejected, or interrupted.");
+    }
+    const after = validateWorldStateSnapshot(raw.observation);
+    if (after.environmentId !== before.environmentId || after.revision < before.revision) {
+      invalid("post-action observation must belong to the same environment and not regress.");
+    }
+    const verified = raw.status === "achieved" && after.revision > before.revision;
+    highestRevision = Math.max(highestRevision, after.revision);
+    return Object.freeze({
+      status: raw.status === "achieved" && !verified ? "unverified" : raw.status,
+      verified, requestId: request.requestId, observation: after,
+      evidence: raw.evidence === undefined ? null : scalarParameters(raw.evidence)
+    });
+  }
+
   return Object.freeze({
     observe: readObservation,
-    async perform(value) {
-      const request = createPhysicalActionRequest(value);
-      const before = await readObservation();
-      if (request.environmentId !== before.environmentId ||
-          request.expectedRevision !== before.revision) {
-        return Object.freeze({
-          status: "stale-observation", verified: false,
-          requestId: request.requestId, observation: before
-        });
-      }
-      const raw = plainData(await execute(Object.freeze({ request, before })), "execution result");
-      if (!["achieved", "rejected", "interrupted"].includes(raw.status)) {
-        invalid("execution result status must be achieved, rejected, or interrupted.");
-      }
-      const after = validateWorldStateSnapshot(raw.observation);
-      if (after.environmentId !== before.environmentId || after.revision < before.revision) {
-        invalid("post-action observation must belong to the same environment and not regress.");
-      }
-      const verified = raw.status === "achieved" && after.revision > before.revision;
-      return Object.freeze({
-        status: raw.status === "achieved" && !verified ? "unverified" : raw.status,
-        verified, requestId: request.requestId, observation: after,
-        evidence: raw.evidence === undefined ? null : scalarParameters(raw.evidence)
-      });
+    perform(value) {
+      const operation = operationTail.then(() => performExclusive(value));
+      // Keep the queue usable after a failed adapter operation while still
+      // returning the original rejection to the caller.
+      operationTail = operation.catch(() => undefined);
+      return operation;
     }
   });
 }
