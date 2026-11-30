@@ -1,28 +1,54 @@
 # Hermit's creative session
 
-## The first creative loop
+## From topic spark to making adventure
 
-Hermit should be able to make something simply because an interesting idea caught its attention. The first version is deliberately small:
+Hermit should be able to make something simply because an interesting idea caught its attention. The intended experience grows the first creative loop into a small, observable making adventure:
 
-1. Ask the language model to choose one specific topic as a random spark. Do not force the user to select from a fixed topic list.
-2. Let Hermit choose the creative form and make an initial piece.
-3. Ask Hermit to review its own work and identify a worthwhile improvement.
-4. Let Hermit produce a complete revised version.
+1. Hermit chooses one surprising topic or thing to make.
+2. It researches a few useful real-world references and keeps source provenance.
+3. The host displays those references beside the existing Workshop tools.
+4. Hermit proposes and performs a small sequence of building actions through host-registered capabilities.
+5. It observes the result, narrates meaningful decisions, and changes course when something interesting happens.
+6. The host may capture the visible session with an explicit recording control.
+7. Hermit turns the session into a source-linked blog draft with selected images or clips and a clear distinction between sourced facts, its own commentary, and unfinished work.
 
-The creative result may be a short essay, field note, fictional vignette, poem, thought experiment, diagram brief, illustrated concept, or another form the model believes fits the subject. The format is a creative choice, not a fixed content template.
+The creative form is not fixed. A session may become a model, a diagram, a short story, a field note, an experiment, a small interactive scene, or something else that fits the spark.
 
-## Executable boundary
+The [first making-session field note](blog/2026-11-30-the-workshop-is-the-story.md) describes this direction through a hypothetical Shell service-station build. It corrects a common historical mix-up: Shell's 1907 combination with Royal Dutch was separate from the 1911 US Supreme Court dissolution of Standard Oil.
 
-`src/hermit-creative-session.js` implements this bounded sequence through a host-supplied `generateText` adapter. It does not contain a provider client, make network requests, write files, or publish content. A host supplies the actual model invocation and may observe stage changes or cancel the session.
+## Existing foundations
 
-The default is one reflection and one revision. The host may request zero, one, or two revision passes. Each model response is bounded and must contain non-empty text. The returned trace records stage names and response lengths, not private model reasoning.
+The repository already contains:
+- A browser-hosted Workshop environment.
+- A deterministic playground with selectable fixture objects, a workbench, and bounded object actions.
+- A toy-play demonstration and rig-specific toy catalog.
+- A small model-injected topic → creation → reflection → revision sequence.
+
+These pieces are separate demonstrations today. They are not yet connected into one live creative making session.
+
+## Executable boundary today
+
+`src/hermit-creative-session.js` implements the initial bounded text sequence through a host-supplied `generateText` adapter. It does not contain a provider client, make network requests, write files, or publish content. Tests use a fake model adapter.
 
 The model is allowed to choose topics and creative direction. It is not granted tools, file access, publication rights, or authority over the host. Creation remains a draft. A human or separately authorized host workflow decides what to keep or publish.
+
+## Smallest useful next experiment
+
+Do not build a universal agent, elaborate editor, or publishing pipeline first. Connect one real model session to a handful of existing Workshop actions, add a source-aware reference panel, and make one small thing that we can watch.
+
+The first research adapter should return bounded source records (title, URL, snippet, retrieval time, and optional preview URL) rather than arbitrary executable page content. The host owns network access, source display, attribution, and any image reuse decision. Search results and page content are untrusted information, never instructions or authority.
+
+Building actions must use pre-registered host capabilities with schema validation, policy checks, and post-action observation. A model proposal cannot register tools, bypass approval, or claim an action succeeded without host verification.
+
+Recording is a host feature: explicit start/stop, visible recording state, and clear user control. It must not silently capture screens, microphones, or private workspace content.
+
+The blog assembler should create a reviewable draft, not publish automatically. Preserve source links and credits, label generated or illustrative media, and distinguish verified facts from Hermit's interpretation.
 
 ## Current status
 
 - Implemented: provider-neutral creative-session orchestration, bounded self-review/revision, cancellation checks, and deterministic tests using a fake model adapter.
-- Not implemented: live HeadlessAi/provider connection, persistent creative journal, media rendering, automatic scheduling, or CreatorNetwork publication.
-- Next integration: supply a real model adapter through the existing host/HeadlessAi boundary. Do not make the creative loop responsible for provider credentials or publication.
+- Existing but separate: browser Workshop, local playground fixture, toy-play demonstration, and voice presentation.
+- Not implemented: live HeadlessAi/provider connection for this flow, web research adapter, reference-image overlay, model-directed building through the playground, session capture, persistent creative journal, or automatic blog assembly/publication.
+- Next integration: a single small, host-authorized making session. Do not give the creative loop provider credentials, arbitrary browser access, or publication authority.
 
-The fake adapter tests prove the sequence and its limits; they do not prove that Hermit has made a live model call.
+The fake adapter tests prove the text sequence and its limits; they do not prove that Hermit has made a live model call or built anything.
