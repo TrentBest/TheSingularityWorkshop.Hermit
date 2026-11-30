@@ -157,7 +157,7 @@ This roadmap distinguishes the domain vision from current executable evidence.
 - [x] Keep the neural-network lesson separate; do not imply it controls Hermit's body.
 - [x] Assemble Pages as a validated static artifact with documentation and deploy only from development pushes or manual runs.
 - [x] Compare Hermit and GUI Pages workflow deployment mechanics and record the pre-step failure evidence.
-- [ ] Identify and resolve the Hermit-specific Pages deployment job admission failure; verify a completed deployment.
+- [x] Resolve the Hermit-specific Pages deployment job admission failure and verify the exact-head build plus CiAi `deploy / deploy` job succeeded ([run 46326645028](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46326645028), commit `e2c60a47246566a77cd94154fe5cfc471eaa6c9d).
 
 ## Creative expression
 
