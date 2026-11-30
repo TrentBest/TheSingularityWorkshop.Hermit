@@ -76,6 +76,6 @@ The current Hermit runtime's boolean `approvalGranted` is suitable only as a det
 
 - HeadlessAi PR #13 remains draft/open and its own description says the exact report identity/acceptance mapping is pending alignment with CiAi #56 and Foundry #8.
 - Foundry #8 owns the CODE RED lifecycle and durable FSM_API-backed operational state; Hermit must not implement a competing lifecycle.
-- Hermit's Pages source is still unconfirmed as GitHub Actions; no deployment is implied by this integration work.
+- Hermit's Pages source is confirmed as `.github/workflows/pages.yml`: it assembles the static site and delegates deployment to the pinned CiAi reusable workflow. The exact `development` head `e2c60a47246566a77cd94154fe5cfc471eaa6c9d` completed both the build/artifact job and `deploy / deploy` successfully in [run 46326645028](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46326645028). This proves the workflow deployment job completed; it does not by itself verify every public route or browser experience.
 
-No live provider call, repository mutation capability, persistent approval receipt, durable replay, public Pages deployment, package publication, merge, or release is implemented by this document.
+No live provider call, repository mutation capability, persistent approval receipt, durable replay, package publication, merge, or release is implemented by this document. Pages deployment is configured separately and has the successful exact-head workflow evidence linked above.
