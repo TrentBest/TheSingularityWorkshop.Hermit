@@ -1,5 +1,5 @@
 import {createInitialCheckersState,getLegalCheckersMoves,applyCheckersMove,getCheckersWinner,chooseHermitCheckersMove} from "../src/checkers-game.js";
-const $=id=>document.getElementById(id);let state=createInitialCheckersState(),selected=null,history=[];
+const $=id=>document.getElementById(id);let state=createInitialCheckersState(),selected=null,history=[],depth=5;
 function same(a,b){return a.row===b.row&&a.col===b.col}
 function legalFrom(square){return getLegalCheckersMoves(state).filter(m=>same(m.from,square))}
 function describe(move){const p=n=>String.fromCharCode(65+n.col)+(8-n.row);return p(move.from)+"–"+p(move.to)+(move.captures.length?" ×"+move.captures.length:"")}
@@ -29,11 +29,11 @@ function commit(move,who){state=applyCheckersMove(state,move);history.push(who+"
 function hermitTurn(){
  if(state.turn!=="black"||getCheckersWinner(state))return;
  $("status").textContent="Hermit is thinking…";$("reason").textContent="I am evaluating legal moves and looking ahead."; 
- const decision=chooseHermitCheckersMove(state,{depth:5});
+ const decision=chooseHermitCheckersMove(state,{depth});
  if(decision.status!=="chosen")return;
  $("reason").textContent=decision.reason;$("analysis").textContent="Search depth: "+decision.depth+" plies · Position score: "+decision.score;
  commit(decision.move,"Hermit");
 }
-$("new-game").addEventListener("click",()=>{state=createInitialCheckersState();selected=null;history=[];$("reason").textContent="A fresh board. I will look for captures, protect my pieces, and work toward promotion.";$("analysis").textContent="Search depth: 5 plies";render()});
+$("difficulty").addEventListener("change",event=>{depth=Number(event.target.value);$("analysis").textContent="Search depth: "+depth+" plies. Start a new game to apply the new strength."});\n$("new-game").addEventListener("click",()=>{state=createInitialCheckersState();selected=null;history=[];$("reason").textContent="A fresh board. I will look for captures, protect my pieces, and work toward promotion.";$("analysis").textContent="Search depth: "+depth+" plies";render()});
 $("hint").addEventListener("click",()=>{if(state.turn!=="red"||getCheckersWinner(state))return;const decision=chooseHermitCheckersMove(state,{depth:5});$("reason").textContent="If I were playing red, I would choose "+describe(decision.move)+". "+decision.reason;$("analysis").textContent="Hint only; your turn remains yours."});
 render();
