@@ -32,7 +32,8 @@ test("men promote to kings and kings can move backwards",()=>{
  board[6][1]="r";
  let state=applyCheckersMove({board,turn:"red",ply:0},getLegalCheckersMoves({board,turn:"red",ply:0})[0]);
  assert.equal(state.board[7][0],"R");
- const kingMoves=getLegalCheckersMoves(state);
+ const kingTurn={...state,turn:"red"};
+ const kingMoves=getLegalCheckersMoves(kingTurn);
  assert.ok(kingMoves.some(m=>m.to.row===6&&m.to.col===1));
 });
 test("Hermit chooses only a legal move and reports a reason",()=>{
