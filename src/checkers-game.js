@@ -17,7 +17,7 @@ function directions(piece) {
   if (piece === "R" || piece === "B") return [-1, 1];
   return [FORWARD[sideOf(piece)]];
 }
-function captureSequences(board, row, col, piece, captures = []) {
+function captureSequences(board, row, col, piece, origin = {row,col}, captures = []) {
   const side = sideOf(piece), sequences = [];
   for (const dr of directions(piece)) for (const dc of [-1, 1]) {
     const middle = { row: row + dr, col: col + dc };
@@ -31,29 +31,20 @@ function captureSequences(board, row, col, piece, captures = []) {
     const promoted = piece === PIECE[side] && landing.row === PROMOTION_ROW[side];
     next[landing.row][landing.col] = promoted ? piece.toUpperCase() : piece;
     const taken = [...captures, middle];
-    if (promoted) sequences.push({ from: null, to: landing, captures: taken });
+    if (promoted) sequences.push({ from: origin, to: landing, captures: taken });
     else {
-      const continuations = captureSequences(next, landing.row, landing.col, piece, taken);
+      const continuations = captureSequences(next, landing.row, landing.col, piece, origin, taken);
       if (continuations.length) sequences.push(...continuations);
-      else sequences.push({ from: null, to: landing, captures: taken });
+      else sequences.push({ from: origin, to: landing, captures: taken });
     }
   }
   return sequences;
 }
 function allCaptures(board, side) {
   const result = [];
-  for (let row=0; row<SIZE; row++) for (let col=0; col<SIZE; col++) {
+  for (let row = 0; row < SIZE; row++) for (let col = 0; col < SIZE; col++) {
     const piece = board[row][col];
-    if (sideOf(piece) !== side) continue;
-    for (const sequence of captureSequences(board,row,col,piece)) {
-      // Recover the origin by reversing the final landing and capture path.
-      const first = sequence.captures[0];
-      const dr = Math.sign(sequence.to.row - first.row);
-      const dc = Math.sign(sequence.to.col - first.col);
-      const origin = { row: first.row - dr, col: first.col - dc };
-      if (inside(origin.row,origin.col) && sameSquare(origin,{row,col}))
-        result.push({ from: origin, to: sequence.to, captures: sequence.captures });
-    }
+    if (sideOf(piece) === side) result.push(...captureSequences(board, row, col, piece));
   }
   return result;
 }
