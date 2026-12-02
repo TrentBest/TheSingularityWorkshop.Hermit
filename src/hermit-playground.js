@@ -138,7 +138,8 @@ export function createHermitPlayground({ objects = DEFAULT_OBJECTS, policy } = {
   }
 
   return Object.freeze({
-    capabilities: () => PLAYGROUND_CAPABILITY_CATALOG.capabilities,
+    capabilities: () => PLAYGROUND_CAPABILITY_CATALOG.capabilities.map(({ id, version = "1.0.0", risk, approvalRequired }) =>
+      Object.freeze({ id, version, risk, approvalRequired })),
     addObject: async ({ name, description, shape = "box", dimensions, position, rotation, material = "wood", affordances = ["inspect", "move"] }) => {
       const id = "player-object-" + nextCustomObject;
       const candidate = {
