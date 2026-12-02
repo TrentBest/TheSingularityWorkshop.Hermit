@@ -100,6 +100,44 @@ test("enforces task timeout even when an adapter does not settle", async () => {
   assert.equal(response.error.code, "TIMEOUT");
 });
 
+test("reports when a timed-out adapter may continue after the runtime returns", async () => {
+  let markStarted;
+  const started = new Promise(resolve => { markStarted = resolve; });
+  let releaseAdapter;
+  const adapterGate = new Promise(resolve => { releaseAdapter = resolve; });
+  let markFinished;
+  const finished = new Promise(resolve => { markFinished = resolve; });
+  let sideEffectApplied = false;
+  const { runtime } = setup({
+    invoke: async () => {
+      markStarted();
+      await adapterGate;
+      sideEffectApplied = true;
+      markFinished();
+      return { changed: true };
+    }
+  });
+
+  const pending = runtime.execute({
+    task: "Inspect the compass.",
+    planner: async () => ({ capabilityId: "inspect-item", arguments: { name: "compass" } }),
+    timeoutMs: 20
+  });
+  await started;
+  const response = await pending;
+
+  assert.equal(response.error.code, "TIMEOUT");
+  assert.equal(response.error.adapterMayStillBeRunning, true);
+  assert.ok(response.trace.some(event =>
+    event.event === "execution-interrupted" && event.adapterMayStillBeRunning === true
+  ));
+  assert.equal(sideEffectApplied, false);
+
+  releaseAdapter();
+  await finished;
+  assert.equal(sideEffectApplied, true);
+});
+
 test("bounds serialized tool output", async () => {
   const { runtime, planner } = setup({ maxOutputBytes: 12, invoke: async () => ({ description: "This is much too large." }) });
   const response = await runtime.execute({ task: "Inspect the compass.", planner });
