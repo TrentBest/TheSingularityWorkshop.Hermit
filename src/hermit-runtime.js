@@ -257,6 +257,7 @@ export class HermitRuntime {
       else signal.addEventListener("abort", onCallerAbort, { once: true });
     }
     const executionSignal = controller.signal;
+    let capabilityInvocationStarted = false;
 
     try {
       if (typeof task !== "string" || task.length === 0 || task.length > this.maxTaskLength) {
@@ -302,7 +303,10 @@ export class HermitRuntime {
       }
       record("execution-started", { capabilityId: capability.id, version: capability.version });
       const result = await raceWithSignal(
-        () => capability.invoke(structuredClone(safeArguments), { signal: executionSignal }),
+        () => {
+          capabilityInvocationStarted = true;
+          return capability.invoke(structuredClone(safeArguments), { signal: executionSignal });
+        },
         executionSignal
       );
       const safeResult = snapshotJsonOutput(result);
@@ -322,10 +326,23 @@ export class HermitRuntime {
         : executionSignal.aborted && executionSignal.reason instanceof HermitError
           ? executionSignal.reason
           : new HermitError("ADAPTER_FAILED", "Capability or planner execution failed.");
+      const adapterMayStillBeRunning = capabilityInvocationStarted &&
+        (normalized.code === "CANCELLED" || normalized.code === "TIMEOUT");
+      if (adapterMayStillBeRunning) {
+        record("execution-interrupted", {
+          capabilityId: capability?.id,
+          version: capability?.version,
+          adapterMayStillBeRunning: true
+        });
+      }
       record("task-failed", { code: normalized.code });
       return Object.freeze({
         status: normalized.code === "CANCELLED" ? "cancelled" : "failed",
-        error: Object.freeze({ code: normalized.code, message: normalized.message }),
+        error: Object.freeze({
+          code: normalized.code,
+          message: normalized.message,
+          ...(adapterMayStillBeRunning ? { adapterMayStillBeRunning: true } : {})
+        }),
         trace: Object.freeze(trace),
       });
     } finally {
