@@ -1,3 +1,7 @@
+# The Singularity Workshop animated moniker
+
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 # HeadlessAi Integration Boundary
 
 ## Status
@@ -9,12 +13,20 @@ This document specifies the intended boundary; it does not claim a live Headless
 | Concern | Owner | Boundary |
 |---|---|---|
 | Provider protocol, one bounded model invocation, normalized response and provenance | HeadlessAi | Returns data/proposals; grants no authority |
-| Task lifecycle, leases, retry/time/cost budgets, CODE RED state, repository operation authorization and human handoff | FSM_Foundry | Trusted orchestration/control plane |
+| Task lifecycle, leases, retry/time/cost budgets, CODE RED state, repository operation authorization and human handoff | FSM_Execution | Trusted orchestration/control plane |
 | CI execution facts and canonical `ciai.test-results.v1` report | CiAi | Reports evidence; does not authorize repair |
 | Capability registry, proposal validation, policy mediation, execution coordination and trace | Hermit | Executes only registered capabilities after trusted host policy |
 | Durable task/run journal and replay of operational state | Foundry | Must not be replaced by a second mutable Hermit status machine |
 
-Hermit must not duplicate Foundry's lifecycle or authorization state machine. Its capability runtime is an execution boundary inside a trusted host, not a substitute control plane.
+Hermit must not duplicate FSM_Execution's lifecycle or authorization state machine. Its capability runtime is an execution boundary inside a trusted host, not a substitute control plane.
+
+## Current HeadlessAi API and host bridge
+
+The canonical `development` branch currently documents a .NET constructor-based API centered on `HeadlessAiProfile`, `HeadlessAiAgentTemplate`, an explicit protocol adapter, an injected `HttpClient`, and `SendAsync(HeadlessAiInput)`. It is a bounded input-to-response HTTP invocation—not a resumable agent loop. The resumable agent-turn contract described by PR #13 is on an open, draft, unmerged feature branch (reviewed head `2f77c517be8093f3cc8a12a3f9455768e4bc321a`); it is not a dependency Hermit can safely compile against today.
+
+Hermit's current runtime is JavaScript, while HeadlessAi is a .NET library. They cannot be wired together by adding a package reference to the browser runtime. A real integration therefore needs an explicit server-side .NET host bridge: the browser sends a bounded request to the authenticated host; the host constructs the current HeadlessAi caller, supplies credentials from server-side secret storage, performs the invocation, validates and bounds the response, and returns inert proposal data. Provider credentials must never enter browser code, browser storage, Pages artifacts, or model-visible task context. This bridge is not implemented yet. The host bridge must not expose a generic shell, arbitrary URL fetch, or unrestricted repository operation endpoint.
+
+The model response remains an untrusted proposal. The bridge must validate a versioned request/response schema and bind the response to the authenticated user, task, host session, and authorized scope before passing candidate data into Hermit's existing capability dispatcher. Hermit then re-resolves the registered capability and arguments, invokes host policy, obtains an authenticated approval decision where required, and dispatches only after those checks. HeadlessAi does not own Hermit's memory, durable task lifecycle, approval receipts, capability registry, or action execution.
 
 ## Expected evidence handoff
 
@@ -27,7 +39,7 @@ HeadlessAi PR #13 introduces a host-supplied `HeadlessAiAcceptedCiReportContext`
 - `WorkflowRunId` and `RunAttempt`: run identity and attempt;
 - `CandidateCommitSha`: candidate to which the accepted report is bound.
 
-The context validates byte/digest consistency and candidate binding. **That does not authenticate the report or prove that the host accepted it.** Foundry must authenticate ingress and bind the report to its persisted dispatch/run/artifact identity before constructing this context. CiAi remains authoritative for report semantics and CI verdicts; HeadlessAi must not parse or re-evaluate the report.
+The context validates byte/digest consistency and candidate binding. **That does not authenticate the report or prove that the host accepted it.** FSM_Execution must authenticate ingress and bind the report to its persisted dispatch/run/artifact identity before constructing this context. CiAi remains authoritative for report semantics and CI verdicts; HeadlessAi must not parse or re-evaluate the report.
 
 The task envelope also carries repository, authorized branch, base/candidate commit identities, task/correlation identity and bounded evidence references. The final field mapping must be aligned against CiAi issue #56 and Foundry issue #8 before an end-to-end adapter is implemented.
 
@@ -43,13 +55,13 @@ A future adapter may translate a HeadlessAi result into the existing Hermit plan
 
 The safe path is:
 
-1. Foundry creates a task-scoped request from validated task state and accepted CI evidence.
+1. FSM_Execution creates a task-scoped request from validated task state and accepted CI evidence.
 2. HeadlessAi performs one bounded provider invocation and returns a provenance-bound result.
 3. A host-owned adapter extracts only the supported proposal data into inert plain data.
 4. Hermit resolves the proposed capability from its pre-registered allowlist and snapshots arguments against that capability's schema.
 5. Trusted host policy evaluates the task, capability identity/version, and validated arguments.
 6. Denial stops. Approval-required work stops until Foundry supplies an explicit, authenticated approval decision through the host boundary.
-7. Only then may the registered adapter run; the result and trace return to Foundry for lifecycle/journal handling.
+7. Only then may the registered adapter run; the result and trace return to FSM_Execution for lifecycle/journal handling.
 
 The current Hermit runtime's boolean `approvalGranted` is suitable only as a deterministic test seam. It is not a durable approval receipt and must not be treated as the production Foundry authorization contract.
 
@@ -61,7 +73,7 @@ The current Hermit runtime's boolean `approvalGranted` is suitable only as a det
 - Keep report text and model output inert; enforce size, schema, and serialization bounds before policy evaluation.
 - Never infer approval from a provider response, model consensus, valid JSON, a matching digest, or a green result alone.
 - Never allow the adapter to write to `master` or `development`, merge, publish, release, deploy, delete branches, or expose credentials.
-- Bound each invocation and each action. Foundry owns loop budgets, retries, duplicate/out-of-order callback handling, durable replay, and human escalation.
+- Bound each invocation and each action. FSM_Execution owns loop budgets, retries, duplicate/out-of-order callback handling, durable replay, and human escalation.
 - Preserve failed attempts and their evidence; a later green run must not erase earlier failures.
 
 ## Implementation sequence
@@ -70,7 +82,7 @@ The current Hermit runtime's boolean `approvalGranted` is suitable only as a det
 2. Wait for the HeadlessAi contract to stabilize on its canonical development branch; do not bind Hermit to an unmerged draft shape.
 3. Define a narrow, versioned adapter contract and deterministic fixtures for valid, stale, mismatched, malformed, and unaccepted reports.
 4. Add adversarial tests proving provider output cannot grant capabilities, change task scope, or satisfy approval.
-5. Integrate only after Foundry exposes a trusted task/evidence/authorization seam and the complete loop can be tested without privileged side effects.
+5. Integrate only after FSM_Execution exposes a trusted task/evidence/authorization seam and the complete loop can be tested without privileged side effects.
 
 ## Current blockers
 
@@ -79,3 +91,7 @@ The current Hermit runtime's boolean `approvalGranted` is suitable only as a det
 - Hermit's Pages source is confirmed as `.github/workflows/pages.yml`: it assembles the static site and delegates deployment to the pinned CiAi reusable workflow. The exact `development` head `e2c60a47246566a77cd94154fe5cfc471eaa6c9d` completed both the build/artifact job and `deploy / deploy` successfully in [run 46326645028](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46326645028). This proves the workflow deployment job completed; it does not by itself verify every public route or browser experience.
 
 No live provider call, repository mutation capability, persistent approval receipt, durable replay, package publication, merge, or release is implemented by this document. Pages deployment is configured separately and has the successful exact-head workflow evidence linked above.
+
+---
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="420" /></p>
