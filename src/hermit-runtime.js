@@ -258,6 +258,7 @@ export class HermitRuntime {
     }
     const executionSignal = controller.signal;
     let capabilityInvocationStarted = false;
+    let invokedCapability = null;
 
     try {
       if (typeof task !== "string" || task.length === 0 || task.length > this.maxTaskLength) {
@@ -277,6 +278,7 @@ export class HermitRuntime {
       record("proposal-received", { capabilityId: proposal.capabilityId });
       const capability = this.registry.resolve(proposal.capabilityId);
       if (!capability) throw new HermitError("UNKNOWN_CAPABILITY", "Proposed capability is not registered.", { capabilityId: proposal.capabilityId });
+      invokedCapability = capability;
       const safeArguments = snapshotArguments(proposal.arguments, capability.inputSchema);
       const serializedArguments = JSON.stringify(safeArguments);
       if (byteLength(serializedArguments) > DEFAULT_MAX_ARGUMENT_BYTES) {
@@ -330,8 +332,8 @@ export class HermitRuntime {
         (normalized.code === "CANCELLED" || normalized.code === "TIMEOUT");
       if (adapterMayStillBeRunning) {
         record("execution-interrupted", {
-          capabilityId: capability?.id,
-          version: capability?.version,
+          capabilityId: invokedCapability?.id,
+          version: invokedCapability?.version,
           adapterMayStillBeRunning: true
         });
       }
