@@ -148,3 +148,25 @@ test("streams task lifecycle events before the final result", async () => {
   assert.ok(observed.includes("task-verified-complete"));
   assert.deepEqual(observed, response.trace.map(event => event.event));
 });
+
+
+test("the host dispatcher rechecks authority after approval before mutating the Workshop", async () => {
+  let policyCalls = 0;
+  const playground = createHermitPlayground({
+    policy: async () => {
+      policyCalls += 1;
+      // Runtime preflight and dispatcher pre-approval checks allow the action.
+      // The final dispatch check revokes the grant while the user is approving.
+      return policyCalls < 3 ? "allow" : "deny";
+    }
+  });
+
+  const response = await playground.moveToWorkbench("glass", { approvalGranted: true });
+  const snapshot = await playground.snapshot();
+
+  assert.equal(policyCalls, 3);
+  assert.equal(response.status, "failed");
+  assert.equal(response.error.code, "POLICY_DENIED");
+  assert.equal(snapshot.objects.find(item => item.id === "glass").location, "workshop");
+  assert.equal(snapshot.revision, 0);
+});
