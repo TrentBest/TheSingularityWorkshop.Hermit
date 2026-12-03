@@ -34,6 +34,7 @@ function hermitTurn(){
  $("reason").textContent=decision.reason;$("analysis").textContent="Search depth: "+decision.depth+" plies · Position score: "+decision.score;
  commit(decision.move,"Hermit");
 }
-$("difficulty").addEventListener("change",event=>{depth=Number(event.target.value);$("analysis").textContent="Search depth: "+depth+" plies. The next Hermit move will use this strength."});\n$("new-game").addEventListener("click",()=>{state=createInitialCheckersState();selected=null;history=[];$("reason").textContent="A fresh board. I will look for captures, protect my pieces, and work toward promotion.";$("analysis").textContent="Search depth: "+depth+" plies";render()});
+$("difficulty").addEventListener("change",event=>{depth=Number(event.target.value);$("analysis").textContent="Search depth: "+depth+" plies. The next Hermit move will use this strength."});
+$("new-game").addEventListener("click",()=>{state=createInitialCheckersState();selected=null;history=[];$("reason").textContent="A fresh board. I will look for captures, protect my pieces, and work toward promotion.";$("analysis").textContent="Search depth: "+depth+" plies";render()});
 $("hint").addEventListener("click",()=>{if(state.turn!=="red"||getCheckersWinner(state))return;const decision=chooseHermitCheckersMove(state,{depth:5});$("reason").textContent="If I were playing red, I would choose "+describe(decision.move)+". "+decision.reason;$("analysis").textContent="Hint only; your turn remains yours."});
 render();
