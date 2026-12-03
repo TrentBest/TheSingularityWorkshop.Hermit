@@ -97,3 +97,26 @@ No live provider call, repository mutation capability, persistent approval recei
 ---
 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="420" /></p>
+
+
+## Cross-repository coordination refresh — 2026-12-03 UTC
+
+The ownership split is now checked against the live roadmap records:
+
+- **CiAi #56** owns the first vertical slice: self-observation of exact CI identity, concise workflow summaries, optional host-configured reporting destination, versioned bounded report delivery, and retry-safe CODE RED handoff. Its acceptance requires a report tied to the exact run attempt and commit SHA, with explicit not-configured/delivered/rejected/failed delivery states.
+- **CiAi #27** owns the broader exact-SHA evidence packet and bounded rerun callback contract: repository/ref/SHA validation, job/step outcomes, attempt preservation, artifact references, and delivery to the originating FSM_Execution correlation.
+- **HeadlessAi #10** owns provider-neutral resumable turns and preservation of prior-turn/attempt lineage. Its contract explicitly treats CI evidence as untrusted context and model responses as proposals, not executable authority. PR #13 remains the implementation candidate, still draft and unmerged.
+- **FSM_Execution #8** owns CODE RED task lifecycle, leases, bounded retry decisions, durable replay, authorization, and human handoff. Its FSM_API requirement means the operational lifecycle must use FSM_API as the actual transition engine; it must not be recreated inside Hermit.
+- **MyVR** remains the first end-to-end pilot. A Hermit adapter is not evidence that the full CODE RED loop works.
+
+This separates two related CiAi deliverables rather than treating #56 and #27 as interchangeable: #56 is the first self-development/reporting vertical slice; #27 is the detailed cross-repository feedback/rerun contract. The final report identity, acceptance receipt, and field mapping must be agreed across those owners before Hermit consumes a report.
+
+### Hermit latest exact-head verification
+
+The current Hermit documentation commit is `1e5cb27209255e3210271851a12f8bf2d93008e6`. All three workflows completed successfully on that exact SHA:
+
+- [Verify Hermit run 47008445895](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47008445895) — success.
+- [Sith Policy run 47008445876](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47008445876) — success.
+- [Pages build and deploy run 47008446563](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47008446563) — success.
+
+The Pages workflow's successful completion is deployment evidence for this commit, not a claim that every interactive browser path has been manually exercised. No HeadlessAi dependency, provider invocation, host bridge, credential, merge, release, or package publication was introduced by this checkpoint.
