@@ -32,16 +32,29 @@ The model response remains an untrusted proposal. The bridge must validate a ver
 
 HeadlessAi PR #13 introduces a host-supplied `HeadlessAiAcceptedCiReportContext`. Its current draft contract contains:
 
-- `SchemaVersion`: currently `ciai.test-results.v1`;
-- `ReportIdentity`: stable identity assigned by the report owner;
-- `CanonicalReportJson`: exact canonical report text;
-- `ReportSha256`: SHA-256 of the exact UTF-8 bytes;
-- `WorkflowRunId` and `RunAttempt`: run identity and attempt;
-- `CandidateCommitSha`: candidate to which the accepted report is bound.
+- `Schema`: currently requires `ciai.test-results`;
+- `ReportIdentity`: exactly `sha256:` plus the lowercase digest of the report's exact canonical UTF-8 bytes;
+- `CanonicalReportJson` and `ReportSha256`: the original canonical report bytes and their SHA-256;
+- `Repository`, `WorkflowPath`, `WorkflowRunId`, and `RunAttempt`;
+- `CandidateCommitSha`: the candidate to which the accepted report is bound;
+- `AuthoritativeWorkflowEvidenceSha256`: digest of the separate authoritative workflow-evidence v2 packet;
+- `NoticeIdentitySha256` and nested provider-observed source-artifact provenance.
 
-The context validates byte/digest consistency and candidate binding. **That does not authenticate the report or prove that the host accepted it.** FSM_Execution must authenticate ingress and bind the report to its persisted dispatch/run/artifact identity before constructing this context. CiAi remains authoritative for report semantics and CI verdicts; HeadlessAi must not parse or re-evaluate the report.
+The context validates bounds, digest consistency, report identity derivation, and task/candidate lineage. **It does not authenticate the report or prove that the host accepted it.** FSM_Execution must authenticate ingress and bind the report to its persisted dispatch/run/artifact identity before constructing this context. CiAi remains authoritative for report semantics and CI verdicts; HeadlessAi must not parse or re-evaluate the report.
 
-The task envelope also carries repository, authorized branch, base/candidate commit identities, task/correlation identity and bounded evidence references. The final field mapping must be aligned against CiAi issue #56 and FSM_Execution issue #8 before an end-to-end adapter is implemented.
+### Contract mismatch found — 2026-12-03
+
+A direct source comparison of HeadlessAi PR #13 with CiAi `development` reveals a blocking wire-identity mismatch:
+
+- CiAi's `CiTestResultReport.CurrentSchema` is `ciai.test-results.v1` (contract version 1).
+- Its `CiTestResultFoundryNoticeEnqueuer` publishes that exact canonical report under capability `ciai.test-results`, capability version `1`.
+- HeadlessAi PR #13's `HeadlessAiAcceptedCiReportContext.RequiredSchema` currently requires `ciai.test-results` and rejects any other schema value.
+
+The HeadlessAi field is named `Schema`, and its required value is not the actual report's schema. Since the report identity and digest cover the exact canonical UTF-8 bytes, a host must not "fix" this by rewriting the report schema or parsing and reserializing it. The owners must align the accepted-report contract with CiAi's canonical `ciai.test-results.v1` bytes while preserving exact-byte digest and identity semantics. Until that happens, the actual CiAi report cannot be passed through the draft HeadlessAi accepted-report factory unchanged.
+
+There is a second, distinct CiAi surface: `CiWorkflowEvidencePacketV2` uses schema `ciai.workflow-evidence.v2`, contract version 2, and carries the provider-observed run plus host-registered required-check observations. It is not the same document as the `ciai.test-results.v1` diagnostics report. HeadlessAi's draft context carries an `AuthoritativeWorkflowEvidenceSha256` for this v2 packet and nested source-artifact provenance, but not the v2 packet itself. The host therefore has to authenticate and correlate both artifacts independently, then supply the exact report bytes plus the accepted v2 digest and matching source-artifact facts. Do not collapse the two schemas into one or treat either digest as authentication.
+
+This is a concrete contract-alignment task for CiAi #56/#27, HeadlessAi #10/PR #13, and FSM_Execution #8. It should be resolved by the owning repositories before Hermit adds an adapter. The task envelope also carries repository, authorized branch, base/candidate commit identities, task/correlation identity and bounded evidence references. The final field mapping must be agreed across those owners.
 
 ## Proposal consumption in Hermit
 
