@@ -198,3 +198,35 @@ Hermit's consumer questions and owner-repository responses are tracked in [Hermi
 GitHub coordination convention:
 - **Issue:** ask a question, record a requirement, propose work, or coordinate across repositories.
 - **Pull request:** propose a concrete code/documentation change for review, usually against that repository's development branch.
+
+
+## Canonical owner-contract audit — 2026-12-03
+
+This audit pins the consumer boundary to the owner repositories' inspected `development` snapshots. It is a mapping of currently available evidence, not a claim that the canonical character/session integration is complete.
+
+| Owner source | Exact inspected revision | What is currently real | What it does not establish |
+|---|---|---|---|
+| [SURPS](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem) | `5d75c6f22d408e7c9e1f6f0da64ea3678b74c023` | `schemas/character-capability.schema.json` defines one capability/adversity trait; `src/TheSingularityWorkshop.SURPS.Core/SceneSession.cs` implements a minimal revisioned scene aggregate, observer-scoped scene projection, and proposal/adjudication proof; Character Studio and SVG sheets are presentation/draft prototypes. | Issue [SURPS #7](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/7) remains open. There is no accepted portable whole-character identity/serialization envelope, canonical validator, extension/migration policy, or participant-knowledge wire contract in this snapshot. |
+| [SingularityCity](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity) | `80caf8a3b367d99ba14c0fb9212594f91d103210` | `schemas/npc-candidate-set.schema.json` and `data/npc-generation/greenhollow-candidates.json` define deterministic City-context candidate suggestions; the generator binds suggestions to City place/route IDs. | These candidate IDs are generation artifact IDs, not canonical person identities. Each candidate is explicitly `awaiting-surps-character-binding`; the City generator does not yet emit accepted SURPS characters or authoritative resident behavior. |
+| Hermit consumer | `f7a425ac80bfe7369002fb59d31a15bc2243134a` | `src/surps-observation.js` validates a bounded immutable host projection; `src/surps-role-context.js` selects one participant and an explicit subset of that participant's knowledge; deterministic embassy-reception fixtures exercise player/companion/two-NPC contexts and fake inference. | The observation fields (`condition`, `location`, `knownFacts`, etc.) are Hermit's temporary projection fields, not claims about the canonical SURPS character schema. No production SURPS/City runtime adapter exists. |
+
+### Mapping rule
+
+Hermit must not map a similarly named field merely because it exists in a local fixture. The canonical identity, character definition, portable capabilities/training, anatomy/form, equipment, goals, relationships, and history must be mapped only after SURPS #7 publishes normative semantics and fixtures. Experience progress, session revision, participant knowledge, and transient observations must remain in their separately owned records. City candidate identity must be bound to the accepted SURPS identity rather than promoted from a display name or candidate artifact ID.
+
+The current SURPS trait schema is a single capability/adversity record, not a complete character document. The SVG sheet contract is presentation binding, not character serialization. The C# `SceneSession` is a scene interaction proof with `SceneEntity`, `SceneActor`, and observer-scoped `SceneProjection`; it is not the portable character or private-knowledge contract. These are useful building blocks, but none should be stretched into a different domain contract.
+
+### Hermit fixture evidence and limits
+
+The current role-context tests already prove:
+- one persistent Hermit agent ID can use player, companion, and NPC portrayal profiles in one synthetic session revision;
+- two NPC fixtures have distinct voice guidance, motives, goals, relationships, and knowledge scopes;
+- a deterministic fake inference receives only the selected role context;
+- a participant cannot select another participant's private fact through `permittedKnowledgeIds`;
+- malformed profiles, role mismatches, and unknown relationship identities are rejected.
+
+These are Hermit-local deterministic fixture tests. They do not prove canonical SURPS character import, City candidate promotion, secure host-side audience filtering, live model inference, or authoritative action adjudication.
+
+### Next integration gate
+
+Keep the production adapter blocked until the owner contracts exist. On SURPS #7, resolve the portable character envelope, stable identity, extension compatibility, validator, and round-trip fixtures; separately define where session/participant knowledge and provenance live. On SingularityCity #7, wait for a binding path from generated candidates to accepted SURPS identity before consuming candidate records as NPCs. Then update this mapping against exact owner revisions and add adapter contract tests. Until then, preserve the current synthetic fixtures as explicitly synthetic proof, not as an accidental competing schema.
