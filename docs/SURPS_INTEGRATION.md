@@ -230,3 +230,34 @@ These are Hermit-local deterministic fixture tests. They do not prove canonical 
 ### Next integration gate
 
 Keep the production adapter blocked until the owner contracts exist. On SURPS #7, resolve the portable character envelope, stable identity, extension compatibility, validator, and round-trip fixtures; separately define where session/participant knowledge and provenance live. On SingularityCity #7, wait for a binding path from generated candidates to accepted SURPS identity before consuming candidate records as NPCs. Then update this mapping against exact owner revisions and add adapter contract tests. Until then, preserve the current synthetic fixtures as explicitly synthetic proof, not as an accidental competing schema.
+
+
+## Scenario integration alignment — SURPS #15 (2026-12-03)
+
+The first SURPS Experience is now being shaped in [SURPS #15 — Ship the first runnable SURPS scenario Experience with Hermit](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/15). Its latest direction supersedes treating the current Embassy Reception fixture as the first production scene.
+
+The owner-side issue calls for a cinematic, spatially inspectable opening: a 1981 clandestine arms meeting in the Soviet Union, with the player's operational identity and mission initially undisclosed. The player should inspect people and objects in the rendered environment; context-sensitive affordances should become semantic intents; accepted actions should preserve stable entity identity while the host commits a new authoritative revision. A concealed, period-appropriate handler message and a durable player response should influence later scene context. This is an authored scenario direction, not evidence that the full scene or runtime already exists.
+
+### What Hermit should consume
+
+- One persistent Hermit identity, participating as the player's companion and later portraying a selected NPC only through an explicit, versioned role context.
+- A trusted, immutable observation for the current session and authoritative scene revision.
+- Observer-authorized entity/relationship observations and only the selected participant's permitted knowledge, each with source and revision provenance.
+- A typed proposal or dialogue response. A proposal is not an action result; generated dialogue is not world evidence.
+- A recorded human-GM/referee decision whenever the owning SURPS/domain evaluator cannot resolve the action.
+
+### What Hermit must not invent
+
+- A parallel scene graph, entity identity, inventory, affordance, action, or adjudication schema.
+- A client-side filter that is treated as authorization for referee-only facts.
+- A digital success/failure verdict from an LLM or from the provisional CORE Spying 2d6 tabletop procedure.
+- A second item when an existing item changes location or containment.
+- Persistent character identity from a display name or fixture-only participant ID.
+
+### Relationship to existing Hermit fixtures
+
+The Embassy Reception role-context fixtures remain valuable deterministic tests for the shared companion/NPC seam: one persistent Hermit identity, distinct NPC portrayal profiles, participant-scoped knowledge, fake inference, and rejection of cross-participant facts. They are **synthetic contract fixtures**, not a claim that the Embassy Reception is the selected production scenario and not a live SURPS host adapter. Keep them as regression tests while the first playable Experience is aligned to SURPS #15.
+
+The first implementation seam should therefore be the host-projected role context and its provenance/revision checks, not a new Hermit-owned world model. The visual scene, stable world/entity identities, semantic interaction request, pending/adjudicated/committed distinction, and authoritative revision remain owned by SURPS and the trusted host. Hermit can then consume those observations and narrate verified outcomes without taking over the game system.
+
+Source status: the inspected SURPS `development` tree remains `5d75c6f22d408e7c9e1f6f0da64ea3678b74c023`; SURPS #15 currently records the newer experience direction as an issue-level implementation plan. Re-audit the owner source before binding to any newly introduced contract.
