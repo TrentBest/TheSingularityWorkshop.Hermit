@@ -94,3 +94,32 @@ The companion presentation has explicit idle, listening, thinking, speaking, wor
 ## Primary experience architecture
 
 The current site is still a scrolling document with a detached character panel. The target is a full-viewport inhabited environment: the scene is the home surface, Hermit remains anchored in it, and conversation/tools/documentation appear as contextual surfaces without displacing the encounter. The design decision, phased implementation, ownership boundaries, and acceptance criteria are recorded in [Hermit as an inhabited environment](HERMIT_EXPERIENCE_ARCHITECTURE.md). This is a target architecture, not a claim that the 3D scene, live model, Physics, or Gestures integrations are already implemented.
+
+## Shared Workshop universe
+
+Hermit's role in the shared Workshop universe is **the persistent companion and game-master presence**: helping a participant interpret a world, maintain relevant context, and propose an intent while leaving domain truth, deterministic validation, and consequential authority with their owning systems.
+
+The public narrative and continuity authority is [StoryBuilder](https://github.com/TrentBest/StoryBuilder), whose [Pages experience](https://trentbest.github.io/StoryBuilder/) is the Archive destination. Hermit's home page now links visitors to that Archive as a connected destination rather than presenting Hermit as a separate product island.
+
+### Authority boundaries
+
+- **StoryBuilder** owns authored worlds, characters, places, scenes, campaign continuity, canon status, and narrative provenance.
+- **SURPS** owns its roleplaying rules and character/sourcebook semantics.
+- **Hermit** owns companion presence, bounded context assembly, local intent/proposal behavior, capability mediation, and its auditable interaction trace.
+- **Domain repositories** own their actual facts and deterministic rules. Hermit must ask the owning domain to validate feasibility; a narrative statement or model response cannot substitute for that validation.
+- **FSM_Execution** owns durable task lifecycle, authorization, budgets, recovery, and human handoff. Hermit must not create a competing workflow authority.
+- **HeadlessAi**, when its contract is ready, may provide bounded provider-neutral model invocation. Its output remains untrusted proposal data, not permission to act.
+
+The StoryBuilder ecosystem vision is explicitly aspirational where implementation is incomplete. A link in the visitor journey is navigation, not a runtime dependency or proof that two systems are integrated. Current browser demonstrations remain local deterministic fixtures unless a section explicitly identifies live service, persisted host state, or exact owner-side evidence.
+
+### Visitor journey
+
+1. Meet Hermit as a companion rather than a generic chat window.
+2. Enter the StoryBuilder Archive to explore authored worlds, characters, places, scenes, and continuity.
+3. Return to Hermit to interpret context and form a typed candidate intent.
+4. Follow that proposal to the domain owner for deterministic feasibility and, where consequential, to the authorized host for approval and execution.
+5. Inspect the trace and source/evidence links to distinguish proposal, validation, authorization, execution, and observed outcome.
+
+This is a navigation and responsibility map, not a claim that the full StoryBuilder → Hermit → domain execution loop is already connected. The Pages fixture remains scripted/local; live model invocation, production durable memory, and the authenticated Foundry handoff are separate implementation gates.
+
+**Coordination:** [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) · [Hermit #6 — HeadlessAi adoption and intent boundary](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/6) · [HeadlessAi integration contract](HEADLESSAI_INTEGRATION.md).
