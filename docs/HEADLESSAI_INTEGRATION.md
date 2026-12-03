@@ -133,3 +133,24 @@ The current Hermit documentation commit is `1e5cb27209255e3210271851a12f8bf2d930
 - [Pages build and deploy run 47008446563](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47008446563) — success.
 
 The Pages workflow's successful completion is deployment evidence for this commit, not a claim that every interactive browser path has been manually exercised. No HeadlessAi dependency, provider invocation, host bridge, credential, merge, release, or package publication was introduced by this checkpoint.
+
+## Follow-up source and fixture audit — 2026-12-03 01:45 UTC
+
+The HeadlessAi schema mismatch was checked against the actual PR #13 source and tests, not only its declared API:
+
+- `HeadlessAiAcceptedCiReportContext.RequiredSchema` is still `ciai.test-results`.
+- `HeadlessAiAgentTurnContractTests.cs` and `HeadlessAiAgentTurnExecutorTests.cs` contain accepted-report JSON fixtures whose `schema` field is also `ciai.test-results`. These fixtures reinforce the consumer-side assumption and do not prove compatibility with CiAi's canonical producer bytes.
+- The correct report schema is `ciai.test-results.v1`. The outer notice capability identifier `ciai.test-results` with capability version `1` is a different field and must not be substituted for the report schema.
+- The appropriate consumer-side correction is to accept `ciai.test-results.v1` and update the fixtures to use the actual canonical schema while keeping the exact report bytes, `ReportIdentity`, and `ReportSha256` unchanged. No schema rewriting or parse/re-serialization workaround is valid.
+
+This source-and-fixture detail was added to the existing review comment on [HeadlessAi PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13#issuecomment-7364311052). The PR is still open and draft; no change was made to its feature branch.
+
+### Hermit exact-head refresh
+
+Hermit's current `development` documentation commit is `bce64f6eee4d812afedd94b935fd136e79714e63`. Exact-SHA workflow results:
+
+- [Sith Policy #47011244560](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47011244560) — completed successfully.
+- [Verify Hermit #47011244562](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47011244562) — completed successfully.
+- [Pages build/deploy #47011244751](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47011244751) — completed successfully.
+
+This confirms the documentation update is verified and Pages deployment completed for this exact commit. It does not establish that the public browser experience was manually exercised or that the HeadlessAi bridge exists.
