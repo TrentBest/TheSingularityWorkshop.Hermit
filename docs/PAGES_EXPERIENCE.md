@@ -2,7 +2,7 @@
 
 **Site:** [https://trentbest.github.io/TheSingularityWorkshop.Hermit/](https://trentbest.github.io/TheSingularityWorkshop.Hermit/)
 
-The public Pages site is an executable learning surface for Hermit's boundaries, not a mock chat window. The entry experience introduces a front-facing, expressive Hermit character with a direct typed conversation surface before the technical playground.
+The public Pages site is a sequence of connected encounters, not a mock chat window or README reskin. The root entry is a theatrical threshold: curtains, a visible Hermit manifestation, a scripted reveal, and a small curiosity experiment. From there the visitor can enter the inhabited Workshop, play checkers, explore a form-specific toy interaction, or open the technical guide. The StoryBuilder Archive is a reciprocal narrative passage, not a runtime dependency.
 
 ## Entry experience
 
@@ -77,7 +77,7 @@ The workflow follows the GUI showcase's artifact pattern:
 5. Upload `_site` as a GitHub Pages artifact.
 6. Deploy only for pushes to `development` or manual workflow dispatch. Pull requests build and validate without deploying.
 
-The deployment job delegates to CiAi's pinned reusable `deploy-pages.yml` workflow. CiAi owns the shared `github-pages` deployment step; Hermit owns its site-specific tests, artifact assembly, and upload. The reusable deployment job uses the `github-pages` environment with only `pages: write` and `id-token: write` permissions. The site remains a static browser experience; no server-side assistant process is hosted by Pages. The latest verified build-and-deploy run completed successfully at commit `a4ac4c4b4f7fe15f61f24437cb05d7e41efd310e` ([Pages workflow run](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47023765122)). The same exact commit also passed [Verify Hermit](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47023764505) and [Sith Policy](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47023764513). These are workflow results for this repository revision; they do not imply a live server-side assistant, model provider, durable memory service, or physical host integration. See [Pages deployment diagnostics](PAGES_DEPLOYMENT_DIAGNOSTICS.md) for the historical cross-repository comparison.
+The deployment job delegates to CiAi's pinned reusable `deploy-pages.yml` workflow. CiAi owns the shared `github-pages` deployment step; Hermit owns its site-specific tests, artifact assembly, and upload. The reusable deployment job uses the `github-pages` environment with only `pages: write` and `id-token: write` permissions. The site remains a static browser experience; no server-side assistant process is hosted by Pages. The latest verified build-and-deploy run completed successfully for exact source commit `f3e535ba7f941c8cf6761c60560b757148073993` ([Pages workflow run](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47070531786)). Its artifact assembly and CiAi deployment jobs both succeeded. The same exact commit also passed [Verify Hermit](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47070531206) and [Sith Policy](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47070531171). The subsequent `fd064865460da1e6f7c06306231c72457f6e3416` commit only refreshed generated Sith policy evidence; it did not change the Pages artifact. These results do not imply a live server-side assistant, model provider, durable memory service, or physical host integration. See [Pages deployment diagnostics](PAGES_DEPLOYMENT_DIAGNOSTICS.md) for the historical cross-repository comparison.
 
 ## Next embodiment work
 
@@ -123,3 +123,15 @@ The StoryBuilder ecosystem vision is explicitly aspirational where implementatio
 This is a navigation and responsibility map, not a claim that the full StoryBuilder → Hermit → domain execution loop is already connected. The Pages fixture remains scripted/local; live model invocation, production durable memory, and the authenticated Foundry handoff are separate implementation gates.
 
 **Coordination:** [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) · [Hermit #6 — HeadlessAi adoption and intent boundary](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/6) · [HeadlessAi integration contract](HEADLESSAI_INTEGRATION.md).
+
+## Current visitor passage and StoryBuilder coordination — 2026-12-04
+
+**Place in the shared Workshop:** Hermit is the persistent companion presence: the visitor encounters one recognizable identity that can change manifestation and role without becoming a collection of unrelated assistants.
+
+**Visitor activity:** arrive at the curtain threshold; meet Hermit's current illustrated form; watch a bounded curiosity demonstration; choose a form and inspect its authored toy affordances; then pass into the inhabited Workshop, a checkers encounter, or the technical guide. The current public entry is [Hermit's Pages experience](https://trentbest.github.io/TheSingularityWorkshop.Hermit/). The [StoryBuilder Archive](https://trentbest.github.io/StoryBuilder/) is the narrative continuity destination. The separate [inhabited Workshop passage](../experience.html) is the next Hermit-owned encounter.
+
+**Current evidence:** source commit [f3e535b](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/f3e535ba7f941c8cf6761c60560b757148073993) passed Verify Hermit, Sith Policy, and Pages build/deployment. The Pages run assembled the static site and successfully invoked CiAi's pinned reusable deployment workflow. The current `development` head is `fd064865460da1e6f7c06306231c72457f6e3416`, which only refreshes generated Sith policy evidence.
+
+**Limitations:** the stage, rigs, toy interactions, and curiosity behavior are browser-side authored demonstrations. They are not skeletal 3D embodiment, live Physics/Gestures execution, a production SURPS adapter, live model inference, or persistent campaign memory. The Embassy Reception role-context fixture remains deterministic synthetic data; it is not the 1981 scenario described by SURPS issue #15.
+
+**Passage onward:** StoryBuilder owns narrative continuity and destination placement; SURPS owns roleplaying rules and character semantics; domain/host systems own world facts, authorization, adjudication, and committed consequences. Hermit supplies companion presence, scoped context, dialogue/proposal orchestration, and an auditable interaction boundary. A link between these destinations is navigation, not evidence of runtime integration.
