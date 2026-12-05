@@ -5,23 +5,37 @@ Hermit coordinates participation; each game engine remains the authority for its
 ## Ownership
 
 - **Hermit** proposes an intention and can explain why it wants to act.
-- **The host** owns identity, authorization, participant presence, and any required approval.
+- **The host** owns identity, authorization, participant presence, approval, persistence, and durable action deduplication.
 - **The game engine** validates legality and computes the authoritative next game state and outcome.
+- **The adapter** translates between the shared envelope and the game-specific engine; it does not become a second rules engine.
 - **The observation adapter** reports the resulting state/revision so the host can verify what actually happened.
 
-A proposal is never permission to execute. A browser or desktop host must authorize every consequential action, pass it to the correct domain engine, and reconcile the returned observation. This module contains no rules, board representation, network transport, persistence, or authorization logic.
+A proposal is never permission to execute. A browser or desktop host must authorize every consequential action, pass it to the correct domain engine, and reconcile the returned observation. This module contains no network transport, persistence, or authorization logic.
 
-## Version 1.0.0
+## Version 1.0.0 — shared records
 
-The src/game-session.js module exports three immutable record factories:
+The `src/game-session.js` module exports three immutable record factories:
 
-- createGameSessionSnapshot: session identity, game/rules versions, participant roster, active participant, lifecycle status, revision, and optional terminal outcome.
-- createGameActionProposal: action identity, session identity, expected revision, requesting participant, action type, and detached JSON payload (maximum 16 KiB).
-- createGameActionResult: host/engine decision status, resulting revision, optional reason, and optional observation identifier.
+- `createGameSessionSnapshot`: session identity, game/rules versions, participant roster, active participant, lifecycle status, revision, and optional terminal outcome.
+- `createGameActionProposal`: action identity, session identity, expected revision, requesting participant, action type, and detached JSON payload (maximum 16 KiB).
+- `createGameActionResult`: host/engine decision status, resulting revision, optional reason, and optional observation identifier.
 
-Participant kinds are human, hermit, host, and remote. Session states are ready, active, completed, and abandoned. Action statuses distinguish proposed, accepted, rejected, applied, and verified.
+Participant kinds are `human`, `hermit`, `host`, and `remote`. Session states are `ready`, `active`, `completed`, and `abandoned`. Action statuses distinguish `proposed`, `accepted`, `rejected`, `applied`, and `verified`.
 
-The expected revision is an optimistic-concurrency guard, not a substitute for durable compare-and-swap or idempotency. The host must reject stale proposals and deduplicate action IDs using its own trusted storage. The game engine must reject illegal moves regardless of who proposed them.
+## Chess and checkers adapters
+
+The `src/game-session-adapters.js` module supplies:
+
+- `createChessGameSession` and `createCheckersGameSession` to project authoritative domain state into a common participant/turn/lifecycle snapshot.
+- `applyChessGameAction` and `applyCheckersGameAction` to validate session identity, action type, optimistic revision, and turn ownership before invoking the appropriate domain engine.
+
+Move payloads remain game-specific. The chess engine decides chess legality (including special moves); the checkers engine decides mandatory captures, complete jump sequences, and promotion. An illegal move becomes a rejected action result, not a partially applied state. The adapters return a resulting revision of current revision + 1 when the engine applies a move.
+
+These are local deterministic adapters, not a complete host transaction system. The host still must authorize proposals, perform atomic revision compare-and-swap, deduplicate action IDs, persist the resulting state, and verify the observed state before reporting `verified`. The adapter's `applied` result means only that the local domain function returned a next state.
+
+## Optimistic revision and trust boundary
+
+The expected revision is an optimistic-concurrency guard, not a substitute for durable compare-and-swap or idempotency. The host must reject stale proposals and deduplicate action IDs using its own trusted storage. The game engine must reject illegal moves regardless of who proposed them. A session revision is supplied by the host; it is not inferred from chess fullmove numbers or checkers ply counts.
 
 ## Deliberate non-goals
 
@@ -29,4 +43,4 @@ No generic move schema, turn scheduler, player matchmaking, score system, clocks
 
 ## Verification
 
-Run npm test. Contract tests cover immutability, participant membership, lifecycle consistency, bounded payloads, optimistic revisions, and the distinction between intent, application, and verification.
+Run `npm test`. Contract tests cover immutability, participant membership, lifecycle consistency, bounded payloads, optimistic revisions, and the distinction between intent, application, and verification. Adapter tests cover chess/checkers projections, turn ownership, stale proposals, legal-engine enforcement, and rejected illegal moves.
