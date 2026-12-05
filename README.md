@@ -100,6 +100,10 @@ The neural-network lesson is a separate educational presentation. It does not im
 
 Every milestone must distinguish implemented, tested, specified and planned functionality. No NuGet publication without explicit authorization.
 
+## Games and play
+
+Hermit now has a deterministic chess rules foundation and a bounded, explainable opponent. The engine covers legal moves, king safety, castling, en-passant, promotion, checkmate, stalemate and basic draw detection. It is a rules-and-opponent module, not yet a browser chess board or tournament-strength engine. See [Chess: deterministic rules and Hermit's bounded opponent](docs/CHESS_GAME.md) and the [domain roadmap](docs/ROADMAP.md).
+
 ## Pages experience
 
 See [the Pages experience guide](docs/PAGES_EXPERIENCE.md) for the scene model, capability boundary, host approval behavior, build assembly, and current limitations.
