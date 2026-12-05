@@ -35,7 +35,7 @@ test("action proposal is a detached immutable intent with optimistic revision", 
 test("action proposal rejects non-object and oversized payloads", () => {
   const base={actionId:"a",sessionId:"s",expectedRevision:0,participantId:"p",actionType:"move"};
   assert.throws(()=>createGameActionProposal({...base,payload:[]}),/JSON object/);
-  assert.throws(()=>createGameActionProposal({...base,payload:{data:"x".repeat(17_000)}),/16 KiB/);
+  assert.throws(()=>createGameActionProposal({...base,payload:{data:"x".repeat(17_000)}}),/16 KiB/);
   const circular={}; circular.self=circular;
   assert.throws(()=>createGameActionProposal({...base,payload:circular}),/serializable/);
 });
