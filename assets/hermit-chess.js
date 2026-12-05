@@ -15,7 +15,8 @@ function render(){
   if(target)cell.classList.add(moves.some(m=>same(m.from,selected)&&same(m.to,{row:r,col:c})&&state.board[r][c])?"capture":"target");
   if(selected&&same(selected,{row:r,col:c}))cell.classList.add("selected");
   const piece=state.board[r][c],coord=algebraic({row:r,col:c});
-  cell.setAttribute("aria-label",coord+(piece?", "+(piece===piece.toUpperCase()?"white ":"black ")+({p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"}[piece.toLowerCase()]:" empty")+(target?", legal destination":""));
+  const pieceLabel=piece?(piece===piece.toUpperCase()?"white ":"black ")+({p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"}[piece.toLowerCase()]):"empty";
+  cell.setAttribute("aria-label",coord+", "+pieceLabel+(target?", legal destination":""));
   if(piece){const token=document.createElement("span");token.className="piece "+(piece===piece.toUpperCase()?"white":"black");token.textContent=glyph[piece];token.setAttribute("aria-hidden","true");cell.append(token)}
   cell.addEventListener("click",()=>click(r,c));board.append(cell);
  }
