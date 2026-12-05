@@ -27,7 +27,7 @@ The projection preserves the CORE Spying distinction between world truth and par
 - Every result is revalidated and copied into a deeply frozen snapshot.
 - No observation value grants a capability or authorizes an action.
 
-The adapter's revision memory is process-local. A durable host must enforce authoritative revision ordering and session access on every read. Cancellation is forwarded to the host adapter, which must honor it.
+The adapter's revision memory is process-local and scoped independently by session ID. A durable host must enforce authoritative revision ordering and session access on every read. The wrapper checks cancellation before dispatch and again after the awaited host read, forwards the caller's signal unchanged, and rejects a result that arrives after cancellation; the host adapter should also honor the signal to stop expensive work promptly.
 
 ## Next integration gate
 
