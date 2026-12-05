@@ -391,3 +391,25 @@ test("the stage lets visitors select the western golden dragon and see its toy s
   assert.match(stageScript, /getRigToys/);
   assert.match(stageScript, /function renderToys\(name\)/);
 });
+
+const chessPage = await readFile(new URL("../chess.html", import.meta.url), "utf8");
+const chessBrowser = await readFile(new URL("../assets/hermit-chess.js", import.meta.url), "utf8");
+const chessRules = await readFile(new URL("../src/chess-game.js", import.meta.url), "utf8");
+
+test("the public stage links to the playable chess table", () => {
+  assert.match(stagePage, /href="\.\/chess\.html">Play chess with Hermit/);
+  assert.match(chessPage, /<h1>Hermit plays chess\.<\/h1>/);
+  assert.match(chessPage, /id="board"/);
+  assert.match(chessPage, /id="promotion"/);
+  assert.match(chessPage, /id="difficulty"/);
+  assert.match(chessPage, /id="history"/);
+  assert.match(chessPage, /<script type="module" src="\.\/assets\/hermit-chess\.js"><\/script>/);
+  assert.match(chessBrowser, /chooseHermitChessMove/);
+  assert.match(chessBrowser, /getLegalChessMoves/);
+  assert.match(chessBrowser, /applyChessMove/);
+  assert.match(chessRules, /export function getLegalChessMoves/);
+  assert.match(chessRules, /export function chooseHermitChessMove/);
+  assert.match(pagesWorkflow, /cp chess\.html _site\/chess\.html/);
+  assert.match(pagesWorkflow, /test -s _site\/assets\/hermit-chess\.js/);
+  assert.match(pagesWorkflow, /test -s _site\/src\/chess-game\.js/);
+});
