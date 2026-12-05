@@ -102,7 +102,7 @@ Every milestone must distinguish implemented, tested, specified and planned func
 
 ## Games and play
 
-Hermit now has a deterministic chess rules foundation and a bounded, explainable opponent. The engine covers legal moves, king safety, castling, en-passant, promotion, checkmate, stalemate and basic draw detection. It is a rules-and-opponent module, not yet a browser chess board or tournament-strength engine. See [Chess: deterministic rules and Hermit's bounded opponent](docs/CHESS_GAME.md) and the [domain roadmap](docs/ROADMAP.md).
+Hermit now has independent checkers and chess rule engines, a browser chess table with a bounded explainable opponent, and a provider-neutral game-session contract. The shared contract standardizes participant identity, turn ownership, session lifecycle, optimistic revision, action proposals, and host/engine outcomes without centralizing game rules or granting execution authority. See [Chess](docs/CHESS_GAME.md), the [game-session contract](docs/GAME_SESSION_CONTRACT.md), and the [domain roadmap](docs/ROADMAP.md).
 
 ## Pages experience
 
