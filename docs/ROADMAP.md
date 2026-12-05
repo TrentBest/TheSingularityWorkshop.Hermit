@@ -177,8 +177,8 @@ This roadmap distinguishes the domain vision from current executable evidence.
 
 - [x] Add a dependency-free, immutable chess rules engine with legal move generation, king safety, castling, en-passant, all promotion choices, check/checkmate/stalemate and basic draw detection ([contract](CHESS_GAME.md)).
 - [x] Add a bounded deterministic Hermit chess opponent with alpha-beta search capped at three plies and an explanation for its selected move.
-- [ ] Build a responsive host-owned chess board and connect player input, legal-move highlighting, promotion selection, game status and Hermit's opponent.
-- [ ] Add participant-neutral game-session contracts so checkers, chess, dice, dominoes and future games share lifecycle, turn, observation and explanation conventions without sharing their rule engines.
+- [x] Build a responsive host-owned chess board and connect player input, legal-move highlighting, promotion selection, game status and Hermit's bounded opponent.
+- [x] Add participant-neutral game-session contracts for immutable session snapshots, participant/turn ownership, lifecycle, bounded action proposals, optimistic revisions and host/engine result states ([contract](GAME_SESSION_CONTRACT.md)); checkers/chess adapters and shared observation/explanation presentation remain follow-up work.
 - [ ] Extend chess verification with broader perft/reference-position coverage, threefold repetition and automatic seventy-five-move draw handling before treating the rules module as complete.
 
 ## Definition of done for an embodied vertical slice
