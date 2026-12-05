@@ -102,7 +102,7 @@ Every milestone must distinguish implemented, tested, specified and planned func
 
 ## Games and play
 
-Hermit now has independent checkers and chess rule engines, a browser chess table with a bounded explainable opponent, and a provider-neutral game-session contract. The shared contract standardizes participant identity, turn ownership, session lifecycle, optimistic revision, action proposals, and host/engine outcomes without centralizing game rules or granting execution authority. See [Chess](docs/CHESS_GAME.md), the [game-session contract](docs/GAME_SESSION_CONTRACT.md), and the [domain roadmap](docs/ROADMAP.md).
+Hermit has independent checkers and chess rule engines, a browser chess table with a bounded explainable opponent, and a provider-neutral game-session contract. The new `src/game-session-adapters.js` projects each engine's state into the shared participant/turn/lifecycle envelope and routes move proposals back through the corresponding domain engine. The adapters reject stale revisions, wrong-turn participants, unsupported action types and illegal moves. They do not authorize actions, persist revisions, deduplicate action IDs or claim host verification; those remain host responsibilities. Chess and checkers retain their own rules and state models. See [Chess](docs/CHESS_GAME.md), the [game-session contract](docs/GAME_SESSION_CONTRACT.md), and the [domain roadmap](docs/ROADMAP.md).
 
 ## Pages experience
 
