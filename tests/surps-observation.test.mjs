@@ -100,3 +100,50 @@ test("participant role context contains only that participant's knowledge", () =
   assert.throws(() => createParticipantRoleContext(snapshot, "missing"), /not present/);
 });
 
+test("forwards cancellation to the host and rejects a result completed after cancellation", async () => {
+  let receivedSignal;
+  let finishRead;
+  const adapter = createSurpsObservationAdapter({
+    readSession: async (_sessionId, { signal }) => {
+      receivedSignal = signal;
+      return await new Promise(resolve => { finishRead = resolve; });
+    }
+  });
+  const controller = new AbortController();
+  const pending = adapter.observe("campaign-one", { signal: controller.signal });
+  await Promise.resolve();
+  assert.equal(receivedSignal, controller.signal);
+  const reason = new Error("caller cancelled observation");
+  controller.abort(reason);
+  finishRead(sample(9));
+  await assert.rejects(pending, error => error === reason);
+});
+
+test("does not call the host when observation is already cancelled", async () => {
+  let calls = 0;
+  const adapter = createSurpsObservationAdapter({
+    readSession: async () => { calls += 1; return sample(); }
+  });
+  const controller = new AbortController();
+  const reason = new Error("cancelled before dispatch");
+  controller.abort(reason);
+  await assert.rejects(adapter.observe("campaign-one", { signal: controller.signal }),
+    error => error === reason);
+  assert.equal(calls, 0);
+});
+
+test("tracks revision watermarks independently for each session", async () => {
+  const sessions = new Map([
+    ["campaign-one", sample(12)],
+    ["campaign-two", { ...sample(2), sessionId: "campaign-two" }]
+  ]);
+  const adapter = createSurpsObservationAdapter({
+    readSession: async sessionId => sessions.get(sessionId)
+  });
+  assert.equal((await adapter.observe("campaign-one")).revision, 12);
+  assert.equal((await adapter.observe("campaign-two")).revision, 2);
+  sessions.set("campaign-one", sample(11));
+  await assert.rejects(adapter.observe("campaign-one"), /revision moved backwards/);
+  assert.equal((await adapter.observe("campaign-two")).revision, 2);
+});
+
