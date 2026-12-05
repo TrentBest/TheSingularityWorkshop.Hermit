@@ -173,6 +173,14 @@ This roadmap distinguishes the domain vision from current executable evidence.
 - [ ] Explore rendering selected creations as SVGs, diagrams, experiments, or interactive Experiences without making every creation follow the same template.
 - [ ] Consider CreatorNetwork publication only after the CreatorNetwork domain/trust gate is satisfied and a separate publication authorization exists.
 
+## Games and play
+
+- [x] Add a dependency-free, immutable chess rules engine with legal move generation, king safety, castling, en-passant, all promotion choices, check/checkmate/stalemate and basic draw detection ([contract](CHESS_GAME.md)).
+- [x] Add a bounded deterministic Hermit chess opponent with alpha-beta search capped at three plies and an explanation for its selected move.
+- [ ] Build a responsive host-owned chess board and connect player input, legal-move highlighting, promotion selection, game status and Hermit's opponent.
+- [ ] Add participant-neutral game-session contracts so checkers, chess, dice, dominoes and future games share lifecycle, turn, observation and explanation conventions without sharing their rule engines.
+- [ ] Extend chess verification with broader perft/reference-position coverage, threefold repetition and automatic seventy-five-move draw handling before treating the rules module as complete.
+
 ## Definition of done for an embodied vertical slice
 
 A user places a glass container on a counter. Hermit notices it, approaches within safe range, inspects it, proposes a harmless interaction, receives host policy approval where required, performs it through physics-aware adapters, verifies the actual result, and yields immediately when interrupted. Tests cover success, denial, unreachable object, physics rejection, interruption and recovery.
