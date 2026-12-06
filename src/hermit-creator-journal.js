@@ -59,7 +59,7 @@ export function createHermitCreatorRevision({ revisionId, parentRevisionId = nul
   });
 }
 
-/** Record a host-authenticated creator review; acceptance is not rights clearance or publication approval. */
+/** Record a host-attributed creator review. The host must authenticate the reviewer before calling this factory; acceptance is not rights clearance or publication approval. */
 export function createHermitCreatorReview({ reviewId, revisionId, reviewerRef, decision, reviewedAt, note = "" } = {}) {
   const safeDecision = text(decision, "Review decision", 40);
   if (!DECISIONS.has(safeDecision)) throw new TypeError("Review decision must be accepted, changes-requested, or discarded.");
