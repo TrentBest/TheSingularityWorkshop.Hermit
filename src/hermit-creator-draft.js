@@ -79,3 +79,15 @@ export function createHermitCreatorDraft({
     publication: Object.freeze({ status: "not-published" })
   });
 }
+
+/** Adapt a completed creative-session result without inventing a title or creator identity. */
+export function createHermitCreatorDraftFromSession({ session, ...draftMetadata } = {}) {
+  if (!session || typeof session !== "object" || typeof session.creation !== "string") {
+    throw new TypeError("A completed creative session with creation text is required.");
+  }
+  return createHermitCreatorDraft({
+    ...draftMetadata,
+    body: session.creation,
+    sources: session.sources ?? []
+  });
+}
