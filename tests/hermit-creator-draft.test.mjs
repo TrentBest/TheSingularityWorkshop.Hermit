@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHermitCreatorDraft } from "../src/hermit-creator-draft.js";
+import { createHermitCreatorDraft, createHermitCreatorDraftFromSession } from "../src/hermit-creator-draft.js";
 
 const source = {
   id: "source-1", title: "Tidal mill survey", url: "https://example.org/tidal-mills",
@@ -62,5 +62,16 @@ test("does not infer rights, creator identity, verification, or publication from
   assert.equal(Object.hasOwn(draft, "rightsGranted"), false);
   assert.equal(draft.rightsReview.status, "pending");
   assert.equal(draft.provenance.sourceClaimsVerified, false);
+  assert.equal(draft.publication.status, "not-published");
+});
+
+
+test("converts an existing creative-session result into a reviewable creator draft", () => {
+  const draft = createHermitCreatorDraftFromSession({
+    session: { creation: "A finished field note.", sources: [source] },
+    draftId: "session-1", title: "A Field Note", format: "field-note"
+  });
+  assert.equal(draft.body, "A finished field note.");
+  assert.equal(draft.provenance.sources[0].id, "source-1");
   assert.equal(draft.publication.status, "not-published");
 });
