@@ -76,3 +76,9 @@ Next proofs, in order:
 2. Add a host-owned editor and persistence adapter around the implemented immutable revision/review records; bind review records to authenticated actors and exact revision IDs.
 3. Connect one registered authoring capability that returns a finalized asset descriptor; keep source and derivative provenance distinct.
 4. Demonstrate a host-owned, approval-bound mapping to the existing CreatorNetwork publication contract only after the CreatorNetwork domain/trust review authorizes that vertical slice.
+
+## Browser-session Creator Workbench
+
+The root Pages showcase now includes `creator-workbench.html`, a browser-session authoring surface built directly on the draft and journal factories. It lets a creator shape a bounded draft, attach one HTTPS source snapshot, capture immutable revisions, inspect earlier snapshots, and export the resulting journal as JSON. It is intentionally volatile: refreshing clears in-memory work unless the creator exports it.
+
+The Workbench does not create review records because the public static page has no authenticated host identity. Creator and rights review remain pending. The page does not persist, upload, publish, authenticate, or claim a rights verdict. This is an authoring and data-handoff proof, not the durable host editor described in the roadmap.
