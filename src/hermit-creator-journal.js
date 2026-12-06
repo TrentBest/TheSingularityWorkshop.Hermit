@@ -32,13 +32,14 @@ function ownDataRecord(value, label) {
 }
 function snapshotDraft(value) {
   const draft = ownDataRecord(value, "Creator draft");
+  const provenance = ownDataRecord(draft.provenance, "Draft provenance");
   return createHermitCreatorDraft({
     draftId: draft.draftId,
     title: draft.title,
     description: draft.description,
     format: draft.format,
     body: draft.body,
-    sources: draft.provenance?.sources,
+    sources: provenance.sources,
     audienceIntent: draft.audienceIntent
   });
 }
