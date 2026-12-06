@@ -7,7 +7,7 @@ The creator draft is a content snapshot, not an editable document or durable pro
 ## Records
 
 - `createHermitCreatorRevision` creates a revision with a stable revision ID, optional parent revision, timestamp, bounded change summary, and a fresh immutable snapshot of the creator draft.
-- `createHermitCreatorReview` records a host-authenticated review against one exact revision. The reviewer is represented only by an opaque host-issued reference. Decisions are `accepted`, `changes-requested`, or `discarded`.
+- `createHermitCreatorReview` records a host-attributed review against one exact revision. The reviewer is represented only by an opaque host-issued reference. The host must authenticate the actor before creating the record; the factory itself does not authenticate anyone. Decisions are `accepted`, `changes-requested`, or `discarded`.
 - `createHermitCreatorJournal` validates and assembles a bounded, immutable journal projection from host-supplied revisions and reviews. Revisions must form one ordered parent-linked history; reviews must reference a revision in that history.
 
 The journal does not write files, persist records, authenticate reviewers, or provide retention/deletion. Those are host responsibilities. A host should persist the records transactionally and bind each review to its authenticated actor and exact revision.
