@@ -168,10 +168,11 @@ This roadmap distinguishes the domain vision from current executable evidence.
 - [ ] Connect an approved live search provider and source-aware reference panel; preserve URL, title, retrieval context, attribution and image-reuse restrictions.
 - [ ] Let Hermit propose small building steps, then validate, authorize, execute and verify each step through existing host capability boundaries.
 - [ ] Add explicit, visible host-controlled screen/audio capture for making-session documentation.
+- [x] Add an immutable Hermit creator-draft envelope and creative-session adapter that preserve source provenance while leaving creator/rights review pending and publication disabled ([contract](CREATOR_WORKFLOW.md)); this is a local draft handoff, not a CreatorNetwork publication.
 - [ ] Assemble a reviewable blog draft from the session trace, verified facts, source links, selected media and Hermit's commentary; do not auto-publish.
 - [ ] Give Hermit a simple reviewable creative journal of drafts and accepted revisions, with host-owned persistence and explicit retention.
 - [ ] Explore rendering selected creations as SVGs, diagrams, experiments, or interactive Experiences without making every creation follow the same template.
-- [ ] Consider CreatorNetwork publication only after the CreatorNetwork domain/trust gate is satisfied and a separate publication authorization exists.
+- [ ] Implement a host-owned, approval-bound mapping to CreatorNetwork's existing single ChannelPublication contract only after its domain/trust gate is satisfied; no parallel publication DTO and no direct Hermit publishing authority.
 
 ## Games and play
 
