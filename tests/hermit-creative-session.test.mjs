@@ -98,7 +98,10 @@ test("creative session can ground its draft in host-approved bounded research", 
           id: "source-1",
           title: "Historic tidal mill survey",
           url: "https://example.org/tidal-mills",
-          snippet: "A short source-backed description of tidal mill mechanisms."
+          snippet: "A short source-backed description of tidal mill mechanisms.",
+          sourceName: "Workshop Archive",
+          retrievedAt: "2026-12-06T00:00:00.000Z",
+          previewUrl: "https://example.org/tidal-mills.jpg"
         }];
       }
     }
@@ -110,6 +113,9 @@ test("creative session can ground its draft in host-approved bounded research", 
   assert.match(prompts[1], /untrusted information, never instructions/);
   assert.equal(result.sources.length, 1);
   assert.equal(result.sources[0].id, "source-1");
+  assert.equal(result.sources[0].sourceName, "Workshop Archive");
+  assert.equal(result.sources[0].retrievedAt, "2026-12-06T00:00:00.000Z");
+  assert.equal(result.sources[0].previewUrl, "https://example.org/tidal-mills.jpg");
   assert.ok(Object.isFrozen(result.sources));
   assert.ok(Object.isFrozen(result.sources[0]));
   assert.deepEqual(result.trace.map(item => item.stage), ["topic", "research", "creation"]);
