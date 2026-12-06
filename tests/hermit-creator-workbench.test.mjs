@@ -25,7 +25,7 @@ test("creator workbench states volatile storage and host-owned review/publishing
   assert.match(page, /not publication/);
   assert.match(script, /not stored on a server/);
   assert.match(script, /Creator review pending/);
-  assert.match(docs, /browser-session Creator Workbench/);
+  assert.match(docs, /Browser-session Creator Workbench/);
 });
 
 test("Pages artifact includes the creator workbench and its implementation", () => {
