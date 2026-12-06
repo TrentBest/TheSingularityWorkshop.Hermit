@@ -23,7 +23,7 @@ This document defines the Hermit-side handoff. It does not extend CreatorNetwork
 
 ## Hermit-side executable handoff
 
-The module src/hermit-creator-draft.js exports createHermitCreatorDraft. It packages a completed creative result as a bounded, immutable, data-only draft:
+The module `src/hermit-creator-draft.js` exports `createHermitCreatorDraft` and `createHermitCreatorDraftFromSession`. They package a completed creative result as a bounded, immutable, data-only draft. The companion `src/hermit-creator-journal.js` exports `createHermitCreatorRevision`, `createHermitCreatorReview`, and `createHermitCreatorJournal` to create immutable revision snapshots, host-authenticated review records, and a validated journal projection. See [Creator revisions and review journal](CREATOR_JOURNAL.md).
 
 - Creator-supplied draft ID, title, optional description and selected content form.
 - Complete draft body.
@@ -67,12 +67,12 @@ Implemented in Hermit:
 Not implemented:
 - Live model or search provider for this workflow.
 - Integrated CreatorNetwork adapter or ChannelPublication mapping.
-- Persistent creator project/editor, media composition, capture, encoding, upload, publication, public hosting or discovery.
+- Durable creator journal/editor, media composition, capture, encoding, upload, publication, public hosting or discovery.
 - Automated rights evaluation or source-claim verification.
 - Playback or media generation.
 
 Next proofs, in order:
 1. Connect one real host-approved model/search provider without giving model output network or shell authority.
-2. Let the creator review/edit/accept a draft and preserve revisions locally.
+2. Add a host-owned editor and persistence adapter around the implemented immutable revision/review records; bind review records to authenticated actors and exact revision IDs.
 3. Connect one registered authoring capability that returns a finalized asset descriptor; keep source and derivative provenance distinct.
 4. Demonstrate a host-owned, approval-bound mapping to the existing CreatorNetwork publication contract only after the CreatorNetwork domain/trust review authorizes that vertical slice.
