@@ -70,6 +70,7 @@ jobs:
           cp experience.html _site/experience.html
           cp checkers.html _site/checkers.html
           cp chess.html _site/chess.html
+          cp creator-workbench.html _site/creator-workbench.html
           cp -R assets/. _site/assets/
           cp -R src _site/src
           mkdir -p _site/embodied-reach
@@ -82,8 +83,10 @@ jobs:
           test -s _site/experience.html
           test -s _site/checkers.html
           test -s _site/chess.html
+          test -s _site/creator-workbench.html
           test -s _site/assets/hermit-checkers.js
           test -s _site/assets/hermit-chess.js
+          test -s _site/assets/hermit-creator-workbench.js
           test -s _site/src/checkers-game.js
           test -s _site/src/chess-game.js
           test -s _site/embodied-reach/index.html
