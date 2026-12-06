@@ -1,0 +1,78 @@
+# Hermit creator workflow and CreatorNetwork boundary
+
+## Purpose
+
+Hermit is being developed as a creative agent that can research, make, review, and prepare work for a creator-controlled workflow. It should be useful even when the creator chooses not to publish through CreatorNetwork.
+
+This document defines the Hermit-side handoff. It does not extend CreatorNetwork's wire protocol, claim that CreatorNetwork is production-ready, or give Hermit publication authority.
+
+## Coordinated ownership
+
+| Stage / concern | Owner | Hermit's role |
+|---|---|---|
+| Topic, research, creative direction, draft and self-review | Hermit | Propose and create bounded draft material; preserve source references |
+| Human creative direction and acceptance | Creator / host | Review, revise, accept, discard, or keep private |
+| Source acquisition, permissions and media capture | Host adapters / UserIO | Request bounded inputs; pass finalized outputs to Hermit |
+| Structured story authoring | StoryBuilder | Provide canonical story authoring where that domain applies |
+| Experience composition and finalization | Experiences | Build and validate executable/playable Experience artifacts |
+| Media editing, encoding, stems, SFX and playback | Authoring/media tools and host | Hermit may coordinate registered tools; it does not pretend to be a DAW or player |
+| Creator identity and disclosure | Profiles plus trusted host | Supply only an approved creator/persona projection |
+| Publication contract, attribution, provenance/rights declarations, discovery and migration | CreatorNetwork | Receive an explicitly approved publication request through a future host adapter |
+| Media bytes and delivery | Media provider | Receive finalized assets through a host-owned adapter |
+| Workflow sequencing and durable run lifecycle | FSM_Execution where integrated | Hermit proposes/coordinates; it does not create a competing workflow control plane |
+
+## Hermit-side executable handoff
+
+The module src/hermit-creator-draft.js exports createHermitCreatorDraft. It packages a completed creative result as a bounded, immutable, data-only draft:
+
+- Creator-supplied draft ID, title, optional description and selected content form.
+- Complete draft body.
+- Explicit Hermit authorship contribution label.
+- Bounded HTTPS source snapshots with retrieval/preview metadata where available.
+- sourceClaimsVerified is false; links and snippets are provenance, not fact verification.
+- Creator review and rights review remain pending.
+- Audience intent is optional metadata only; it is not an access-control decision.
+- Publication remains not-published.
+
+The contract deliberately has no creator identity, license grant, rights verdict, media upload, publication call, or network client. A host owns identity, policy, media adapters, approval and persistence. A creator can export or keep the draft locally without CreatorNetwork.
+
+## Mapping to CreatorNetwork
+
+CreatorNetwork currently has one authoritative publication contract, creator-network.channel/1, based on its existing ChannelPublication DTO. Hermit must not create a competing channel/publication DTO or duplicate that contract.
+
+A future, separately authorized host adapter may:
+1. Present the Hermit draft for creator review and edits.
+2. Resolve the creator's approved Profiles persona/projection.
+3. Obtain explicit, resource-scoped rights/attribution declarations and record unresolved claims as unresolved.
+4. Ask the creator to choose the intended audience and origin/host.
+5. Pass finalized media to the owning media provider, if there is media.
+6. Map approved references and metadata into the existing ChannelPublication shape.
+7. Require a separate explicit publish action, then retain the provider's actual result as evidence.
+
+The mapping is not implemented here. CreatorNetwork's local Creator Node is documented as loopback-only and unauthenticated; it must not be exposed to a network or treated as production publishing infrastructure. Its current recorded-media slice is not an editor, capture engine, transcoder, audio generator, or playback implementation.
+
+## Content and media are separate
+
+A Hermit draft may contain text, source references, structured creative instructions, or a description of intended media. Actual audio/video/image assets must be created or captured by an appropriate registered tool/host, reviewed by the creator, finalized, and supplied as provider-owned references. A filename, preview URL, source URL, or digest alone does not establish a right to redistribute an asset.
+
+For cinematic Workshop Pages, original score composition and SFX generation belong in a real authoring tool (the planned SingularitySFX direction), not in CreatorNetwork. Hermit may coordinate that tool only after the host registers a real capability and supplies the resulting asset evidence. Browser playback belongs to the consuming Page/Experience/host and must respect user-initiated playback, mute/volume controls, format support and accessibility.
+
+## Maturity and next proofs
+
+Implemented in Hermit:
+- Bounded creative topic → research → creation → reflection → revision sequence using a host-injected model adapter.
+- Bounded research normalization using a host-injected search adapter.
+- Immutable creator-draft packaging with pending human/rights review and no publication authority.
+
+Not implemented:
+- Live model or search provider for this workflow.
+- Integrated CreatorNetwork adapter or ChannelPublication mapping.
+- Persistent creator project/editor, media composition, capture, encoding, upload, publication, public hosting or discovery.
+- Automated rights evaluation or source-claim verification.
+- Playback or media generation.
+
+Next proofs, in order:
+1. Connect one real host-approved model/search provider without giving model output network or shell authority.
+2. Let the creator review/edit/accept a draft and preserve revisions locally.
+3. Connect one registered authoring capability that returns a finalized asset descriptor; keep source and derivative provenance distinct.
+4. Demonstrate a host-owned, approval-bound mapping to the existing CreatorNetwork publication contract only after the CreatorNetwork domain/trust review authorizes that vertical slice.
