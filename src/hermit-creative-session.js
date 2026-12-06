@@ -85,11 +85,32 @@ export async function createHermitCreativeSession({
       if (url.protocol !== "https:" || url.username || url.password) {
         throw new TypeError(`Creative-session source ${index + 1} must use a safe HTTPS URL.`);
       }
+      const sourceName = typeof source.sourceName === "string" && source.sourceName.length <= 120
+        ? source.sourceName
+        : url.hostname;
+      const retrievedAt = source.retrievedAt ?? null;
+      if (retrievedAt !== null && (typeof retrievedAt !== "string" || !Number.isFinite(Date.parse(retrievedAt)))) {
+        throw new TypeError(`Creative-session source ${index + 1} has an invalid retrieval timestamp.`);
+      }
+      let previewUrl = null;
+      if (source.previewUrl !== undefined && source.previewUrl !== null && source.previewUrl !== "") {
+        let preview;
+        try { preview = new URL(source.previewUrl); } catch {
+          throw new TypeError(`Creative-session source ${index + 1} has an invalid preview URL.`);
+        }
+        if (preview.protocol !== "https:" || preview.username || preview.password) {
+          throw new TypeError(`Creative-session source ${index + 1} preview must be safe HTTPS.`);
+        }
+        previewUrl = preview.href;
+      }
       return Object.freeze({
         id: typeof source.id === "string" ? source.id.slice(0, 80) : `source-${index + 1}`,
         title: source.title,
         url: url.href,
-        snippet: source.snippet
+        snippet: source.snippet,
+        sourceName,
+        retrievedAt,
+        previewUrl
       });
     }));
     trace.push(Object.freeze({ stage: "research", sources: sources.length }));
