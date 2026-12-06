@@ -128,7 +128,6 @@ function exportJournal() {
     showStatus(error.message, true);
   }
 }
-$("capture").addEventListener("click", addRevision);
 $("export").addEventListener("click", exportJournal);
 $("new-draft").addEventListener("click", () => {
   $("draft-form").reset();
