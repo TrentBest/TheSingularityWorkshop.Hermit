@@ -155,7 +155,7 @@ This roadmap distinguishes the domain vision from current executable evidence.
 - [x] Add a diegetic party-awareness scene using versioned participant context, isolated knowledge, and CORE Spying evidence-state labels.
 - [ ] Add volcano construction choreography timeline tied to a fixture task graph.
 - [x] Keep the neural-network lesson separate; do not imply it controls Hermit's body.
-- [x] Assemble Pages as a validated static artifact with documentation and deploy only from development pushes or manual runs.
+- [x] Assemble Pages as a validated static artifact with documentation; ordinary pushes and pull requests build/upload without deployment, and deployment requires manual dispatch with explicit `deploy: true`.
 - [x] Compare Hermit and GUI Pages workflow deployment mechanics and record the pre-step failure evidence.
 - [x] Resolve the Hermit-specific Pages deployment job admission failure and verify the exact-head build plus CiAi `deploy / deploy` job succeeded ([run 46326645028](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46326645028), commit `e2c60a47246566a77cd94154fe5cfc471eaa6c9d).
 
@@ -170,7 +170,8 @@ This roadmap distinguishes the domain vision from current executable evidence.
 - [ ] Add explicit, visible host-controlled screen/audio capture for making-session documentation.
 - [x] Add an immutable Hermit creator-draft envelope and creative-session adapter that preserve source provenance while leaving creator/rights review pending and publication disabled ([contract](CREATOR_WORKFLOW.md)); this is a local draft handoff, not a CreatorNetwork publication.
 - [ ] Assemble a reviewable blog draft from the session trace, verified facts, source links, selected media and Hermit's commentary; do not auto-publish.
-- [ ] Give Hermit a simple reviewable creative journal of drafts and accepted revisions, with host-owned persistence and explicit retention.
+- [x] Add immutable creator revision snapshots, host-authenticated review records, and a bounded journal projection with linear lineage and exact revision binding; persistence, editor, retention, and authenticated host integration remain unimplemented ([contract](CREATOR_JOURNAL.md)).
+- [ ] Give Hermit a reviewable creative journal UI backed by host-owned persistence, explicit retention/deletion, and authenticated review identity.
 - [ ] Explore rendering selected creations as SVGs, diagrams, experiments, or interactive Experiences without making every creation follow the same template.
 - [ ] Implement a host-owned, approval-bound mapping to CreatorNetwork's existing single ChannelPublication contract only after its domain/trust gate is satisfied; no parallel publication DTO and no direct Hermit publishing authority.
 
