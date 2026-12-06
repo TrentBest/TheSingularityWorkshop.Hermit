@@ -23,7 +23,7 @@ This document defines the Hermit-side handoff. It does not extend CreatorNetwork
 
 ## Hermit-side executable handoff
 
-The module `src/hermit-creator-draft.js` exports `createHermitCreatorDraft` and `createHermitCreatorDraftFromSession`. They package a completed creative result as a bounded, immutable, data-only draft. The companion `src/hermit-creator-journal.js` exports `createHermitCreatorRevision`, `createHermitCreatorReview`, and `createHermitCreatorJournal` to create immutable revision snapshots, host-authenticated review records, and a validated journal projection. See [Creator revisions and review journal](CREATOR_JOURNAL.md).
+The module `src/hermit-creator-draft.js` exports `createHermitCreatorDraft` and `createHermitCreatorDraftFromSession`. They package a completed creative result as a bounded, immutable, data-only draft. The companion `src/hermit-creator-journal.js` exports `createHermitCreatorRevision`, `createHermitCreatorReview`, and `createHermitCreatorJournal` to create immutable revision snapshots, host-attributed review records (with authentication performed by the host before record creation), and a validated journal projection. See [Creator revisions and review journal](CREATOR_JOURNAL.md).
 
 - Creator-supplied draft ID, title, optional description and selected content form.
 - Complete draft body.
