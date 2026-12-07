@@ -3,18 +3,55 @@ import { createHermitCreatorRevision, createHermitCreatorJournal } from "../src/
 
 const $ = id => document.getElementById(id);
 const state = { revisions: [], reviews: [], selected: null };
+const MAX_SOURCES = 8;
 const id = prefix => prefix + "-" + (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2));
 const now = () => new Date().toISOString();
 
+function addSourceRow(source = {}) {
+  const container = $("sources-editor");
+  if (container.children.length >= MAX_SOURCES) {
+    showStatus("A draft can carry at most eight source references.", true);
+    return;
+  }
+  const row = document.createElement("fieldset");
+  row.className = "source-entry";
+  const fields = [
+    ["title", "Source title", source.title ?? "", 180],
+    ["url", "HTTPS source URL", source.url ?? "", 2048],
+    ["note", "Source note or excerpt", source.snippet ?? "", 700]
+  ];
+  for (const [name, labelText, value, maxLength] of fields) {
+    const label = document.createElement("label");
+    label.textContent = labelText;
+    const input = document.createElement(name === "note" ? "textarea" : "input");
+    input.className = "source-" + name;
+    input.maxLength = maxLength;
+    if (name === "url") input.type = "url";
+    input.value = value;
+    input.placeholder = name === "url" ? "https://…" : "Optional";
+    label.append(input);
+    row.append(label);
+  }
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "Remove source";
+  remove.addEventListener("click", () => row.remove());
+  row.append(remove);
+  container.append(row);
+  $("add-source").disabled = container.children.length >= MAX_SOURCES;
+}
+
 function makeDraft() {
-  const url = $("source-url").value.trim();
-  const sources = url ? [{
-    id: "source-1",
-    title: $("source-title").value.trim() || new URL(url).hostname,
-    url,
-    sourceName: new URL(url).hostname,
-    snippet: $("source-note").value.trim()
-  }] : [];
+  const sources = Array.from($("sources-editor").querySelectorAll(".source-entry"))
+    .map((row, index) => {
+      const title = row.querySelector(".source-title").value.trim();
+      const url = row.querySelector(".source-url").value.trim();
+      const snippet = row.querySelector(".source-note").value.trim();
+      if (!title && !url && !snippet) return null;
+      const sourceName = url ? new URL(url).hostname : "";
+      return { id: "source-" + (index + 1), title: title || sourceName, url, sourceName, snippet };
+    })
+    .filter(Boolean);
   return createHermitCreatorDraft({
     draftId: $("draft-id").value.trim() || id("draft"),
     title: $("title").value,
@@ -54,6 +91,7 @@ function render() {
     $("preview-body").textContent = "Nothing has been written yet.";
     $("preview-meta").textContent = "NO REVISION";
     $("source-list").textContent = "No sources attached.";
+    $("preview-provenance").textContent = "No provenance captured.";
     $("export").disabled = true;
     return;
   }
@@ -62,6 +100,8 @@ function render() {
   $("preview-description").textContent = draft.description || "No description supplied.";
   $("preview-body").textContent = draft.body;
   $("preview-meta").textContent = draft.format.toUpperCase() + " · " + current.revisionId;
+  $("preview-provenance").textContent = draft.authorship.contribution + " · " +
+    draft.provenance.sources.length + " source(s) · source claims unverified";
   $("source-list").replaceChildren();
   if (!draft.provenance.sources.length) $("source-list").textContent = "No sources attached.";
   for (const source of draft.provenance.sources) {
@@ -87,11 +127,13 @@ function selectRevision(revisionId) {
     $("body").value = revision.draft.body;
     $("draft-id").value = revision.draft.draftId;
     $("audience").value = revision.draft.audienceIntent ?? "";
-    $("source-url").value = revision.draft.provenance.sources[0]?.url ?? "";
-    $("source-title").value = revision.draft.provenance.sources[0]?.title ?? "";
-    $("source-note").value = revision.draft.provenance.sources[0]?.snippet ?? "";
+    $("change-summary").value = revision.changeSummary;
+    $("sources-editor").replaceChildren();
+    for (const source of revision.draft.provenance.sources) addSourceRow(source);
+    if (!revision.draft.provenance.sources.length) addSourceRow();
   }
-  render();
+  addSourceRow();
+render();
 }
 function addRevision() {
   try {
@@ -101,7 +143,7 @@ function addRevision() {
       revisionId: id("rev"),
       parentRevisionId: parent,
       createdAt: now(),
-      changeSummary: parent ? "Creator revision" : "Initial creator draft",
+      changeSummary: parent ? ($("change-summary").value.trim() || "Creator revision") : "Initial creator draft",
       draft
     });
     state.revisions.push(revision);
@@ -132,12 +174,15 @@ $("export").addEventListener("click", exportJournal);
 $("new-draft").addEventListener("click", () => {
   $("draft-form").reset();
   $("draft-id").value = "";
+  $("sources-editor").replaceChildren();
+  addSourceRow();
   state.selected = null;
   render();
   showStatus("New draft form ready. Earlier revisions remain in this session.");
 });
-$("source-url").addEventListener("input", () => {
-  $("source-url").setCustomValidity("");
+$("add-source").addEventListener("click", () => addSourceRow());
+$("draft-form").addEventListener("input", event => {
+  if (event.target.matches(".source-url")) event.target.setCustomValidity("");
 });
 $("draft-form").addEventListener("submit", event => {
   event.preventDefault();
