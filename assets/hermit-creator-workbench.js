@@ -35,7 +35,10 @@ function addSourceRow(source = {}) {
   const remove = document.createElement("button");
   remove.type = "button";
   remove.textContent = "Remove source";
-  remove.addEventListener("click", () => row.remove());
+  remove.addEventListener("click", () => {
+    row.remove();
+    $("add-source").disabled = container.children.length >= MAX_SOURCES;
+  });
   row.append(remove);
   container.append(row);
   $("add-source").disabled = container.children.length >= MAX_SOURCES;
@@ -132,8 +135,7 @@ function selectRevision(revisionId) {
     for (const source of revision.draft.provenance.sources) addSourceRow(source);
     if (!revision.draft.provenance.sources.length) addSourceRow();
   }
-  addSourceRow();
-render();
+  render();
 }
 function addRevision() {
   try {
@@ -188,4 +190,5 @@ $("draft-form").addEventListener("submit", event => {
   event.preventDefault();
   addRevision();
 });
+addSourceRow();
 render();
