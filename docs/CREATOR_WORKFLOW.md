@@ -79,6 +79,6 @@ Next proofs, in order:
 
 ## Browser-session Creator Workbench
 
-The root Pages showcase now includes `creator-workbench.html`, a browser-session authoring surface built directly on the draft and journal factories. It lets a creator shape a bounded draft, attach one HTTPS source snapshot, capture immutable revisions, inspect earlier snapshots, and export the resulting journal as JSON. It is intentionally volatile: refreshing clears in-memory work unless the creator exports it.
+The root Pages showcase now includes `creator-workbench.html`, a browser-session authoring surface built directly on the draft and journal factories. It lets a creator shape a bounded draft, attach up to eight HTTPS source snapshots, annotate each source, record a change summary for each revision, inspect earlier snapshots, and export the resulting journal as JSON. The preview exposes the authorship contribution and explicitly reports that source claims remain unverified. It is intentionally volatile: refreshing clears in-memory work unless the creator exports it.
 
 The Workbench does not create review records because the public static page has no authenticated host identity. Creator and rights review remain pending. The page does not persist, upload, publish, authenticate, or claim a rights verdict. This is an authoring and data-handoff proof, not the durable host editor described in the roadmap.
