@@ -1,0 +1,147 @@
+# Hermit narrated content production
+
+**Status: architecture and acceptance contract; integrated media production is not yet implemented.**  
+**Coordination:** [Hermit #13 — observable content creator](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) · [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21)
+
+## Purpose
+
+Hermit should create useful, entertaining, technically honest content by using the Workshop's real building blocks. It should be able to make a podcast/tutorial about a technology while demonstrating that technology, then turn the result into a reviewable episode draft.
+
+The experience is not a chatbot writing a script about tools it never used. It is a creative production loop in which tool execution produces the subject matter and Hermit's narration explains the work as it happens.
+
+A later episode may show Hermit composing a city from Workshop digital building blocks. That is the same production architecture applied to a larger creative objective; each building action still belongs to and is validated by its domain owner.
+
+## The production loop
+
+1. **Spark** — a host-injected model session proposes a bounded topic, objective and intended audience. The host supplies context, available tools, identity, time/cost budgets and policy.
+2. **Story plan** — when narrative structure is useful, StoryBuilder supplies a canonical, versioned plan. Hermit consumes the plan and coordinates execution; it does not duplicate StoryBuilder's story, scene, character or continuity authority.
+3. **Seed** — Hermit translates the objective into bounded inputs for a specific target-owned model/network contract. The LLM may propose values or a graph candidate; all inputs remain untrusted until the neural domain validates them.
+4. **Compute** — FSM_NeuralNetworks validates and evaluates the declared graph, returning its actual output and execution trace. The LLM does not certify the graph. Inference, training and parameter mutation are distinct operations; the first demonstrator should use inference only.
+5. **Focus selection** — Hermit examines the actual output against the episode objective and acceptance criteria, then selects a bounded next focus. It records why that focus was chosen and what evidence supports the choice.
+6. **Make** — Hermit invokes only capabilities registered by the trusted host. A capability may create original audio/SFX, narration, a diagram, an image, a video segment, or an Experience. The relevant authoring repository owns its tool semantics and artifact format.
+7. **Narrate** — Hermit produces a parallel commentary record: current step, reason, selected tool, input references, actual tool outcome, verification state and uncertainty. This can be rendered as podcast voiceover, captions, a tutorial transcript or production notes.
+8. **Review** — Hermit reflects and proposes a bounded revision. Creator draft and journal factories preserve immutable revisions and source provenance. The human creator reviews the content and rights separately.
+9. **Handoff** — only a trusted host may map approved, finalized asset references to CreatorNetwork's existing publication contract after explicit authorization.
+
+The loop is finite and budgeted. A failed or unavailable tool is reported as failed/unavailable; Hermit does not invent an output and continue as if the step succeeded.
+
+## StoryBuilder's role
+
+StoryBuilder owns canonical story structure and continuity. The episode plan should be requested from StoryBuilder rather than defined as a parallel Hermit story format.
+
+The consumer-facing plan needs to expose enough information for Hermit to coordinate a production without owning the story:
+- stable story/episode identity and exact source revision;
+- premise, intended audience and desired viewer outcome;
+- ordered beats/segments with stable IDs;
+- narration/dialogue intent and optional visual/audio cues;
+- continuity references and provenance;
+- acceptance criteria and permitted creative latitude.
+
+These are requirements for the StoryBuilder coordination conversation, not a claim that a new StoryBuilder DTO already exists. Until the owner confirms the canonical contract, Hermit may use an explicitly local, non-canonical production outline, clearly labelled as such.
+
+## Neural-network boundary
+
+FSM_NeuralNetworks owns graph semantics, operation definitions, input/output shape and type contracts, numerical evaluation, backend/device evidence, and training semantics.
+
+Hermit owns the creative objective and orchestration, not the neural evaluator. The LLM may seed an input tensor or propose an authoring change, but:
+- values must be validated against the exact model's declared input contract;
+- model graph and parameter revisions are immutable inputs to an evaluation;
+- output and trace must come from the same evaluation;
+- inference output is not evidence of training or learning;
+- a candidate graph must pass owner-side validation and acceptance cases before approval;
+- no model output can grant permission to invoke a tool or mutate the project.
+
+The current NeuralNetworks repository documents a CPU reference evaluator and proposed intentional-network-authoring path. The current browser observatories are teaching visualizations, not live Hermit integration. A first integration must target the actual accepted .NET API and exact model revision.
+
+## Creator tooling and artifact evidence
+
+CreatorNetwork is the publication and portability layer. It is not a DAW, capture engine, transcoder, video editor or media player.
+
+Each authoring capability must be registered by a trusted host and declare:
+- stable capability ID and contract version;
+- supported input schema and resource/time limits;
+- output artifact type and version;
+- whether it creates, transforms, captures or renders;
+- required permissions and approval level;
+- cancellation and failure behavior;
+- provenance fields returned with the result.
+
+A successful authoring result should identify the exact output artifact/revision, tool and version, input artifact references, content digest where available, validation status, and any source/rights declarations. A URL or digest alone is not rights clearance or proof that the asset is available to a viewer.
+
+Capture is separate from generation. Screen, microphone or device capture must be visibly started/stopped by the creator and governed by host permissions. No silent capture.
+
+## Narration is evidence-linked
+
+Narration must distinguish:
+- **Intent:** what Hermit hopes to make.
+- **Proposal:** what the model or planner suggests.
+- **Invocation:** which registered tool was actually called with which bounded inputs.
+- **Result:** what the tool returned.
+- **Verification:** what the owning domain or host actually checked.
+- **Interpretation:** Hermit's explanation of why the result is interesting.
+- **Uncertainty:** what is not known, unavailable or still awaiting review.
+
+A narration sentence such as “the network produced this output” must be linked to the matching evaluation record. “I built this city block” must be linked to a verified domain action, not merely a model plan or scene illustration.
+
+The commentary timeline may be rendered as voiceover, captions, a podcast track, a transcript or a synchronized production log. Audio is optional; the tutorial must remain understandable when muted and provide a transcript/captions.
+
+## Ownership
+
+| Domain | Owns |
+|---|---|
+| Hermit | Creative objective, bounded orchestration, focus selection, commentary, evidence aggregation, creator draft and revision lifecycle |
+| StoryBuilder | Canonical story, episode structure, beats, characters, places and continuity |
+| FSM_NeuralNetworks | Network graph/model semantics, validation, inference/training and execution evidence |
+| Creator authoring tools | Audio, SFX, voice, image, video, diagrams, editing and rendering operations |
+| Experiences | Runnable/playable Experience composition and validation |
+| CreatorNetwork | Publication identity/reference, provenance and rights declarations, discovery, delivery references and migration |
+| Host / FSM_Execution | Capability registration, identity, policy, approval, budgets, cancellation, durable workflow state and recording consent |
+| Human creator | Creative direction, review, rights decisions and explicit publication authorization |
+
+## First demonstrator
+
+The first episode should be a short tutorial/podcast about one real Workshop building block:
+1. StoryBuilder provides the episode plan or confirms which existing Stage/manuscript contracts compose it.
+2. Hermit seeds a small, documented neural graph with explicit inputs.
+3. NeuralNetworks returns the actual inference result and trace.
+4. Hermit selects one meaningful output as the focus and explains why.
+5. One real, owner-approved authoring capability produces a reviewable media artifact. Do not invent a provider or claim a media tool exists before it does.
+6. Hermit assembles a narration/caption track synchronized to actual execution evidence.
+7. The output becomes an immutable creator draft/revision with source and tool provenance, pending human and rights review.
+
+Only after this path is real should Hermit attempt the larger “build a city from digital building blocks” production. The city episode should use the same trace/narration pipeline while delegating construction, geometry, physics and visual rendering to their respective domain owners.
+
+## Current maturity
+
+Already implemented:
+- bounded model-injected topic → creation → reflection → revision sequence;
+- host-injected bounded research adapter and immutable source references;
+- immutable unpublished creator draft and revision/review journal factories;
+- deterministic browser playground with registered inspect/move fixture capabilities and host approval boundary;
+- NeuralNetworks' separate CPU reference inference implementation and educational observatories.
+
+Not implemented:
+- live provider connection for Hermit's creative session;
+- StoryBuilder episode-plan adapter or confirmed plan DTO;
+- live Hermit-to-NeuralNetworks adapter;
+- model-directed building actions in the creative session;
+- authoring capability catalog for audio/video/image composition;
+- synchronized production commentary/media timeline;
+- explicit capture integration;
+- durable creative project storage or CreatorNetwork publication handoff.
+
+These are separate gates. The existence of a creator draft, a neural lesson, or a Pages artifact does not imply any of those integrations are live.
+
+## Acceptance tests
+
+- Story plan identity and revision are preserved; stale plans are rejected or explicitly refreshed.
+- LLM proposals cannot add capabilities, change schemas, approve actions, or access host credentials.
+- Invalid neural inputs and unsupported graph revisions fail before evaluation.
+- Neural output and trace are correlated to the exact model revision and input digest.
+- Focus selection records the evidence and bounded rationale used.
+- Narration cannot report success before the tool result and verification arrive.
+- Missing, failed, cancelled and stale tool results remain visible and cannot be silently replaced.
+- Artifact lineage records exact tool/version and input/output references.
+- Capture requires visible creator control and host permission.
+- Draft revisions remain private/unpublished with creator and rights review pending.
+- Mutating, publishing and deployment actions remain separately approved by the host and human creator.
