@@ -89,6 +89,7 @@ export function createHermitContentProductionPlan({
   productionId, title, objective, format = "tutorial", narrativeAuthority = "local-outline",
   storyPlanRef = null, segments = [], acceptanceCriteria = [], budgets = {}
 } = {}) {
+  record(arguments[0] ?? {}, "Production plan input");
   const safeId = id(productionId, "Production id");
   const safeTitle = text(title, "Production title", 180);
   const safeObjective = text(objective, "Production objective", 1_000);
@@ -97,6 +98,7 @@ export function createHermitContentProductionPlan({
   let story = null;
   if (narrativeAuthority === "storybuilder") {
     record(storyPlanRef, "StoryBuilder plan reference");
+    if (Object.keys(storyPlanRef).some(key => !["storyId", "planId", "revision", "sourceRevision"].includes(key))) throw new TypeError("StoryBuilder plan reference contains unsupported fields.");
     story = {
       storyId: id(storyPlanRef.storyId, "StoryBuilder story id"),
       planId: id(storyPlanRef.planId, "StoryBuilder plan id"),
@@ -200,7 +202,7 @@ export function createHermitContentProductionJournal({ plan, events = [] } = {})
   record(plan, "Production plan");
   if (plan.recordType !== "hermit.content-production-plan/1") throw new TypeError("A valid Hermit content-production plan is required.");
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new RangeError("Production journal exceeds its event limit.");
-  const segmentIds = new Set(plan.segments.map(item => item.segmentId));
+  const segmentIds = new Set(safePlan.segments.map(item => item.segmentId));
   const snapshots = events.map(event => createHermitContentProductionEvent(event));
   const byId = new Map();
   for (let index = 0; index < snapshots.length; index += 1) {
