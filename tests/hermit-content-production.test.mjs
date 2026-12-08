@@ -149,7 +149,7 @@ test("commentary must cite earlier evidence and cannot invent an ungrounded resu
   assert.equal(journal.events[1].narration, commentary.narration);
   assert.throws(() => createHermitContentProductionJournal({
     plan: plan(), events: [{ ...commentary, sequence: 1, evidenceEventIds: [] }]
-  }), /Commentary must reference/);
+  }), /Commentary must include narration/);
 });
 
 test("verification must follow a tool result; journal rejects unknown segments and duplicate IDs", () => {
