@@ -149,6 +149,9 @@ export function createHermitContentProductionEvent({
   eventId, sequence, kind, segmentId, occurredAt, summary, causationId = null,
   evidenceEventIds = [], evidence = null, outcome = null, narration = ""
 } = {}) {
+  record(arguments[0] ?? {}, "Production event input");
+  if (Object.keys(arguments[0] ?? {}).some(key => !["eventId", "sequence", "kind", "segmentId", "occurredAt", "summary", "causationId", "evidenceEventIds", "evidence", "outcome", "narration", "recordType"].includes(key))) throw new TypeError("Production event contains unsupported fields.");
+  if (arguments[0]?.recordType !== undefined && arguments[0].recordType !== "hermit.content-production-event/1") throw new TypeError("Production event record type is invalid.");
   const safeKind = text(kind, "Event kind", 40);
   if (!EVENT_KINDS.has(safeKind)) throw new TypeError("Production event kind is unsupported.");
   if (!Number.isSafeInteger(sequence) || sequence < 1 || sequence > MAX_EVENTS) throw new RangeError("Event sequence is outside the supported range.");
@@ -188,6 +191,7 @@ export function createHermitContentProductionEvent({
     text(clonedEvidence.capabilityId, "Tool result capability id", 160);
     text(clonedEvidence.capabilityVersion, "Tool result capability version", 64);
     digest(clonedEvidence.inputDigest, "Tool result input digest");
+    if (Object.keys(clonedEvidence).some(key => !["capabilityId", "capabilityVersion", "inputDigest", "artifactRefs"].includes(key))) throw new TypeError("Tool result evidence contains unsupported fields.");
     if (!Array.isArray(clonedEvidence.artifactRefs) || clonedEvidence.artifactRefs.length > 16) throw new TypeError("Tool artifact references must be a bounded array.");
     clonedEvidence.artifactRefs = clonedEvidence.artifactRefs.map((item, index) => {
       record(item, "Artifact reference " + (index + 1));
@@ -204,7 +208,7 @@ export function createHermitContentProductionEvent({
   if (safeKind === "verification" && (!event.causationId || !["verified", "rejected", "unverified"].includes(event.outcome))) {
     throw new TypeError("Verification events require a tool-result cause and explicit verification outcome.");
   }
-  if (safeKind === "commentary" && event.evidenceEventIds.length === 0) throw new TypeError("Commentary must reference the events it describes.");
+  if (safeKind === "commentary" && (event.evidenceEventIds.length === 0 || !event.narration)) throw new TypeError("Commentary must include narration and reference the events it describes.");
   return freezeDeep(event);
 }
 
