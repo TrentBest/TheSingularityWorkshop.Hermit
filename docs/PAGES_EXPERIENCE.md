@@ -19,6 +19,8 @@ The page also includes a three-lane architecture map: intent/planning, capabilit
 | `index.html` | Semantic page structure, accessible controls, environment zones, status, and trace |
 | `assets/hermit-playground.js` | Browser interaction, drag/drop selection, rendering, and event presentation |
 | `assets/hermit-voice.js` | Browser voice controls, feature detection, transcript display, typed fallback, and intent routing |
+| `assets/hermit-portable-build.js` | Local portable-package exhibit, input controls, assembly, and independent integrity verification |
+| `src/portable-bot-package.js` | Canonical data-only package envelope, immutable snapshot, and SHA-256 verification |
 | `src/voice.js` | Host-neutral speech adapters, cancellation/error contracts, and fixture intent grammar |
 | `src/hermit-playground.js` | Fixture world, capability registration, host policy, and post-action verification |
 | `src/world-state.js` | Immutable, versioned environment snapshot contract |
@@ -49,6 +51,12 @@ Dragging only selects an object. It never changes world state. The move capabili
 The playground streams runtime lifecycle events to Hermit's presentation as they occur: task creation, fresh observation, proposal, host-policy decision, execution start and completion, environment verification, and terminal completion or failure. The activity trace updates during execution rather than appearing only after the operation returns. Presentation observers are isolated: an exception in a visual or speech observer cannot change the runtime's authority decision or execution result.
 
 If a visitor speaks or types while a host action is already underway, Hermit acknowledges the interruption but does not pretend that the in-flight action was cancelled. The current fixture has no safe user-facing cancellation control for an already-dispatched host operation. Hermit waits for the operation's verified outcome before accepting another playground request. This preserves the distinction between interrupting conversation and cancelling a physical or host-side action; a future physical adapter must define and verify its own cancellation and reconciliation contract.
+
+## Portable build exhibit
+
+The technical guide now includes a small Hermit Build Studio interaction. Visitors can choose a sample economy posture and priority, assemble a data-only portable package using the same `src/portable-bot-package.js` module covered by Node tests, and inspect its canonical SHA-256 digest and complete envelope. The browser verifies the package again before presenting the result. It uses Web Crypto and fails closed when that API is unavailable; it does not substitute a weaker hash.
+
+The target, adapter, manifest digest, author reference and provenance are explicitly illustrative fixture values. This demonstrates package assembly and integrity—not a live SingularityBot connection, target compatibility negotiation, authenticated approval, or execution. The package contract is documented in [Portable Bot Package Envelope](PORTABLE_BOT_PACKAGE.md), and the broader milestone remains [Hermit issue #12](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/12).
 
 ## Voice interaction
 
