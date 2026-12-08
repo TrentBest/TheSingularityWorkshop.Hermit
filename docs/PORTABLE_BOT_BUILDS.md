@@ -119,18 +119,17 @@ Suggested outcomes: `compatible`, `incompatible`, `invalid`, `stale`, `missing-d
 
 ## 6. Immutable package envelope
 
-The package envelope binds the intent to its declared target and requirements without granting authority. A later implementation should define a canonical serialization before defining hashes or signatures. Until canonicalization is specified, ordinary JSON byte hashes are not interchangeable across serializers.
+The initial immutable package envelope is now implemented in `src/portable-bot-package.js`; see [Portable Bot Package Envelope](PORTABLE_BOT_PACKAGE.md). It binds:
+- package schema/version, stable package ID and positive immutable revision;
+- a structurally validated 0.1.0 intent;
+- exact bot ID/build and adapter ID/version, plus the target-owned manifest digest;
+- an explicit capability requirement set that must exactly match the intent goals, alongside bounded dependency and assumption arrays;
+- provenance references and creation metadata;
+- a SHA-256 integrity record over a deterministic canonical JSON representation of the payload.
 
-Required conceptual fields:
-- package schema/version;
-- stable package ID and immutable revision;
-- intent document and its schema version;
-- target binding (adapter ID/version and intended bot identity/build range);
-- requirements (capability/version set, dependencies and assumptions);
-- provenance (author, source references, parent revision, creation tool/version);
-- integrity record over the canonical package payload.
+Canonicalization sorts object keys recursively and preserves array order. The implementation rejects non-JSON data, accessors, cycles, sparse arrays, unsafe property names and non-plain objects before hashing. The payload is bounded to 512 KiB and recursively frozen after creation. Verification repeats validation and recomputes the digest. Dependency and assumption entries are currently carried as bounded data-only declarations; their semantics are not resolved by this module.
 
-Edits create a new immutable revision. Validation reports must identify the exact package digest, adapter manifest digest and target build they evaluated. Any change to one invalidates the prior compatibility result.
+This digest is an integrity check, not a signature, identity proof, approval, compatibility result or authorization. An attacker able to replace both payload and digest can produce a different self-consistent package. Edits must create a new immutable revision in the future package repository; persistence, trusted signatures, target negotiation and host-attested approval are not implemented. Validation results must ultimately bind the exact package digest, adapter manifest digest and target build.
 
 ## 7. Approval is an external host record
 
@@ -186,4 +185,4 @@ This contract does not define:
 6. Select a second independent bot/runtime and demonstrate the same intent subset with separate native mappings and validation.
 7. Compare repeatable target-owned outcomes; report limitations and preserve human approval/promotion boundaries.
 
-**Evidence status:** this document is a design draft. It does not mean the schema, package builder, adapter, negotiation engine, registry, approval record, or multi-bot consumer has been implemented or tested.
+**Evidence status:** the 0.1.0 intent schema and deterministic contract-specific validator are implemented with positive/negative fixtures. The immutable package envelope and canonical SHA-256 integrity verifier are implemented with focused tests. The adapter manifest, negotiation engine, registry, target-native validation, host approval record, package persistence/distribution, and multi-bot consumer remain specified or planned—not implemented.
