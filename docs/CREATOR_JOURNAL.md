@@ -24,4 +24,4 @@ The projection accepts at most 100 revisions and 300 reviews. IDs and timestamps
 
 ## Current maturity
 
-Implemented and tested: in-memory immutable record factories and journal projection. Not implemented: durable storage, editable UI, export packaging, conflict resolution, retention/deletion controls, authenticated reviewer integration, rights clearance, or CreatorNetwork publication. The contract is storage-neutral and works without CreatorNetwork.
+Implemented and tested: in-memory immutable record factories and journal projection; JSON export/import round-trip with a 2 MiB input bound, strict record envelopes, canonical factory revalidation, and authority-state checks. Import replaces the Workbench session only after the complete journal validates. Not implemented: durable storage, conflict resolution, retention/deletion controls, authenticated reviewer integration, rights clearance, or CreatorNetwork publication. The contract is storage-neutral and works without CreatorNetwork.
