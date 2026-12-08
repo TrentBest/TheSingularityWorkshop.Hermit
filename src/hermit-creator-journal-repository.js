@@ -65,7 +65,7 @@ export function createHermitCreatorJournalRepository(adapter) {
     },
 
     async save(journal, { expectedRevision = 0 } = {}) {
-      if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) {
+      if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0 || expectedRevision === Number.MAX_SAFE_INTEGER) {
         fail("INVALID_REVISION", "expectedRevision must be a non-negative safe integer.");
       }
       let canonical;
