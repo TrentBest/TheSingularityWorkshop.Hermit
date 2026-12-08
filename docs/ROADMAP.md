@@ -162,6 +162,7 @@ This roadmap distinguishes the domain vision from current executable evidence.
 ## Creative expression
 
 - [x] Define the narrated content-production architecture, ownership boundaries, trust model, artifact lineage, and first tutorial/podcast acceptance gates ([contract](CONTENT_PRODUCTION.md); implementation integrations remain open; [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13)).
+- [x] Implement immutable bounded content-production plan, typed event and journal factories; enforce evidence-linked focus selection, exact tool invocation/result binding, content-addressed artifact references, verification ordering and commentary provenance ([module](../src/hermit-content-production.js), [tests](../tests/hermit-content-production.test.mjs)).
 - [ ] Obtain StoryBuilder's canonical episode/production-plan contract or compose its existing Stage/manuscript contracts; preserve stable beat IDs, exact revisions, narration intent, continuity and provenance.
 - [ ] Connect Hermit's creative session to the accepted FSM_NeuralNetworks input/model contract; validate LLM-seeded inputs and correlate actual inference output with the same execution trace.
 - [ ] Add bounded evidence-based focus selection so Hermit chooses the next creative step from actual tool results, not imagined progress.
