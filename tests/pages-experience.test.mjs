@@ -24,6 +24,9 @@ const sessionFixture = JSON.parse(await readFile(new URL("../assets/embassy-rece
 const roadmap = await readFile(new URL("../docs/ROADMAP.md", import.meta.url), "utf8");
 const pagesWorkflow = await readFile(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
 const portableIntentSchema = JSON.parse(await readFile(new URL("../schemas/portable-bot-intent.schema.json", import.meta.url), "utf8"));
+const portableBuildBrowser = await readFile(new URL("../assets/hermit-portable-build.js", import.meta.url), "utf8");
+const portablePackageSource = await readFile(new URL("../src/portable-bot-package.js", import.meta.url), "utf8");
+const portablePackageDocs = await readFile(new URL("../docs/PORTABLE_BOT_PACKAGE.md", import.meta.url), "utf8");
 const surpsIntegration = await readFile(new URL("../docs/SURPS_INTEGRATION.md", import.meta.url), "utf8");
 
 test("Hermit documentation uses the renamed FSM_Execution domain consistently", () => {
@@ -358,7 +361,18 @@ test("Pages explains the portable multi-bot build boundary without overstating i
   assert.match(page, /href="\.\/docs\/PORTABLE_BOT_BUILDS\.md"/);
   assert.match(page, /SingularityBot is the intended first consumer/);
   assert.match(page, /second independent runtime must consume overlapping intent/);
-  assert.match(page, /package builder, runtime validator, target adapters, and multi-bot execution are not implemented yet/);
+  assert.match(page, /id="portable-build-studio"/);
+  assert.match(page, /id="assemble-portable-build"/);
+  assert.match(page, /id="portable-build-digest"/);
+  assert.match(page, /id="portable-build-output"/);
+  assert.match(page, /fixture values are illustrative/);
+  assert.match(page, /target manifests, negotiation, authenticated approval/);
+  assert.match(page, /<script type="module" src="\.\/assets\/hermit-portable-build\.js"><\/script>/);
+  assert.match(portableBuildBrowser, /createHermitPortableBotPackage/);
+  assert.match(portableBuildBrowser, /verifyHermitPortableBotPackage/);
+  assert.match(portablePackageSource, /canonicalJson/);
+  assert.match(portablePackageSource, /INTEGRITY_MISMATCH/);
+  assert.match(portablePackageDocs, /not a signature or approval/);
 });
 
 
