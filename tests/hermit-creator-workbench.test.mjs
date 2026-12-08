@@ -16,6 +16,9 @@ test("creator workbench exposes draft shaping, source provenance, revision histo
   assert.match(script, /createHermitCreatorRevision/);
   assert.match(script, /createHermitCreatorJournal/);
   assert.match(script, /URL\.createObjectURL/);
+  assert.match(script, /parseHermitCreatorJournalJson/);
+  assert.match(script, /state\.revisions = \[\.\.\.imported\.revisions\]/);
+  assert.match(script, /2 \* 1024 \* 1024/);
   assert.match(script, /state\.revisions\.push/);
   assert.match(script, /MAX_SOURCES = 8/);
   assert.match(script, /changeSummary: parent \?/);
@@ -25,7 +28,8 @@ test("creator workbench exposes draft shaping, source provenance, revision histo
 
 test("creator workbench states volatile storage and host-owned review/publishing boundaries", () => {
   assert.match(page, /up to eight references/);
-  assert.match(page, /Revisions exist only in memory/);\n  assert.match(page, /Import journal JSON/);
+  assert.match(page, /Revisions exist only in memory/);
+  assert.match(page, /Import journal JSON/);
   assert.match(page, /No reviewer authentication/);
   assert.match(page, /not publication/);
   assert.match(script, /not stored on a server/);
