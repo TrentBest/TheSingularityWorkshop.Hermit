@@ -141,7 +141,12 @@ function validatePayload(input) {
   }
   requiredText(provenance.authorRef, "provenance.authorRef", 256);
   requiredText(provenance.sourceRevision, "provenance.sourceRevision", 128);
-  if (provenance.parentRevision !== null) positiveRevision(provenance.parentRevision, "provenance.parentRevision");
+  if (provenance.parentRevision !== null) {
+    positiveRevision(provenance.parentRevision, "provenance.parentRevision");
+    if (provenance.parentRevision >= payload.revision) {
+      fail("INVALID_REVISION_LINEAGE", "provenance.parentRevision must be lower than the package revision.");
+    }
+  }
   requiredText(provenance.createdAt, "provenance.createdAt", 40);
   if (!Number.isFinite(Date.parse(provenance.createdAt))) fail("INVALID_PACKAGE", "provenance.createdAt must be a valid timestamp.");
   requiredText(provenance.toolVersion, "provenance.toolVersion", 64);
