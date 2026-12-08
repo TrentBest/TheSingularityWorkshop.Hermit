@@ -67,7 +67,10 @@ test("rejects mismatched storage keys and corrupted stored envelopes", async () 
   const adapter = memoryAdapter();
   const repository = createHermitCreatorJournalRepository(adapter);
   await repository.save(fixture(), { expectedRevision: 0 });
-  await assert.rejects(repository.load("another-journal"), /storage key/);
+  const mismatched = JSON.parse(adapter.records.get("journal-1"));
+  mismatched.journal.journalId = "another-journal";
+  adapter.records.set("journal-1", JSON.stringify(mismatched));
+  await assert.rejects(repository.load("journal-1"), /storage key/);
   adapter.records.set("journal-1", "{");
   await assert.rejects(repository.load("journal-1"), /valid JSON/);
 });
