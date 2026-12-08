@@ -117,7 +117,7 @@ Every synchronized record needs an owner, record ID, schema version, revision, u
 - Support device revocation. A revoked device must lose access on its next authenticated request; hosts should also expire local grants promptly.
 - Provide explicit user-visible controls for enrolled devices, active sessions, sign-out and revocation.
 
-## Offline behavior
+## Snapshot immutability\n\nThe protocol validators return defensive, recursively frozen JSON snapshots for state values, event payloads, and change records. Callers may inspect or retain these validated records without being able to mutate nested objects or arrays in the returned contract. This is an in-process integrity guarantee, not a substitute for owner authorization, durable storage isolation, or transport security.\n\n## Offline behavior
 
 - Read-only cached history and profile data may remain available subject to local protection and retention rules.
 - Draft messages and explicitly offline-safe work may queue locally with stable IDs.
