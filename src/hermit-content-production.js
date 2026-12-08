@@ -200,7 +200,7 @@ export function createHermitContentProductionEvent({
 /** Validate event ordering and evidence links into an immutable production journal. */
 export function createHermitContentProductionJournal({ plan, events = [] } = {}) {
   record(plan, "Production plan");
-  if (plan.recordType !== "hermit.content-production-plan/1") throw new TypeError("A valid Hermit content-production plan is required.");
+  if (plan.recordType !== "hermit.content-production-plan/1" || Object.keys(plan).some(key => !["recordType", "productionId", "title", "objective", "format", "narrativeAuthority", "storyPlanRef", "segments", "acceptanceCriteria", "budgets"].includes(key))) throw new TypeError("A valid Hermit content-production plan is required.");
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new RangeError("Production journal exceeds its event limit.");
   const segmentIds = new Set(safePlan.segments.map(item => item.segmentId));
   const snapshots = events.map(event => createHermitContentProductionEvent(event));
