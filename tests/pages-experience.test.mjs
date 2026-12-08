@@ -365,7 +365,7 @@ test("Pages explains the portable multi-bot build boundary without overstating i
   assert.match(page, /id="assemble-portable-build"/);
   assert.match(page, /id="portable-build-digest"/);
   assert.match(page, /id="portable-build-output"/);
-  assert.match(page, /fixture values are illustrative/);
+  assert.match(page, /the bot, adapter and manifest values are illustrative/);
   assert.match(page, /target manifests, negotiation, authenticated approval/);
   assert.match(page, /<script type="module" src="\.\/assets\/hermit-portable-build\.js"><\/script>/);
   assert.match(portableBuildBrowser, /createHermitPortableBotPackage/);
