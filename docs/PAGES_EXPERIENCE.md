@@ -2,6 +2,8 @@
 
 **Site:** [https://trentbest.github.io/TheSingularityWorkshop.Hermit/](https://trentbest.github.io/TheSingularityWorkshop.Hermit/)
 
+**Latest verified artifact:** [Pages run 47987788875](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47987788875), source `1fa00457d0bdd324eb31e1324503c03fb21f94be`. Build, runtime tests, static assembly and artifact upload succeeded. Deployment was skipped; the public URL above has not yet received this candidate.
+
 The public Pages site is a sequence of connected encounters, not a mock chat window or README reskin. The root entry is a theatrical threshold: curtains, a visible Hermit manifestation, a scripted reveal, and a small curiosity experiment. The game tables are independent local experiences: checkers and chess each use a deterministic rules engine, with the engine retaining authority over legal moves. From there the visitor can enter the inhabited Workshop, play checkers or chess, explore a form-specific toy interaction, or open the technical guide. The StoryBuilder Archive is a reciprocal narrative passage, not a runtime dependency.
 
 ## Entry experience
