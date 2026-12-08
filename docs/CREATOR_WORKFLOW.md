@@ -36,6 +36,12 @@ The module `src/hermit-creator-draft.js` exports `createHermitCreatorDraft` and 
 
 The contract deliberately has no creator identity, license grant, rights verdict, media upload, publication call, or network client. A host owns identity, policy, media adapters, approval and persistence. A creator can export or keep the draft locally without CreatorNetwork.
 
+## Narrated production with creator tools
+
+Hermit's next creative direction is a tool-led, narrated production session: StoryBuilder may supply the canonical episode plan; FSM_NeuralNetworks validates/evaluates the exact model graph and returns output plus trace; Hermit chooses a focus and invokes registered creator authoring capabilities; and the commentary track explains only evidenced steps/results. The same process can produce a podcast/tutorial now and later narrate the construction of a city from domain-owned digital building blocks. See [Narrated Content Production](CONTENT_PRODUCTION.md) for the trust, artifact-lineage, and acceptance contract and [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13).
+
+This does not move media authoring into CreatorNetwork. CreatorNetwork remains publication, provenance/rights declaration, discovery and migration. Actual audio/video/image authoring and capture stay with registered authoring tools and host adapters. The current Hermit creator workflow still has no live media generation, capture, or publication integration.
+
 ## Mapping to CreatorNetwork
 
 CreatorNetwork currently has one authoritative publication contract, creator-network.channel/1, based on its existing ChannelPublication DTO. Hermit must not create a competing channel/publication DTO or duplicate that contract.
