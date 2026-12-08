@@ -140,6 +140,9 @@ These are separate gates. The existence of a creator draft, a neural lesson, or 
 - Invalid neural inputs and unsupported graph revisions fail before evaluation.
 - Neural output and trace are correlated to the exact model revision and input digest.
 - Focus selection records the evidence and bounded rationale used.
+- Tool invocations are limited to capability IDs declared by their production segment and the plan's total tool-call budget.
+- Event timestamps are chronological and the journal remains within its declared elapsed-duration budget.
+- Failed or cancelled tool results cannot be marked verified.
 - Narration cannot report success before the tool result and verification arrive.
 - Missing, failed, cancelled and stale tool results remain visible and cannot be silently replaced.
 - Artifact lineage records exact tool/version and input/output references.
