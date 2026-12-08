@@ -103,7 +103,7 @@ function validatePayload(input) {
   requiredText(target.botBuild, "target.botBuild", 128);
   requiredText(target.adapterId, "target.adapterId", 128, ID);
   requiredText(target.adapterVersion, "target.adapterVersion", 64);
-  requiredText(target.manifestDigest, "target.manifestDigest", 71, DIGEST);
+  requiredText(target.manifestDigest, "target.manifestDigest", 72, DIGEST);
 
   const requirements = payload.requirements;
   if (!requirements || Array.isArray(requirements) || Object.keys(requirements).length !== 3 ||
