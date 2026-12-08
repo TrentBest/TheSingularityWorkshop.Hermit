@@ -124,13 +124,13 @@ test("tool results must match an exact prior invocation and successful results n
     eventId: "result", sequence: 2, kind: "tool-result", segmentId: "experiment",
     occurredAt: "2026-12-08T00:00:01.000Z", summary: "The renderer returned an SVG.",
     causationId: "invoke", outcome: "succeeded",
-    evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", artifactRefs: [{ artifactId: "svg-1", artifactType: "image/svg+xml", revision: "1", digest }] }
+    evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", inputDigest: digest, artifactRefs: [{ artifactId: "svg-1", artifactType: "image/svg+xml", revision: "1", digest }] }
   };
   assert.throws(() => createHermitContentProductionJournal({
     plan: plan(), events: [invocation, { ...result, causationId: "wrong" }]
   }), /earlier event/);
   assert.throws(() => createHermitContentProductionEvent({
-    ...result, evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", artifactRefs: [] }
+    ...result, evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", inputDigest: digest, artifactRefs: [] }
   }), /at least one artifact/);
   const journal = createHermitContentProductionJournal({ plan: plan(), events: [invocation, result] });
   assert.equal(journal.events[1].causationId, "invoke");
