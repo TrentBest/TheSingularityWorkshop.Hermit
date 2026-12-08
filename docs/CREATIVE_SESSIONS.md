@@ -44,6 +44,12 @@ Recording is a host feature: explicit start/stop, visible recording state, and c
 
 The blog assembler should create a reviewable draft, not publish automatically. Preserve source links and credits, label generated or illustrative media, and distinguish verified facts from Hermit's interpretation.
 
+## Narrated content production
+
+The next creative milestone extends the topic/research/create/reflection loop into a tool-led production session. Hermit should use a StoryBuilder-authored episode plan when narrative structure is useful, seed a bounded FSM_NeuralNetworks model with explicit inputs, inspect the actual inference output and trace, choose a creative focus, and coordinate real registered authoring tools. A parallel commentary track should explain what is happening and why while remaining linked to actual tool invocations, results, verification and uncertainty. This can become podcast voiceover, captions, a tutorial transcript or production notes. The first episode should be a small source-grounded Workshop tutorial; a later episode can show Hermit building a city from domain-owned digital building blocks. See [Narrated Content Production](CONTENT_PRODUCTION.md) and [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13).
+
+This is a planned integration, not a claim that StoryBuilder episode planning, live neural inference from Hermit, media authoring, synchronized capture, or podcast/video generation is already connected. CreatorNetwork remains the publication/portability layer, not the authoring engine.
+
 ## Current status
 
 - Implemented: provider-neutral creative-session orchestration, bounded self-review/revision, cancellation checks, and deterministic tests using a fake model adapter.
