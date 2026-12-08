@@ -3,6 +3,7 @@ import { createHermitCreatorDraft } from "./hermit-creator-draft.js";
 const DECISIONS = new Set(["accepted", "changes-requested", "discarded"]);
 const MAX_REVISIONS = 100;
 const MAX_REVIEWS = 300;
+const MAX_IMPORT_CHARACTERS = 2 * 1024 * 1024;
 
 function text(value, label, max, optional = false) {
   if (optional && (value === undefined || value === null || value === "")) return "";
@@ -33,6 +34,16 @@ function ownDataRecord(value, label) {
 function snapshotDraft(value) {
   const draft = ownDataRecord(value, "Creator draft");
   const provenance = ownDataRecord(draft.provenance, "Draft provenance");
+  const authorship = ownDataRecord(draft.authorship, "Draft authorship");
+  const creatorReview = ownDataRecord(draft.creatorReview, "Creator review state");
+  const rightsReview = ownDataRecord(draft.rightsReview, "Rights review state");
+  const publication = ownDataRecord(draft.publication, "Publication state");
+  if (draft.contractVersion !== "1.0.0" || draft.status !== "draft" ||
+      authorship.agent !== "Hermit" || authorship.contribution !== "AI-generated draft; creator review pending" ||
+      provenance.sourceClaimsVerified !== false || creatorReview.status !== "pending" ||
+      rightsReview.status !== "pending" || publication.status !== "not-published") {
+    throw new TypeError("Imported draft authority and review states must match the unpublished creator-draft contract.");
+  }
   return createHermitCreatorDraft({
     draftId: draft.draftId,
     title: draft.title,
@@ -112,4 +123,43 @@ export function createHermitCreatorJournal({ journalId, revisions = [], reviews 
     reviews: Object.freeze(reviewSnapshots),
     currentRevisionId: revisionSnapshots[revisionSnapshots.length - 1].revisionId
   });
+}
+
+
+/** Parse an exported journal as untrusted data and rebuild it through the canonical factories. */
+export function parseHermitCreatorJournalJson(serialized) {
+  if (typeof serialized !== "string") throw new TypeError("Journal import must be JSON text.");
+  if (serialized.length === 0 || serialized.length > MAX_IMPORT_CHARACTERS) {
+    throw new RangeError("Journal JSON must contain 1 to 2 MiB of text.");
+  }
+  let parsed;
+  try { parsed = JSON.parse(serialized); }
+  catch { throw new TypeError("Journal file is not valid JSON."); }
+  ownDataRecord(parsed, "Journal import");
+  const keys = ["recordType", "journalId", "revisions", "reviews", "currentRevisionId"];
+  if (Object.keys(parsed).length !== keys.length || keys.some(key => !Object.hasOwn(parsed, key)) ||
+      parsed.recordType !== "hermit.creator-journal/1") {
+    throw new TypeError("File is not a supported Hermit creator journal export.");
+  }
+  if (!Array.isArray(parsed.revisions) || parsed.revisions.some(record => {
+    if (!record || typeof record !== "object" || Array.isArray(record)) return true;
+    const allowed = ["recordType", "revisionId", "parentRevisionId", "createdAt", "changeSummary", "draft"];
+    return Object.keys(record).length !== allowed.length || allowed.some(key => !Object.hasOwn(record, key)) ||
+      record.recordType !== "hermit.creator-revision/1";
+  })) throw new TypeError("Journal contains an unsupported revision record.");
+  if (!Array.isArray(parsed.reviews) || parsed.reviews.some(record => {
+    if (!record || typeof record !== "object" || Array.isArray(record)) return true;
+    const allowed = ["recordType", "reviewId", "revisionId", "reviewerRef", "decision", "reviewedAt", "note"];
+    return Object.keys(record).length !== allowed.length || allowed.some(key => !Object.hasOwn(record, key)) ||
+      record.recordType !== "hermit.creator-review/1";
+  })) throw new TypeError("Journal contains an unsupported review record.");
+  const journal = createHermitCreatorJournal({
+    journalId: parsed.journalId,
+    revisions: parsed.revisions,
+    reviews: parsed.reviews
+  });
+  if (parsed.currentRevisionId !== journal.currentRevisionId) {
+    throw new TypeError("Journal current revision pointer does not match its revision history.");
+  }
+  return journal;
 }
