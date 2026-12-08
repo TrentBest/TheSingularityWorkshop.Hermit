@@ -189,3 +189,75 @@ test("journal rejects tampered plan data and non-contiguous event sequences", ()
     events: [{ ...event(), sequence: 2 }]
   }), /contiguous/);
 });
+
+
+test("production journal enforces declared tool capabilities and tool-call budgets", () => {
+  const invocation = {
+    eventId: "invoke", sequence: 1, kind: "tool-invocation", segmentId: "experiment",
+    occurredAt: "2026-12-08T00:00:00.000Z", summary: "Run the neural evaluator.",
+    evidence: { capabilityId: "neural.evaluate", capabilityVersion: "1.0.0", inputDigest: digest }
+  };
+  assert.equal(createHermitContentProductionJournal({ plan: plan(), events: [invocation] }).events.length, 1);
+  assert.throws(() => createHermitContentProductionJournal({
+    plan: plan(),
+    events: [{ ...invocation, evidence: { ...invocation.evidence, capabilityId: "shell.execute" } }]
+  }), /capability declared/);
+  const zeroToolBudget = createHermitContentProductionPlan({
+    productionId: "no-tools", title: "No tools", objective: "No tool execution.",
+    budgets: { maxToolCalls: 0 },
+    segments: [{ segmentId: "only", title: "Only", purpose: "Narrate only." }]
+  });
+  assert.throws(() => createHermitContentProductionJournal({
+    plan: zeroToolBudget,
+    events: [{ ...invocation, segmentId: "only" }]
+  }), /tool-call budget/);
+});
+
+test("production journal enforces chronological events and total duration budget", () => {
+  const boundedPlan = createHermitContentProductionPlan({
+    productionId: "short", title: "Short production", objective: "Stay within a short duration.",
+    budgets: { maxDurationMs: 1000 },
+    segments: [{ segmentId: "only", title: "Only", purpose: "A bounded segment." }]
+  });
+  const first = {
+    eventId: "first", sequence: 1, kind: "inference-result", segmentId: "only",
+    occurredAt: "2026-12-08T00:00:00.000Z", summary: "Inference completed.",
+    evidence: { modelId: "model", modelRevision: "1", inputDigest: digest, outputDigest: digest, traceDigest: digest, executionKind: "inference" }
+  };
+  const second = {
+    eventId: "second", sequence: 2, kind: "commentary", segmentId: "only",
+    occurredAt: "2026-12-08T00:00:02.000Z", summary: "Explain the result.",
+    evidenceEventIds: ["first"], narration: "The measured output is ready."
+  };
+  assert.throws(() => createHermitContentProductionJournal({
+    plan: boundedPlan, events: [first, second]
+  }), /duration budget/);
+  assert.throws(() => createHermitContentProductionJournal({
+    plan: plan(), events: [
+      { ...first, segmentId: "experiment", occurredAt: "2026-12-08T00:00:02.000Z" },
+      { ...second, segmentId: "experiment", occurredAt: "2026-12-08T00:00:01.000Z" }
+    ]
+  }), /chronological/);
+});
+
+test("failed tool results cannot be described as verified", () => {
+  const invocation = {
+    eventId: "invoke-failed", sequence: 1, kind: "tool-invocation", segmentId: "experiment",
+    occurredAt: "2026-12-08T00:00:00.000Z", summary: "Run renderer.",
+    evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", inputDigest: digest }
+  };
+  const result = {
+    eventId: "failed-result", sequence: 2, kind: "tool-result", segmentId: "experiment",
+    occurredAt: "2026-12-08T00:00:01.000Z", summary: "Renderer failed.",
+    causationId: "invoke-failed", outcome: "failed",
+    evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", inputDigest: digest, artifactRefs: [] }
+  };
+  const verification = {
+    eventId: "false-verification", sequence: 3, kind: "verification", segmentId: "experiment",
+    occurredAt: "2026-12-08T00:00:02.000Z", summary: "Cannot verify a failed result.",
+    causationId: "failed-result", outcome: "verified"
+  };
+  assert.throws(() => createHermitContentProductionJournal({
+    plan: plan(), events: [invocation, result, verification]
+  }), /cannot be marked verified/);
+});
