@@ -109,3 +109,12 @@ test("missing Web Crypto is reported rather than silently weakening integrity", 
     error => error.code === "CRYPTO_UNAVAILABLE"
   );
 });
+
+test("package revision lineage rejects a parent at or beyond the current revision", async () => {
+  const candidate = input();
+  candidate.provenance.parentRevision = 1;
+  await assert.rejects(
+    createHermitPortableBotPackage(candidate, { cryptoProvider: webcrypto }),
+    error => error.code === "INVALID_REVISION_LINEAGE"
+  );
+});
