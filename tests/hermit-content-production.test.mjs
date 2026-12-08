@@ -162,7 +162,7 @@ test("verification must follow a tool result; journal rejects unknown segments a
     eventId: "result", sequence: 2, kind: "tool-result", segmentId: "experiment",
     occurredAt: "2026-12-08T00:00:01.000Z", summary: "SVG created.",
     causationId: "invoke", outcome: "succeeded",
-    evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", artifactRefs: [{ artifactId: "svg-1", artifactType: "image/svg+xml", revision: "1", digest }] }
+    evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", inputDigest: digest, artifactRefs: [{ artifactId: "svg-1", artifactType: "image/svg+xml", revision: "1", digest }] }
   };
   const verification = {
     eventId: "verified", sequence: 3, kind: "verification", segmentId: "experiment",
