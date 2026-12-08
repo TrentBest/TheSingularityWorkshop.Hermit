@@ -187,7 +187,18 @@ export function createHermitContentProductionEvent({
     record(clonedEvidence, "Tool result evidence");
     text(clonedEvidence.capabilityId, "Tool result capability id", 160);
     text(clonedEvidence.capabilityVersion, "Tool result capability version", 64);
+    digest(clonedEvidence.inputDigest, "Tool result input digest");
     if (!Array.isArray(clonedEvidence.artifactRefs) || clonedEvidence.artifactRefs.length > 16) throw new TypeError("Tool artifact references must be a bounded array.");
+    clonedEvidence.artifactRefs = clonedEvidence.artifactRefs.map((item, index) => {
+      record(item, "Artifact reference " + (index + 1));
+      if (Object.keys(item).some(key => !["artifactId", "artifactType", "revision", "digest"].includes(key))) throw new TypeError("Artifact reference contains unsupported fields.");
+      return {
+        artifactId: id(item.artifactId, "Artifact id"),
+        artifactType: text(item.artifactType, "Artifact type", 120),
+        revision: text(item.revision, "Artifact revision", 120),
+        digest: digest(item.digest, "Artifact digest")
+      };
+    });
     if (event.outcome === "succeeded" && clonedEvidence.artifactRefs.length === 0) throw new TypeError("A successful content tool must return at least one artifact reference.");
   }
   if (safeKind === "verification" && (!event.causationId || !["verified", "rejected", "unverified"].includes(event.outcome))) {
@@ -201,6 +212,12 @@ export function createHermitContentProductionEvent({
 export function createHermitContentProductionJournal({ plan, events = [] } = {}) {
   record(plan, "Production plan");
   if (plan.recordType !== "hermit.content-production-plan/1" || Object.keys(plan).some(key => !["recordType", "productionId", "title", "objective", "format", "narrativeAuthority", "storyPlanRef", "segments", "acceptanceCriteria", "budgets"].includes(key))) throw new TypeError("A valid Hermit content-production plan is required.");
+  const safePlan = createHermitContentProductionPlan({
+    productionId: plan.productionId, title: plan.title, objective: plan.objective,
+    format: plan.format, narrativeAuthority: plan.narrativeAuthority,
+    storyPlanRef: plan.storyPlanRef, segments: plan.segments,
+    acceptanceCriteria: plan.acceptanceCriteria, budgets: plan.budgets
+  });
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new RangeError("Production journal exceeds its event limit.");
   const segmentIds = new Set(safePlan.segments.map(item => item.segmentId));
   const snapshots = events.map(event => createHermitContentProductionEvent(event));
@@ -220,7 +237,8 @@ export function createHermitContentProductionJournal({ plan, events = [] } = {})
       const invocation = byId.get(event.causationId);
       if (invocation?.kind !== "tool-invocation" ||
           invocation.evidence.capabilityId !== event.evidence.capabilityId ||
-          invocation.evidence.capabilityVersion !== event.evidence.capabilityVersion) {
+          invocation.evidence.capabilityVersion !== event.evidence.capabilityVersion ||
+          invocation.evidence.inputDigest !== event.evidence.inputDigest) {
         throw new TypeError("Tool result must match its exact preceding capability invocation.");
       }
     }
@@ -231,8 +249,8 @@ export function createHermitContentProductionJournal({ plan, events = [] } = {})
   }
   return freezeDeep({
     recordType: "hermit.content-production-journal/1",
-    productionId: plan.productionId,
-    plan,
+    productionId: safePlan.productionId,
+    plan: safePlan,
     events: snapshots,
     lastSequence: snapshots.length
   });
