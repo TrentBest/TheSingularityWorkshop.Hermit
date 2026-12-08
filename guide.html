@@ -128,6 +128,13 @@
     .hermit-direct-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;margin-top:.9rem}.hermit-direct-input input{min-width:0}.hermit-state-label{color:var(--accent);font-size:.82rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
     @keyframes hermit-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes hermit-blink{0%,44%,48%,82%,86%,100%{transform:scaleY(1)}46%,84%{transform:scaleY(.08)}}@keyframes hermit-antenna{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}@keyframes hermit-talk{from{transform:scaleY(.7)}to{transform:scaleY(1.25)}}@keyframes hermit-work{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
     @media(max-width:760px){.hermit-meet{grid-template-columns:1fr}.hermit-portrait{min-height:250px}.hermit-portrait svg{max-height:300px}.hermit-direct-input{grid-template-columns:1fr}}
+    .object-creator{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;align-items:end;margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:12px;background:#13232c}
+    .object-creator label{display:grid;gap:.35rem;font-size:.9rem}
+    .object-creator input,.object-creator select{width:100%;min-width:0;background:#0d151c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:.65rem;font:inherit}
+    .object-creator button{min-height:44px}
+    #portable-build-digest{display:block;overflow-wrap:anywhere;padding:.8rem;border:1px solid var(--line);border-radius:9px;background:#0d151c;color:var(--accent)}
+    #portable-build-output{max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border-radius:10px;background:#0b1319;color:#d9e7ed;font-size:.82rem}
+    #portable-build-status[data-state="error"]{color:#ffb0a5}#portable-build-status[data-state="success"]{color:var(--accent)}
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
   </style>
 </head>
@@ -388,7 +395,29 @@
         <p class="domain-status">A build result is evidence for human review—not permission to auto-promote or release it.</p>
       </article>
     </div>
-    <p class="domain-status target"><strong>Proof status:</strong> the architecture contract and structural intent-schema draft exist. SingularityBot is the intended first consumer; a second independent runtime must consume overlapping intent before portability is proven. The package builder, runtime validator, target adapters, and multi-bot execution are not implemented yet. This section explains the design boundary; it is not presented as a live multi-bot demo.</p>
+    <div class="domain-lane" id="portable-build-studio">
+      <h3>Assemble an integrity-bound build</h3>
+      <p>Change the authored posture, then ask Hermit to assemble the same data contract used by the package tests. The browser computes a canonical SHA-256 digest and verifies the package again before showing the result.</p>
+      <div class="object-creator">
+        <label for="portable-build-posture">Economy posture
+          <select id="portable-build-posture"><option value="measured">Measured</option><option value="adaptive">Adaptive</option><option value="conservative">Conservative</option></select>
+        </label>
+        <label for="portable-build-priority">Goal priority
+          <input id="portable-build-priority" type="range" min="0" max="1000" step="10" value="100">
+          <output id="portable-build-priority-value" for="portable-build-priority">100</output>
+        </label>
+        <button id="assemble-portable-build" type="button">Assemble package</button>
+      </div>
+      <p id="portable-build-status" class="domain-status" role="status" aria-live="polite">Checking browser integrity support…</p>
+      <p><strong>Canonical payload digest</strong></p>
+      <code id="portable-build-digest">Not assembled</code>
+      <details>
+        <summary>Inspect the complete package envelope</summary>
+        <pre id="portable-build-output" aria-label="Generated portable bot package JSON">Choose a posture and assemble the package to inspect its data.</pre>
+      </details>
+      <p class="domain-status"><strong>Fixture boundary:</strong> the bot, adapter and manifest values are illustrative. This is a real local package/integrity demonstration, not a live SingularityBot connection, adapter compatibility result, authenticated approval, or execution.</p>
+    </div>
+    <p class="domain-status target"><strong>Proof status:</strong> the intent validator and immutable package envelope are implemented and covered by deterministic tests. The browser demonstration uses the package module itself. Target manifests, negotiation, authenticated approval, durable distribution, execution, and a second independent bot consumer remain future proof gates.</p>
     <p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/12">Follow the multi-bot build milestone</a></p>
   </section>
 
@@ -467,6 +496,7 @@
 <script type="module" src="./assets/hermit-playground.js"></script>
 <script type="module" src="./assets/hermit-voice.js"></script>
 <script type="module" src="./assets/hermit-party.js"></script>
+<script type="module" src="./assets/hermit-portable-build.js"></script>
 <script type="module" src="./assets/neural-network-demo.js"></script>
 </body>
 </html>
