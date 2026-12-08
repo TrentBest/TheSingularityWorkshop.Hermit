@@ -5,6 +5,7 @@ const status = byId("portable-build-status");
 const output = byId("portable-build-output");
 const digest = byId("portable-build-digest");
 const button = byId("assemble-portable-build");
+let packageSequence = 0;
 
 function showStatus(message, state = "ready") {
   status.textContent = message;
@@ -27,7 +28,7 @@ function fixturePayload() {
     }]
   };
   return {
-    packageId: "urn:hermit:pages:measured-opening",
+    packageId: "urn:hermit:pages:measured-opening:" + (globalThis.crypto.randomUUID?.() ?? `${Date.now()}-${++packageSequence}`),
     revision: 1,
     intent,
     target: {
