@@ -110,7 +110,7 @@ test("focus selection must cite earlier inference/tool evidence", () => {
   assert.ok(Object.isFrozen(result.events));
   assert.throws(() => createHermitContentProductionJournal({
     plan: plan(),
-    events: [{ ...focus, evidenceEventIds: ["missing"] }]
+    events: [{ ...focus, sequence: 1, evidenceEventIds: ["missing"] }]
   }), /earlier event/);
 });
 
@@ -179,11 +179,11 @@ test("verification must follow a tool result; journal rejects unknown segments a
 });
 
 test("journal rejects tampered plan data and non-contiguous event sequences", () => {
-  const malformedPlan = { ...plan(), segments: [{ segmentId: "x", title: "x", purpose: "x" }] };
+  const malformedPlan = { ...plan(), budgets: { maxToolCalls: 999, maxDurationMs: 120000 } };
   assert.throws(() => createHermitContentProductionJournal({
     plan: malformedPlan,
-    events: [{ ...event(), segmentId: "x" }]
-  }), /production plan|segment/);
+    events: []
+  }), /maxToolCalls/);
   assert.throws(() => createHermitContentProductionJournal({
     plan: plan(),
     events: [{ ...event(), sequence: 2 }]
