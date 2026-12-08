@@ -21,7 +21,7 @@ const plan = () => createHermitContentProductionPlan({
   },
   segments: [
     { segmentId: "opening", title: "Opening", purpose: "Explain the question.", narrationIntent: "Welcome the listener." },
-    { segmentId: "experiment", title: "Experiment", purpose: "Show an actual inference.", toolCapabilityIds: ["neural.evaluate"] }
+    { segmentId: "experiment", title: "Experiment", purpose: "Show an actual inference.", toolCapabilityIds: ["neural.evaluate", "diagram.render"] }
   ],
   acceptanceCriteria: ["The output is from the exact evaluated model revision."],
   budgets: { maxToolCalls: 4, maxDurationMs: 120000 }
