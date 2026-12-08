@@ -157,7 +157,26 @@ function addRevision() {
     showStatus(error.message, true);
   }
 }
-function importJournal(file) {\n  try {\n    if (!file || file.size < 1 || file.size > 2 * 1024 * 1024) throw new RangeError("Choose a journal file between 1 byte and 2 MiB.");\n    const reader = new FileReader();\n    reader.addEventListener("load", () => {\n      try {\n        const imported = parseHermitCreatorJournalJson(String(reader.result ?? ""));\n        state.revisions = [...imported.revisions];\n        state.reviews = [...imported.reviews];\n        state.selected = imported.currentRevisionId;\n        render();\n        selectRevision(imported.currentRevisionId);\n        showStatus("Journal validated and loaded into this browser session. It is not stored on a server.");\n      } catch (error) { showStatus(error.message, true); }\n    }, { once: true });\n    reader.addEventListener("error", () => showStatus("The selected journal file could not be read.", true), { once: true });\n    reader.readAsText(file);\n  } catch (error) { showStatus(error.message, true); }\n}\nfunction exportJournal() {
+function importJournal(file) {
+  try {
+    if (!file || file.size < 1 || file.size > 2 * 1024 * 1024) throw new RangeError("Choose a journal file between 1 byte and 2 MiB.");
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      try {
+        const imported = parseHermitCreatorJournalJson(String(reader.result ?? ""));
+        state.revisions = [...imported.revisions];
+        state.reviews = [...imported.reviews];
+        state.selected = imported.currentRevisionId;
+        render();
+        selectRevision(imported.currentRevisionId);
+        showStatus("Journal validated and loaded into this browser session. It is not stored on a server.");
+      } catch (error) { showStatus(error.message, true); }
+    }, { once: true });
+    reader.addEventListener("error", () => showStatus("The selected journal file could not be read.", true), { once: true });
+    reader.readAsText(file);
+  } catch (error) { showStatus(error.message, true); }
+}
+function exportJournal() {
   try {
     const data = JSON.stringify(journal(), null, 2);
     const blob = new Blob([data], { type: "application/json" });
@@ -172,7 +191,12 @@ function importJournal(file) {\n  try {\n    if (!file || file.size < 1 || file.
     showStatus(error.message, true);
   }
 }
-$("export").addEventListener("click", exportJournal);\n$("import-file").addEventListener("change", event => {\n  const file = event.target.files?.[0];\n  if (file) importJournal(file);\n  event.target.value = "";\n});
+$("export").addEventListener("click", exportJournal);
+$("import-file").addEventListener("change", event => {
+  const file = event.target.files?.[0];
+  if (file) importJournal(file);
+  event.target.value = "";
+});
 $("new-draft").addEventListener("click", () => {
   $("draft-form").reset();
   $("draft-id").value = "";
