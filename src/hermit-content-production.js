@@ -223,19 +223,41 @@ export function createHermitContentProductionJournal({ plan, events = [] } = {})
     acceptanceCriteria: plan.acceptanceCriteria, budgets: plan.budgets
   });
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new RangeError("Production journal exceeds its event limit.");
-  const segmentIds = new Set(safePlan.segments.map(item => item.segmentId));
+  const segmentsById = new Map(safePlan.segments.map(item => [item.segmentId, item]));
   const snapshots = events.map(event => createHermitContentProductionEvent(event));
   const byId = new Map();
+  let toolCalls = 0;
+  let firstEventTime = null;
+  let previousEventTime = null;
   for (let index = 0; index < snapshots.length; index += 1) {
     const event = snapshots[index];
     if (event.sequence !== index + 1) throw new TypeError("Production event sequences must be contiguous and ordered.");
     if (byId.has(event.eventId)) throw new TypeError("Production event IDs must be unique.");
-    if (!segmentIds.has(event.segmentId)) throw new TypeError("Every event must reference a segment in the plan.");
+    const segment = segmentsById.get(event.segmentId);
+    if (!segment) throw new TypeError("Every event must reference a segment in the plan.");
+    const eventTime = Date.parse(event.occurredAt);
+    if (previousEventTime !== null && eventTime < previousEventTime) {
+      throw new TypeError("Production event timestamps must be chronological.");
+    }
+    if (firstEventTime === null) firstEventTime = eventTime;
+    previousEventTime = eventTime;
+    if (eventTime - firstEventTime > safePlan.budgets.maxDurationMs) {
+      throw new RangeError("Production journal exceeds its declared duration budget.");
+    }
     for (const reference of [...event.evidenceEventIds, ...(event.causationId ? [event.causationId] : [])]) {
       if (!byId.has(reference)) throw new TypeError("Production evidence must reference an earlier event in this journal.");
     }
     if (event.kind === "focus-selected" && !event.evidenceEventIds.some(ref => byId.get(ref).kind === "inference-result" || byId.get(ref).kind === "tool-result")) {
       throw new TypeError("A creative focus must be grounded in an actual inference or tool result.");
+    }
+    if (event.kind === "tool-invocation") {
+      toolCalls += 1;
+      if (toolCalls > safePlan.budgets.maxToolCalls) {
+        throw new RangeError("Production journal exceeds its declared tool-call budget.");
+      }
+      if (!segment.toolCapabilityIds.includes(event.evidence.capabilityId)) {
+        throw new TypeError("Tool invocation must use a capability declared for its production segment.");
+      }
     }
     if (event.kind === "tool-result") {
       const invocation = byId.get(event.causationId);
@@ -246,8 +268,14 @@ export function createHermitContentProductionJournal({ plan, events = [] } = {})
         throw new TypeError("Tool result must match its exact preceding capability invocation.");
       }
     }
-    if (event.kind === "verification" && byId.get(event.causationId)?.kind !== "tool-result") {
-      throw new TypeError("Verification must reference a preceding tool result.");
+    if (event.kind === "verification") {
+      const result = byId.get(event.causationId);
+      if (result?.kind !== "tool-result") {
+        throw new TypeError("Verification must reference a preceding tool result.");
+      }
+      if (event.outcome === "verified" && result.outcome !== "succeeded") {
+        throw new TypeError("A failed or cancelled tool result cannot be marked verified.");
+      }
     }
     byId.set(event.eventId, event);
   }
