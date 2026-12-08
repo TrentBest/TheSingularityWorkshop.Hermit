@@ -58,12 +58,20 @@ function cloneSafe(value, label, seen = new Set()) {
   return result;
 }
 
+function deepFreeze(value) {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    for (const child of Object.values(value)) deepFreeze(child);
+    Object.freeze(value);
+  }
+  return value;
+}
+
 function boundedRecord(value, label) {
   const copy = cloneSafe(value, label);
   if (new TextEncoder().encode(JSON.stringify(copy)).length > MAX_RECORD_BYTES) {
     fail("PAYLOAD_TOO_LARGE", `${label} exceeds ${MAX_RECORD_BYTES} bytes.`);
   }
-  return copy;
+  return deepFreeze(copy);
 }
 
 function identifier(value, label) {
