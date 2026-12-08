@@ -359,20 +359,20 @@ test("Pages explains the portable multi-bot build boundary without overstating i
   assert.match(page, /One authored build\. Multiple bot runtimes\./);
   assert.match(page, /href="\.\/schemas\/portable-bot-intent\.schema\.json"/);
   assert.match(page, /href="\.\/docs\/PORTABLE_BOT_BUILDS\.md"/);
-  assert.match(page, /SingularityBot is the intended first consumer/);
-  assert.match(page, /second independent runtime must consume overlapping intent/);
+  assert.match(page, /target-specific/);
+  assert.match(page, /a second independent bot consumer remain future proof gates/);
   assert.match(page, /id="portable-build-studio"/);
   assert.match(page, /id="assemble-portable-build"/);
   assert.match(page, /id="portable-build-digest"/);
   assert.match(page, /id="portable-build-output"/);
-  assert.match(page, /the bot, adapter and manifest values are illustrative/);
-  assert.match(page, /target manifests, negotiation, authenticated approval/);
+  assert.match(page, /The bot, adapter and manifest values are explicitly illustrative fixture values/);
+  assert.match(page, /Target manifests, negotiation, authenticated approval/);
   assert.match(page, /<script type="module" src="\.\/assets\/hermit-portable-build\.js"><\/script>/);
   assert.match(portableBuildBrowser, /createHermitPortableBotPackage/);
   assert.match(portableBuildBrowser, /verifyHermitPortableBotPackage/);
   assert.match(portablePackageSource, /canonicalJson/);
   assert.match(portablePackageSource, /INTEGRITY_MISMATCH/);
-  assert.match(portablePackageDocs, /not a signature or approval/);
+  assert.match(portablePackageDocs, /not a digital signature/);
 });
 
 
