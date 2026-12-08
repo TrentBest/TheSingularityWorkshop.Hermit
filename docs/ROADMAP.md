@@ -161,6 +161,14 @@ This roadmap distinguishes the domain vision from current executable evidence.
 
 ## Creative expression
 
+- [x] Define the narrated content-production architecture, ownership boundaries, trust model, artifact lineage, and first tutorial/podcast acceptance gates ([contract](CONTENT_PRODUCTION.md); implementation integrations remain open; [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13)).
+- [ ] Obtain StoryBuilder's canonical episode/production-plan contract or compose its existing Stage/manuscript contracts; preserve stable beat IDs, exact revisions, narration intent, continuity and provenance.
+- [ ] Connect Hermit's creative session to the accepted FSM_NeuralNetworks input/model contract; validate LLM-seeded inputs and correlate actual inference output with the same execution trace.
+- [ ] Add bounded evidence-based focus selection so Hermit chooses the next creative step from actual tool results, not imagined progress.
+- [ ] Integrate one owner-approved authoring capability that produces a reviewable media artifact with tool/version and input/output provenance.
+- [ ] Add an evidence-linked commentary timeline that can render as narration, captions, podcast voiceover, transcript and production notes.
+- [ ] Assemble the first short Workshop tutorial/podcast from an actual neural inference result and one real authoring tool; keep capture, creator review, rights review and publication separately gated.
+- [ ] Reuse the production trace for a later city-building episode, invoking existing digital building-block capabilities and requiring domain-owner validation for each consequential construction step.
 - [x] Add a small model-injected creative session: Hermit chooses a surprising topic, creates a piece in a self-selected form, reflects on it, and produces one bounded revision ([creative-session contract](CREATIVE_SESSIONS.md)). Tests use a fake adapter; a live model connection remains open.
 - [x] Publish the first creative-making field note describing topic discovery, source research, Workshop toys, visible narration, and a source-linked blog/video outcome ([field note](blog/2026-11-30-the-workshop-is-the-story.md)); this documents the direction and does not claim the integrated experience exists.
 - [ ] Connect one real model session to the existing Workshop playground and a small set of host-registered building actions.
