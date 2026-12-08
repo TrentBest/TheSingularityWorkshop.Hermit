@@ -2,7 +2,7 @@
 
 **Site:** [https://trentbest.github.io/TheSingularityWorkshop.Hermit/](https://trentbest.github.io/TheSingularityWorkshop.Hermit/)
 
-**Latest verified artifact:** [Pages run 47987970457](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/47987970457), source `03a26125728be0e031983a585a73e51d8cf3fe0a`. Build, runtime tests, static assembly and artifact upload succeeded. Deployment was skipped; the public URL above has not yet received this candidate.
+**Latest verified artifact:** [Pages run 48011724830](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/48011724830), source `73730d71eea7a5e590fb2258d1a16736963e5810`. Runtime tests, the browser-hosted embodied reach lab, static assembly and artifact upload succeeded. The artifact includes the new evidence-linked content-production module and documentation. Deployment was skipped; the public URL above has not yet received this candidate.
 
 The public Pages site is a sequence of connected encounters, not a mock chat window or README reskin. The root entry is a theatrical threshold: curtains, a visible Hermit manifestation, a scripted reveal, and a small curiosity experiment. The game tables are independent local experiences: checkers and chess each use a deterministic rules engine, with the engine retaining authority over legal moves. From there the visitor can enter the inhabited Workshop, play checkers or chess, explore a form-specific toy interaction, or open the technical guide. The StoryBuilder Archive is a reciprocal narrative passage, not a runtime dependency.
 
