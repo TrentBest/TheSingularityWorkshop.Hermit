@@ -53,6 +53,7 @@ This is a planned integration, not a claim that StoryBuilder episode planning, l
 ## Current status
 
 - Implemented: provider-neutral creative-session orchestration, bounded self-review/revision, cancellation checks, and deterministic tests using a fake model adapter.
+- Implemented: content-production journal validation now enforces segment-declared tool capabilities, tool-call and elapsed-duration budgets, chronological evidence events, and truthful verification states. This validates recorded traces; it does not execute the tools.
 - Existing but separate: browser Workshop, local playground fixture, toy-play demonstration, and voice presentation.
 - Implemented: a provider-neutral bounded research adapter in `src/hermit-research.js` with host-injected search, query/result budgets, HTTPS-only source URLs, deduplication, retrieval timestamps, immutable source records, cancellation and fail-closed record validation ([contract](HERMIT_RESEARCH_ADAPTER.md)). Its tests use a fake host search function; this is not a live search integration.
 - Implemented: `createHermitCreativeSession` accepts that host-approved research adapter. It researches the selected topic between topic selection and creation, passes only bounded HTTPS source snapshots into the creation prompt as explicitly untrusted evidence, returns immutable source references (including source name, retrieval timestamp and optional preview URL), and records research in its trace. Unsafe source URLs and malformed/oversized records fail closed. The integration is covered by deterministic tests.
