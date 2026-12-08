@@ -111,3 +111,23 @@ test("protocol limits are explicit and provider-neutral", () => {
     schemaVersion: 1, maxRecordBytes: 65_536, maxPageSize: 500
   });
 });
+
+
+test("validated state and change records are deeply immutable defensive snapshots", () => {
+  const state = validateStateRecord({
+    ownerId: "owner-1", revision: 2, values: { profile: { theme: "dark" }, tags: ["one"] }
+  }, "owner-1");
+  assert.equal(Object.isFrozen(state.values), true);
+  assert.equal(Object.isFrozen(state.values.profile), true);
+  assert.equal(Object.isFrozen(state.values.tags), true);
+  assert.throws(() => { state.values.profile.theme = "light"; }, TypeError);
+  assert.throws(() => { state.values.tags.push("two"); }, TypeError);
+
+  const page = validateChangePage({
+    schemaVersion: 1, ownerId: "owner-1", nextCursor: "opaque:next",
+    changes: [{ changeId: "change-1", sequence: 1, payload: { nested: { value: 1 } } }]
+  }, "owner-1");
+  assert.equal(Object.isFrozen(page.changes[0]), true);
+  assert.equal(Object.isFrozen(page.changes[0].payload.nested), true);
+  assert.throws(() => { page.changes[0].payload.nested.value = 2; }, TypeError);
+});
