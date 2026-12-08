@@ -25,7 +25,7 @@ The target binding records the bot ID/build, adapter ID/version and target-owned
 
 The digest uses a deterministic JSON representation: object keys are sorted recursively, array order is preserved, and JSON scalar serialization is used. The package payload is restricted to bounded JSON data. Cycles, accessors, sparse arrays, unsafe property names, non-plain objects, non-finite numbers and non-JSON values are rejected before hashing.
 
-The canonical payload is limited to 512 KiB. The returned envelope and all nested payload values are recursively frozen. Verification repeats structural validation and recomputes the digest rather than trusting the supplied integrity field.
+The canonical payload is limited to 512 KiB. A non-null parent revision must be a positive revision lower than the current package revision. The returned envelope and all nested payload values are recursively frozen. Verification repeats structural validation and recomputes the digest rather than trusting the supplied integrity field.
 
 ## What the digest does—and does not—prove
 
