@@ -8,7 +8,7 @@ const workflow = await readFile(new URL("../.github/workflows/pages.yml", import
 const docs = await readFile(new URL("../docs/CREATOR_WORKFLOW.md", import.meta.url), "utf8");
 
 test("creator workbench exposes draft shaping, source provenance, revision history, and JSON export", () => {
-  for (const id of ["title", "description", "format", "audience", "body", "sources-editor", "add-source", "change-summary", "preview-provenance", "capture", "revision-list", "export"]) {
+  for (const id of ["title", "description", "format", "audience", "body", "sources-editor", "add-source", "change-summary", "preview-provenance", "capture", "revision-list", "export", "import-file"]) {
     assert.match(page, new RegExp('id="' + id + '"'));
   }
   assert.match(page, /hermit-creator-workbench\.js/);
@@ -25,7 +25,7 @@ test("creator workbench exposes draft shaping, source provenance, revision histo
 
 test("creator workbench states volatile storage and host-owned review/publishing boundaries", () => {
   assert.match(page, /up to eight references/);
-  assert.match(page, /Revisions exist only in memory/);
+  assert.match(page, /Revisions exist only in memory/);\n  assert.match(page, /Import journal JSON/);
   assert.match(page, /No reviewer authentication/);
   assert.match(page, /not publication/);
   assert.match(script, /not stored on a server/);
