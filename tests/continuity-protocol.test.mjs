@@ -5,6 +5,7 @@ import {
   continuityProtocol,
   validateChangePage,
   validateEventAppend,
+  validateStateRecord,
   validateStateWrite,
   validateSyncRequest
 } from "../src/continuity-protocol.js";
