@@ -95,6 +95,9 @@ jobs:
           test -s _site/src/hermit-runtime.js
           test -s _site/src/hermit-creator-draft.js
           test -s _site/src/hermit-creator-journal.js
+          test -s _site/src/portable-bot-package.js
+          test -s _site/assets/hermit-portable-build.js
+          test -s _site/docs/PORTABLE_BOT_PACKAGE.md
           test -s _site/assets/hermit-playground.js
           test -s _site/assets/neural-network-demo.js
           test -s _site/assets/neural-network.js
@@ -124,6 +127,7 @@ jobs:
           grep -F '<script type="module" src="./assets/hermit-playground.js"></script>' _site/guide.html
           grep -F '<script type="module" src="./assets/neural-network-demo.js"></script>' _site/guide.html
           grep -F '<script type="module" src="./assets/hermit-voice.js"></script>' _site/guide.html
+          grep -F '<script type="module" src="./assets/hermit-portable-build.js"></script>' _site/guide.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # pinned commit SHA
