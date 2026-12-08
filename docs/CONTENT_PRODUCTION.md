@@ -1,6 +1,6 @@
 # Hermit narrated content production
 
-**Status: architecture and acceptance contract; integrated media production is not yet implemented.**  
+**Status: immutable production-plan and evidence-linked journal contracts implemented; live model, neural and media integrations remain open.**  
 **Coordination:** [Hermit #13 — observable content creator](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) · [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21)
 
 ## Purpose
@@ -116,7 +116,7 @@ Only after this path is real should Hermit attempt the larger “build a city fr
 Already implemented:
 - bounded model-injected topic → creation → reflection → revision sequence;
 - host-injected bounded research adapter and immutable source references;
-- immutable unpublished creator draft and revision/review journal factories;
+- immutable unpublished creator draft and revision/review journal factories;\n- immutable content-production plan/event/journal records with evidence-linked focus, tool result, verification and commentary semantics;
 - deterministic browser playground with registered inspect/move fixture capabilities and host approval boundary;
 - NeuralNetworks' separate CPU reference inference implementation and educational observatories.
 
