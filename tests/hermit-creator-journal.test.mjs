@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHermitCreatorDraft } from "../src/hermit-creator-draft.js";
-import { createHermitCreatorJournal, createHermitCreatorRevision, createHermitCreatorReview } from "../src/hermit-creator-journal.js";
+import { createHermitCreatorJournal, createHermitCreatorRevision, createHermitCreatorReview, parseHermitCreatorJournalJson } from "../src/hermit-creator-journal.js";
 
 const draft = (body = "First draft.") => createHermitCreatorDraft({
   draftId: "article:tidal-mills", title: "The Patient Mathematics of the Tide",
@@ -85,4 +85,32 @@ test("a creator acceptance remains distinct from rights clearance and publicatio
   const journal = createHermitCreatorJournal({ journalId: "j", revisions: [first], reviews: [accepted] });
   assert.equal(journal.revisions[0].draft.rightsReview.status, "pending");
   assert.equal(journal.revisions[0].draft.publication.status, "not-published");
+});
+
+
+test("exports and imports a validated journal without changing its meaning", () => {
+  const first = revision("r1", null, "First.", "2026-12-06T10:00:00Z");
+  const second = revision("r2", "r1", "Second.", "2026-12-06T10:30:00Z");
+  const review = createHermitCreatorReview({
+    reviewId: "review-1", revisionId: "r1", reviewerRef: "host:reviewer",
+    decision: "changes-requested", reviewedAt: "2026-12-06T10:15:00Z"
+  });
+  const original = createHermitCreatorJournal({ journalId: "journal-1", revisions: [first, second], reviews: [review] });
+  const imported = parseHermitCreatorJournalJson(JSON.stringify(original));
+  assert.deepEqual(imported, original);
+  assert.ok(Object.isFrozen(imported.revisions[0].draft));
+});
+
+test("rejects malformed, unsupported, oversized, and authority-escalating imports", () => {
+  assert.throws(() => parseHermitCreatorJournalJson("{"), /valid JSON/);
+  assert.throws(() => parseHermitCreatorJournalJson(" ".repeat(2 * 1024 * 1024 + 1)), /2 MiB/);
+  assert.throws(() => parseHermitCreatorJournalJson(JSON.stringify({ recordType: "other" })), /supported/);
+  const first = revision("r1", null, "First.", "2026-12-06T10:00:00Z");
+  const journal = createHermitCreatorJournal({ journalId: "j", revisions: [first] });
+  const escalated = JSON.parse(JSON.stringify(journal));
+  escalated.revisions[0].draft.publication.status = "published";
+  assert.throws(() => parseHermitCreatorJournalJson(JSON.stringify(escalated)), /authority and review states/);
+  const stalePointer = JSON.parse(JSON.stringify(journal));
+  stalePointer.currentRevisionId = "other";
+  assert.throws(() => parseHermitCreatorJournalJson(JSON.stringify(stalePointer)), /current revision pointer/);
 });
