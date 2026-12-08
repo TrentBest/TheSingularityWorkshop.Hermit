@@ -117,6 +117,7 @@ Already implemented:
 - bounded model-injected topic → creation → reflection → revision sequence;
 - host-injected bounded research adapter and immutable source references;
 - immutable unpublished creator draft and revision/review journal factories;\n- immutable content-production plan/event/journal records with evidence-linked focus, tool result, verification and commentary semantics;
+- deterministic journal enforcement for per-segment capability allowlists, total tool-call and duration budgets, chronological event ordering, and truthful verification outcomes;
 - deterministic browser playground with registered inspect/move fixture capabilities and host approval boundary;
 - NeuralNetworks' separate CPU reference inference implementation and educational observatories.
 
