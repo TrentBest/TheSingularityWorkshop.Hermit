@@ -63,6 +63,10 @@ A Hermit draft may contain text, source references, structured creative instruct
 
 For cinematic Workshop Pages, original score composition and SFX generation belong in a real authoring tool (the planned SingularitySFX direction), not in CreatorNetwork. Hermit may coordinate that tool only after the host registers a real capability and supplies the resulting asset evidence. Browser playback belongs to the consuming Page/Experience/host and must respect user-initiated playback, mute/volume controls, format support and accessibility.
 
+### Production trace handoff
+
+The module `src/hermit-content-production-draft.js` adapts a validated content-production journal into an immutable text-only creator draft. It preserves evidence-linked narration and a readable event ledger, revalidates the production journal before conversion, and rejects journals without commentary or drafts that exceed the creator-draft size bound. The resulting draft remains unpublished with creator and rights review pending. It is a script/production-notes handoff—not audio/video rendering, media packaging, rights clearance, or publication.
+
 ## Maturity and next proofs
 
 Implemented in Hermit:
