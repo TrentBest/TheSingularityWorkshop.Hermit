@@ -139,13 +139,15 @@
     private PlanarArmatureObservation _observation;
     private ReachStepEvidence? _lastStep;
     private ReachDiagramArtifact? _lastDiagram;
+    private bool _diagramPreviewPending;
+    private bool _diagramClearPending;
     private double _targetShoulder = 0.8;
     private double _targetElbow = -0.4;
     private string _status = "Reset the episode or advance one deterministic step.";
 
     protected override void OnInitialized() => ResetEpisode();
 
-    private async Task Advance()
+    private void Advance()
     {
         try
         {
@@ -158,29 +160,47 @@
                 DeltaTimeSeconds,
                 captureTrace: true);
             _observation = _armature.Observe();
-            try
-            {
-                _lastDiagram = DiagramAuthoring.Render(_lastStep);
-                var module = await JS.InvokeAsync<IJSObjectReference>("import", "../assets/hermit-production-export.js");
-                try
-                {
-                    await module.InvokeVoidAsync("renderReachDiagramPreview", _lastDiagram);
-                }
-                finally
-                {
-                    await module.DisposeAsync();
-                }
-                _status = $"Advanced to step {_observation.StepIndex}. Visualize authored a static SVG comparison of desired, accepted, and achieved poses.";
-            }
-            catch (Exception authoringException)
-            {
-                _lastDiagram = null;
-                _status = $"Advanced to step {_observation.StepIndex}, but Visualize authoring failed: {authoringException.Message}";
-            }
+            _lastDiagram = DiagramAuthoring.Render(_lastStep);
+            _diagramPreviewPending = true;
+            _diagramClearPending = false;
+            _status = $"Advanced to step {_observation.StepIndex}. Visualize authored a static SVG comparison of desired, accepted, and achieved poses.";
         }
         catch (Exception exception)
         {
-            _status = $"Step rejected: {exception.Message}";
+            _lastDiagram = null;
+            _diagramPreviewPending = false;
+            _status = $"Step rejected or authoring failed: {exception.Message}";
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_diagramPreviewPending && !_diagramClearPending)
+            return;
+
+        var shouldRender = _diagramPreviewPending && _lastDiagram is { } diagram;
+        _diagramPreviewPending = false;
+        _diagramClearPending = false;
+
+        IJSObjectReference? module = null;
+        try
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "../assets/hermit-production-export.js");
+            if (shouldRender)
+                await module.InvokeVoidAsync("renderReachDiagramPreview", _lastDiagram);
+            else
+                await module.InvokeVoidAsync("clearReachDiagramPreview");
+        }
+        catch (Exception exception)
+        {
+            _lastDiagram = null;
+            _status = $"Visualize preview failed: {exception.Message}";
+            await InvokeAsync(StateHasChanged);
+        }
+        finally
+        {
+            if (module is not null)
+                await module.DisposeAsync();
         }
     }
 
@@ -215,6 +235,8 @@
         _observation = _armature.Reset("browser-reach", 42);
         _lastStep = null;
         _lastDiagram = null;
+        _diagramPreviewPending = false;
+        _diagramClearPending = true;
         _status = "Episode reset to the recorded initial state.";
     }
 
