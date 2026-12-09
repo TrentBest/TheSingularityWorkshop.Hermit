@@ -92,7 +92,7 @@ public sealed class ReachDiagramAuthoringCapability
                 indexCount,
                 firstIndex,
                 baseVertex: 0,
-                VisualizerRepresentation.Near,
+                representation: VisualizerRepresentation.Near,
                 entity: new VisualizerEntityId(entityId)));
         }
 
