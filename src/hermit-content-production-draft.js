@@ -48,6 +48,15 @@ function eventEvidence(event) {
  */
 export function createHermitCreatorDraftFromProduction({ journal, draftId, description = "" } = {}) {
   plainRecord(journal, "Production journal");
+  const envelopeKeys = ["recordType", "productionId", "plan", "events", "lastSequence"];
+  if (Object.keys(journal).length !== envelopeKeys.length ||
+      envelopeKeys.some(key => !Object.hasOwn(journal, key)) ||
+      journal.recordType !== "hermit.content-production-journal/1" ||
+      !Array.isArray(journal.events) ||
+      journal.lastSequence !== journal.events.length ||
+      journal.productionId !== journal.plan?.productionId) {
+    throw new TypeError("Production journal envelope is inconsistent or unsupported.");
+  }
   const validated = createHermitContentProductionJournal({
     plan: journal.plan,
     events: journal.events
