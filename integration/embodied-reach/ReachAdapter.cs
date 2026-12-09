@@ -167,7 +167,8 @@ public sealed record ReachStepEvidence(
     long ValidationElapsedTicks,
     long InferenceElapsedTicks,
     long CommandMappingElapsedTicks,
-    long GesturesAdvanceElapsedTicks);
+    long GesturesAdvanceElapsedTicks,
+    DateTimeOffset OccurredAtUtc);
 
 public sealed record NeuralTraceEvidence(
     string NodeId,
