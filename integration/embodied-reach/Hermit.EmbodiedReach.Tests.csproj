@@ -21,5 +21,6 @@
   <ItemGroup>
     <ProjectReference Include="../dependencies/Gestures/src/TheSingularityWorkshop.Gestures/TheSingularityWorkshop.Gestures.csproj" />
     <ProjectReference Include="../dependencies/NeuralNetworks/src/FsmNeuralNetworks/FsmNeuralNetworks.csproj" />
+      <ProjectReference Include="../dependencies/Visualize/TheSingularityWorkshop.Visualize.csproj" />
   </ItemGroup>
 </Project>
