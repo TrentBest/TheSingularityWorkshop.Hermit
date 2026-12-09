@@ -12,5 +12,6 @@
     <ProjectReference Include="../../dependencies/Gestures/src/TheSingularityWorkshop.Gestures/TheSingularityWorkshop.Gestures.csproj" />
     <ProjectReference Include="../../dependencies/NeuralNetworks/src/FsmNeuralNetworks/FsmNeuralNetworks.csproj" />
     <Compile Include="../ReachAdapter.cs" Link="ReachAdapter.cs" />
+      <ProjectReference Include="../../dependencies/Visualize/TheSingularityWorkshop.Visualize.csproj" />
   </ItemGroup>
 </Project>
