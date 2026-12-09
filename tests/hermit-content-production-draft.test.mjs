@@ -1,0 +1,89 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHermitCreatorDraftFromProduction } from "../src/hermit-content-production-draft.js";
+import { createHermitContentProductionJournal, createHermitContentProductionPlan } from "../src/hermit-content-production.js";
+
+const digest = "sha-256:" + "b".repeat(64);
+function productionJournal() {
+  const plan = createHermitContentProductionPlan({
+    productionId: "production-draft-1",
+    title: "A neural network, explained by making",
+    objective: "Explain a bounded inference result without claiming training.",
+    narrativeAuthority: "storybuilder",
+    storyPlanRef: {
+      storyId: "story-neural",
+      planId: "episode-1",
+      revision: "4",
+      sourceRevision: "a".repeat(40)
+    },
+    segments: [
+      { segmentId: "opening", title: "Opening", purpose: "Set the question." },
+      { segmentId: "experiment", title: "Experiment", purpose: "Explain the measured result.", toolCapabilityIds: ["diagram.render"] }
+    ],
+    budgets: { maxToolCalls: 2, maxDurationMs: 30_000 }
+  });
+  const inference = {
+    eventId: "inference-1", sequence: 1, kind: "inference-result", segmentId: "experiment",
+    occurredAt: "2026-12-08T00:00:00.000Z", summary: "The reference graph evaluated.",
+    evidence: { modelId: "dense-demo", modelRevision: "2", inputDigest: digest, outputDigest: digest, traceDigest: digest, executionKind: "inference" }
+  };
+  const commentary = {
+    eventId: "commentary-1", sequence: 2, kind: "commentary", segmentId: "experiment",
+    occurredAt: "2026-12-08T00:00:01.000Z", summary: "Explain the inference result.",
+    narration: "The graph produced this output during inference; this is not evidence of training.",
+    evidenceEventIds: ["inference-1"]
+  };
+  return createHermitContentProductionJournal({ plan, events: [inference, commentary] });
+}
+
+test("production journal becomes an unpublished text draft with pinned story and evidence lineage", () => {
+  const draft = createHermitCreatorDraftFromProduction({ journal: productionJournal(), draftId: "draft-production-1" });
+  assert.equal(draft.status, "draft");
+  assert.equal(draft.format, "other");
+  assert.equal(draft.publication.status, "not-published");
+  assert.equal(draft.creatorReview.status, "pending");
+  assert.equal(draft.rightsReview.status, "pending");
+  assert.match(draft.body, /story-neural \/ episode-1 revision 4/);
+  assert.match(draft.body, /The graph produced this output during inference/);
+  assert.match(draft.body, /inference-1/);
+  assert.match(draft.body, /sha-256:/);
+  assert.match(draft.body, /contains no generated media bytes/);
+});
+
+test("production-to-draft handoff rejects journals without evidence-linked narration", () => {
+  const journal = productionJournal();
+  assert.throws(() => createHermitCreatorDraftFromProduction({
+    journal: { ...journal, events: [journal.events[0]] },
+    draftId: "draft-no-commentary"
+  }), /commentary event/);
+});
+
+test("production-to-draft handoff revalidates the journal rather than trusting forged records", () => {
+  const journal = productionJournal();
+  const altered = {
+    ...journal,
+    events: journal.events.map((event, index) => index === 1 ? { ...event, evidenceEventIds: ["missing"] } : event)
+  };
+  assert.throws(() => createHermitCreatorDraftFromProduction({
+    journal: altered,
+    draftId: "draft-forged"
+  }), /earlier event/);
+});
+
+test("production-to-draft handoff rejects an oversized rendered draft instead of truncating evidence", () => {
+  const journal = productionJournal();
+  const longNarration = "x".repeat(2000);
+  const events = Array.from({ length: 8 }, (_, index) => ({
+    ...journal.events[1],
+    eventId: "commentary-" + index,
+    sequence: index + 2,
+    occurredAt: new Date(Date.parse(journal.events[0].occurredAt) + (index + 1) * 1000).toISOString(),
+    narration: longNarration,
+    evidenceEventIds: ["inference-1"]
+  }));
+  const bounded = createHermitContentProductionJournal({ plan: journal.plan, events: [journal.events[0], ...events] });
+  assert.throws(() => createHermitCreatorDraftFromProduction({
+    journal: bounded,
+    draftId: "draft-too-large"
+  }), /Body must contain/);
+});
