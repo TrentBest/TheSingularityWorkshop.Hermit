@@ -72,6 +72,12 @@ A successful authoring result should identify the exact output artifact/revision
 
 Capture is separate from generation. Screen, microphone or device capture must be visibly started/stopped by the creator and governed by host permissions. No silent capture.
 
+### Existing first visual-authoring candidate
+
+Visualize already exposes a deterministic CPU-side SVG artifact path: `SvgVisualizerBackend.BuildSvg(VisualizerFrame, IVisualizerResourceProvider, CancellationToken)` returns SVG text from an actual Visualize frame and its logical resources. The `Visualizer` facade validates referenced geometry, material, and instance resources before submission; the static SVG backend reports `wasPresented: false`. This is a real artifact-generation capability, not GPU rendering, live display, or audio/video authoring.
+
+It is a candidate for the first technical-tutorial diagram, not yet a Hermit capability. Hermit's host must register a narrow adapter that supplies a validated frame/resource set and returns a content-addressed artifact reference with the Visualize source revision, backend identity/version, input references, output digest, and validation result. Do not add a direct Visualize dependency to Hermit's core or claim the host adapter exists until it is implemented and tested.
+
 ## Narration is evidence-linked
 
 Narration must distinguish:
