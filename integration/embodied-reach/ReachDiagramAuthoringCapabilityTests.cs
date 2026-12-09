@@ -84,5 +84,6 @@ public sealed class ReachDiagramAuthoringCapabilityTests
         ValidationElapsedTicks: 100,
         InferenceElapsedTicks: 200,
         CommandMappingElapsedTicks: 50,
-        GesturesAdvanceElapsedTicks: 75);
+        GesturesAdvanceElapsedTicks: 75,
+        OccurredAtUtc: DateTimeOffset.Parse("2026-12-09T07:20:00Z"));
 }
