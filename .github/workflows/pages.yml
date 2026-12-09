@@ -84,9 +84,17 @@ jobs:
             -e "s/__GESTURES_SOURCE_REVISION__/8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8/g" \
             -e "s/__NEURALNETWORKS_SOURCE_REVISION__/5b8c9163c8f33e3d5c26940942d96cb9316b9e2c/g" \
             "$RUNNER_TEMP/hermit-reach/wwwroot/index.html"
+          sed -i \
+            -e "s/__VISUALIZE_SOURCE_REVISION__/4f0ad4a7762b860459455416dbc45d52c9e88611/g" \
+            -e "s/__FSM_API_SOURCE_REVISION__/c8f7c8fd02f383f71254f36fd7231a2cc72214a1/g" \
+            -e "s/__MICROBUNDLE_DOMAIN_SOURCE_REVISION__/45a355251591ad2c679cbaa019e3ad5e322f7409/g" \
+            "$RUNNER_TEMP/hermit-reach/wwwroot/index.html"
           grep -F "content=\"${GITHUB_SHA}\"" "$RUNNER_TEMP/hermit-reach/wwwroot/index.html"
           grep -F "content=\"8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8\"" "$RUNNER_TEMP/hermit-reach/wwwroot/index.html"
           grep -F "content=\"5b8c9163c8f33e3d5c26940942d96cb9316b9e2c\"" "$RUNNER_TEMP/hermit-reach/wwwroot/index.html"
+          grep -F "content=\"4f0ad4a7762b860459455416dbc45d52c9e88611\"" "$RUNNER_TEMP/hermit-reach/wwwroot/index.html"
+          grep -F "content=\"c8f7c8fd02f383f71254f36fd7231a2cc72214a1\"" "$RUNNER_TEMP/hermit-reach/wwwroot/index.html"
+          grep -F "content=\"45a355251591ad2c679cbaa019e3ad5e322f7409\"" "$RUNNER_TEMP/hermit-reach/wwwroot/index.html"
 
       - name: Verify the runtime, playground, and learning modules
         run: |
