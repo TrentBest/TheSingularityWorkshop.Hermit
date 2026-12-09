@@ -41,6 +41,9 @@ function dataRecord(value, label) {
 
 function sourceRevisionSnapshot(value) {
   dataRecord(value, "Build source revisions");
+  if (Object.keys(value).length !== 3 || ["hermit", "gestures", "neuralNetworks"].some(key => !Object.hasOwn(value, key))) {
+    throw new TypeError("Build source revisions must contain exactly hermit, gestures, and neuralNetworks.");
+  }
   const result = {};
   for (const key of ["hermit", "gestures", "neuralNetworks"]) {
     const revision = text(value[key], key + " source revision", 64);
