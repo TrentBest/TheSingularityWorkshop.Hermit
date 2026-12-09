@@ -41,8 +41,8 @@ function dataRecord(value, label) {
 
 function sourceRevisionSnapshot(value) {
   dataRecord(value, "Build source revisions");
-  if (Object.keys(value).length !== 3 || ["hermit", "gestures", "neuralNetworks"].some(key => !Object.hasOwn(value, key))) {
-    throw new TypeError("Build source revisions must contain exactly hermit, gestures, and neuralNetworks.");
+  if (Object.keys(value).length !== 6 || ["hermit", "gestures", "neuralNetworks", "visualize", "fsmApi", "microBundleDomain"].some(key => !Object.hasOwn(value, key))) {
+    throw new TypeError("Build source revisions must contain exactly hermit, gestures, neuralNetworks, visualize, fsmApi, and microBundleDomain.");
   }
   const result = {};
   for (const key of ["hermit", "gestures", "neuralNetworks"]) {
@@ -60,7 +60,10 @@ function readBuildSourceRevisions() {
   return sourceRevisionSnapshot({
     hermit: read("hermit-source-revision"),
     gestures: read("gestures-source-revision"),
-    neuralNetworks: read("neuralnetworks-source-revision")
+    neuralNetworks: read("neuralnetworks-source-revision"),
+    visualize: read("visualize-source-revision"),
+    fsmApi: read("fsm-api-source-revision"),
+    microBundleDomain: read("microbundle-domain-source-revision")
   });
 }
 
