@@ -1,6 +1,6 @@
 # Hermit narrated content production
 
-**Status: immutable production-plan/event/journal contracts and text-only creator-draft handoff implemented; live model, neural and media integrations remain open.**  
+**Status: immutable production-plan/event/journal contracts, text-only creator-draft handoff, and a source-pinned browser inference-to-journal export implemented; live shell/provider integration and media authoring remain open.**  
 **Coordination:** [Hermit #13 — observable content creator](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) · [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21)
 
 ## Purpose
