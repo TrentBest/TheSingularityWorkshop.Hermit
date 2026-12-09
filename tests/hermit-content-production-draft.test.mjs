@@ -4,18 +4,19 @@ import { createHermitCreatorDraftFromProduction } from "../src/hermit-content-pr
 import { createHermitContentProductionJournal, createHermitContentProductionPlan } from "../src/hermit-content-production.js";
 
 const digest = "sha-256:" + "b".repeat(64);
-function productionJournal() {
+function productionJournal({ narrativeAuthority = "local-outline" } = {}) {
+  // The StoryBuilder reference below is a synthetic shape fixture only; no live StoryBuilder plan DTO/adapter exists.
   const plan = createHermitContentProductionPlan({
     productionId: "production-draft-1",
     title: "A neural network, explained by making",
     objective: "Explain a bounded inference result without claiming training.",
-    narrativeAuthority: "storybuilder",
-    storyPlanRef: {
+    narrativeAuthority,
+    storyPlanRef: narrativeAuthority === "storybuilder" ? {
       storyId: "story-neural",
       planId: "episode-1",
       revision: "4",
       sourceRevision: "a".repeat(40)
-    },
+    } : null,
     segments: [
       { segmentId: "opening", title: "Opening", purpose: "Set the question." },
       { segmentId: "experiment", title: "Experiment", purpose: "Explain the measured result.", toolCapabilityIds: ["diagram.render"] }
@@ -43,11 +44,20 @@ test("production journal becomes an unpublished text draft with pinned story and
   assert.equal(draft.publication.status, "not-published");
   assert.equal(draft.creatorReview.status, "pending");
   assert.equal(draft.rightsReview.status, "pending");
-  assert.match(draft.body, /story-neural \/ episode-1 revision 4/);
+  assert.match(draft.body, /Narrative authority: local non-canonical outline/);
   assert.match(draft.body, /The graph produced this output during inference/);
   assert.match(draft.body, /inference-1/);
   assert.match(draft.body, /sha-256:/);
   assert.match(draft.body, /contains no generated media bytes/);
+});
+
+test("production-to-draft handoff preserves a host-supplied StoryBuilder reference fixture", () => {
+  const draft = createHermitCreatorDraftFromProduction({
+    journal: productionJournal({ narrativeAuthority: "storybuilder" }),
+    draftId: "draft-story-reference-fixture"
+  });
+  assert.match(draft.body, /story-neural \/ episode-1 revision 4/);
+  assert.match(draft.body, /source a{40}/);
 });
 
 test("production-to-draft handoff rejects journals without evidence-linked narration", () => {
