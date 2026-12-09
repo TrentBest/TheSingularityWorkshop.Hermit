@@ -4,7 +4,7 @@ import { createHermitCreatorDraftFromProduction } from "../src/hermit-content-pr
 import { createHermitContentProductionJournal, createHermitContentProductionPlan } from "../src/hermit-content-production.js";
 
 const digest = "sha-256:" + "b".repeat(64);
-const sourceRevisions = { hermit: "a".repeat(40), gestures: "b".repeat(40), neuralNetworks: "c".repeat(40) };
+const sourceRevisions = { hermit: "a".repeat(40), gestures: "b".repeat(40), neuralNetworks: "c".repeat(40), visualize: "d".repeat(40), fsmApi: "e".repeat(40), microBundleDomain: "f".repeat(40) };
 function productionJournal({ narrativeAuthority = "local-outline" } = {}) {
   // The StoryBuilder reference below is a synthetic shape fixture only; no live StoryBuilder plan DTO/adapter exists.
   const plan = createHermitContentProductionPlan({
@@ -49,7 +49,7 @@ test("production journal becomes an unpublished text draft with pinned story and
   assert.match(draft.body, /The graph produced this output during inference/);
   assert.match(draft.body, /inference-1/);
   assert.match(draft.body, /sha-256:/);
-  assert.match(draft.body, /sources=Hermit@a{40}; Gestures@b{40}; NeuralNetworks@c{40}/);
+  assert.match(draft.body, /sources=Hermit@a{40}; Gestures@b{40}; NeuralNetworks@c{40}; Visualize@d{40}; FSM_API@e{40}; MicroBundleDomain@f{40}/);
   assert.match(draft.body, /contains no generated media bytes/);
 });
 
