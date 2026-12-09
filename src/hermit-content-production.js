@@ -180,10 +180,10 @@ export function createHermitContentProductionEvent({
     if (clonedEvidence.sourceRevisions !== undefined) {
       record(clonedEvidence.sourceRevisions, "Inference source revisions");
       const revisions = clonedEvidence.sourceRevisions;
-      const revisionKeys = ["hermit", "gestures", "neuralNetworks"];
+      const revisionKeys = ["hermit", "gestures", "neuralNetworks", "visualize", "fsmApi", "microBundleDomain"];
       if (Object.keys(revisions).length !== revisionKeys.length ||
           revisionKeys.some(key => !Object.hasOwn(revisions, key))) {
-        throw new TypeError("Inference source revisions must identify Hermit, Gestures, and NeuralNetworks exactly.");
+        throw new TypeError("Inference source revisions must identify Hermit, Gestures, NeuralNetworks, Visualize, FSM_API, and MicroBundleDomain exactly.");
       }
       for (const key of revisionKeys) {
         if (typeof revisions[key] !== "string" || !/^[a-f0-9]{40}$/.test(revisions[key])) {
