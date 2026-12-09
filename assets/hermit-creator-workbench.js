@@ -1,5 +1,6 @@
 import { createHermitCreatorDraft } from "../src/hermit-creator-draft.js";
 import { createHermitCreatorRevision, createHermitCreatorJournal, parseHermitCreatorJournalJson } from "../src/hermit-creator-journal.js";
+import { createHermitCreatorDraftFromProduction } from "../src/hermit-content-production-draft.js";
 
 const $ = id => document.getElementById(id);
 const state = { revisions: [], reviews: [], selected: null };
@@ -176,6 +177,44 @@ function importJournal(file) {
     reader.readAsText(file);
   } catch (error) { showStatus(error.message, true); }
 }
+function importProductionJournal(file) {
+  try {
+    if (!file || file.size < 1 || file.size > 2 * 1024 * 1024) {
+      throw new RangeError("Choose a production journal between 1 byte and 2 MiB.");
+    }
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      try {
+        const production = JSON.parse(String(reader.result ?? ""));
+        const draft = createHermitCreatorDraftFromProduction({
+          journal: production,
+          draftId: id("production-draft")
+        });
+        const parent = state.revisions.at(-1)?.revisionId ?? null;
+        const revision = createHermitCreatorRevision({
+          revisionId: id("rev"),
+          parentRevisionId: parent,
+          createdAt: now(),
+          changeSummary: "Imported evidence-linked production " + production.plan.productionId,
+          draft
+        });
+        const candidate = createHermitCreatorJournal({
+          journalId: "workbench-session",
+          revisions: [...state.revisions, revision],
+          reviews: state.reviews
+        });
+        state.revisions = [...candidate.revisions];
+        state.reviews = [...candidate.reviews];
+        state.selected = candidate.currentRevisionId;
+        render();
+        selectRevision(candidate.currentRevisionId);
+        showStatus("Production trace revalidated and added as a text-only creator revision. Media, rights, and publication remain separate.");
+      } catch (error) { showStatus(error.message, true); }
+    }, { once: true });
+    reader.addEventListener("error", () => showStatus("The selected production journal could not be read.", true), { once: true });
+    reader.readAsText(file);
+  } catch (error) { showStatus(error.message, true); }
+}
 function exportJournal() {
   try {
     const data = JSON.stringify(journal(), null, 2);
@@ -192,6 +231,11 @@ function exportJournal() {
   }
 }
 $("export").addEventListener("click", exportJournal);
+$("production-journal-file").addEventListener("change", event => {
+  const file = event.target.files?.[0];
+  if (file) importProductionJournal(file);
+  event.target.value = "";
+});
 $("import-file").addEventListener("change", event => {
   const file = event.target.files?.[0];
   if (file) importJournal(file);
