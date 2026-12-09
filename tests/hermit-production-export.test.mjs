@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { createReachProductionJournal } from "../assets/hermit-production-export.js";
 
-const sourceRevisions = { hermit: "a".repeat(40), gestures: "b".repeat(40), neuralNetworks: "c".repeat(40) };
+const sourceRevisions = { hermit: "a".repeat(40), gestures: "8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8", neuralNetworks: "5b8c9163c8f33e3d5c26940942d96cb9316b9e2c" };
 
 const evidence = () => ({
   adapterSchemaVersion: 1,
@@ -116,4 +117,13 @@ test("requires full source revisions for the host and both pinned dependencies",
     cryptoProvider: webcrypto,
     sourceRevisions: { hermit: "a".repeat(40), gestures: "not-a-sha", neuralNetworks: "c".repeat(40) }
   }), /full lowercase Git commit SHA/);
+});
+
+test("keeps evidence source pins aligned with the Pages build checkouts", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+  assert.ok(workflow.includes("ref: " + sourceRevisions.gestures));
+  assert.ok(workflow.includes("ref: " + sourceRevisions.neuralNetworks));
+  assert.ok(workflow.includes("__HERMIT_SOURCE_REVISION__"));
+  assert.ok(workflow.includes("__GESTURES_SOURCE_REVISION__"));
+  assert.ok(workflow.includes("__NEURALNETWORKS_SOURCE_REVISION__"));
 });
