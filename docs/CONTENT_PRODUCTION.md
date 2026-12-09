@@ -111,6 +111,12 @@ The first episode should be a short tutorial/podcast about one real Workshop bui
 
 Only after this path is real should Hermit attempt the larger “build a city from digital building blocks” production. The city episode should use the same trace/narration pipeline while delegating construction, geometry, physics and visual rendering to their respective domain owners.
 
+## Production journal → creator draft handoff
+
+`src/hermit-content-production-draft.js` exports `createHermitCreatorDraftFromProduction`. It revalidates the supplied production journal through the canonical plan/event/journal factories, requires at least one evidence-linked commentary event, and creates a bounded, immutable, unpublished text draft. The draft contains the narration script and an event ledger with the recorded event IDs, timestamps, outcomes, causation, model/capability versions, digests and artifact references.
+
+This is a deliberate first handoff between the production trace and Hermit's existing creator revision workflow. It does not render audio/video, package media bytes, certify that an episode is complete, verify source claims or rights, or publish. Oversized output is rejected rather than silently truncated. The draft remains private in intent, with creator and rights review pending and publication marked not-published. Tests live in `tests/hermit-content-production-draft.test.mjs`.
+
 ## Current maturity
 
 Already implemented:
