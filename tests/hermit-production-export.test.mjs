@@ -67,6 +67,8 @@ test("projects one actual reach step into a validated, non-canonical production 
   const inference = journal.events[0];
   assert.equal(inference.evidence.executionKind, "inference");
   assert.equal(inference.evidence.modelRevision, "planar-reach-proposal-v1");
+  assert.deepEqual(inference.evidence.targetJointAngles, [0.8, -0.4]);
+  assert.deepEqual(inference.evidence.observedJointState, [0, 0]);
   assert.equal(inference.evidence.inputDigest, await sha256([0.8, -0.4]));
   assert.equal(inference.evidence.outputDigest, await sha256([0.4, -0.2]));
   assert.equal(inference.evidence.traceDigest, await sha256(evidence().traceRecords));
