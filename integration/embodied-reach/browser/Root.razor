@@ -1,3 +1,5 @@
+@inject IJSRuntime JS
+
 <main class="page-shell">
     <header class="topbar">
         <a class="back-link" href="../experience.html">← Back to Hermit</a>
@@ -95,6 +97,11 @@
                 }
             </div>
             <p class="diagnostics">Diagnostic ticks · validation @evidence.ValidationElapsedTicks · inference @evidence.InferenceElapsedTicks · command mapping @evidence.CommandMappingElapsedTicks · Gestures advance @evidence.GesturesAdvanceElapsedTicks</p>
+            <div class="actions production-export">
+                <button @onclick="ExportProductionJournal">Export evidence-linked production journal</button>
+                <a class="back-link" href="../creator-workbench.html">Continue in Creator Workbench →</a>
+            </div>
+            <p class="diagnostics">The export records this actual inference, evaluator trace, Gestures-accepted targets, and achieved kinematic state. Its production outline is local and non-canonical; no media is generated.</p>
         }
         else
         {
@@ -138,6 +145,32 @@
         catch (Exception exception)
         {
             _status = $"Step rejected: {exception.Message}";
+        }
+    }
+
+    private async Task ExportProductionJournal()
+    {
+        if (_lastStep is not { } evidence)
+        {
+            _status = "Advance one step before exporting production evidence.";
+            return;
+        }
+
+        IJSObjectReference? module = null;
+        try
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "../assets/hermit-production-export.js");
+            await module.InvokeVoidAsync("downloadReachProductionJournal", evidence);
+            _status = "Evidence-linked production journal exported. Import it in Creator Workbench section 04.";
+        }
+        catch (Exception exception)
+        {
+            _status = $"Production journal export failed: {exception.Message}";
+        }
+        finally
+        {
+            if (module is not null)
+                await module.DisposeAsync();
         }
     }
 
