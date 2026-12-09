@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { createReachProductionJournal } from "../assets/hermit-production-export.js";
 
+const sourceRevisions = { hermit: "a".repeat(40), gestures: "b".repeat(40), neuralNetworks: "c".repeat(40) };
+
 const evidence = () => ({
   adapterSchemaVersion: 1,
   modelVersion: "planar-reach-proposal-v1",
@@ -52,7 +54,8 @@ async function sha256(value) {
 test("projects one actual reach step into a validated, non-canonical production journal", async () => {
   const journal = await createReachProductionJournal(evidence(), {
     cryptoProvider: webcrypto,
-    now: () => Date.parse("2026-12-09T07:15:00.000Z")
+    now: () => Date.parse("2026-12-09T07:15:00.000Z"),
+    sourceRevisions
   });
 
   assert.equal(journal.recordType, "hermit.content-production-journal/1");
@@ -67,6 +70,7 @@ test("projects one actual reach step into a validated, non-canonical production 
   const inference = journal.events[0];
   assert.equal(inference.evidence.executionKind, "inference");
   assert.equal(inference.evidence.modelRevision, "planar-reach-proposal-v1");
+  assert.deepEqual(inference.evidence.sourceRevisions, sourceRevisions);
   assert.deepEqual(inference.evidence.targetJointAngles, [0.8, -0.4]);
   assert.deepEqual(inference.evidence.observedJointState, [0, 0]);
   assert.equal(inference.evidence.inputDigest, await sha256([0.8, -0.4]));
@@ -84,24 +88,32 @@ test("projects one actual reach step into a validated, non-canonical production 
 test("rejects stale step pairs, missing trace capture, malformed trace, and non-finite outputs", async () => {
   const stale = evidence();
   stale.outputStepIndex = 3;
-  await assert.rejects(() => createReachProductionJournal(stale, { cryptoProvider: webcrypto }));
+  await assert.rejects(() => createReachProductionJournal(stale, { cryptoProvider: webcrypto, sourceRevisions }));
 
   const noTrace = evidence();
   noTrace.traceCaptured = false;
-  await assert.rejects(() => createReachProductionJournal(noTrace, { cryptoProvider: webcrypto }));
+  await assert.rejects(() => createReachProductionJournal(noTrace, { cryptoProvider: webcrypto, sourceRevisions }));
 
   const malformedTrace = evidence();
   malformedTrace.traceRecords[0].values[0] = Number.NaN;
-  await assert.rejects(() => createReachProductionJournal(malformedTrace, { cryptoProvider: webcrypto }));
+  await assert.rejects(() => createReachProductionJournal(malformedTrace, { cryptoProvider: webcrypto, sourceRevisions }));
 
   const invalidOutput = evidence();
   invalidOutput.rawShoulderCorrectionRadians = Infinity;
-  await assert.rejects(() => createReachProductionJournal(invalidOutput, { cryptoProvider: webcrypto }));
+  await assert.rejects(() => createReachProductionJournal(invalidOutput, { cryptoProvider: webcrypto, sourceRevisions }));
 });
 
 test("fails closed when Web Crypto SHA-256 is unavailable", async () => {
   await assert.rejects(() => createReachProductionJournal(evidence(), {
     cryptoProvider: {},
-    now: () => Date.parse("2026-12-09T07:15:00.000Z")
+    now: () => Date.parse("2026-12-09T07:15:00.000Z"),
+    sourceRevisions
   }), /Web Crypto SHA-256 is required/);
+});
+
+test("requires full source revisions for the host and both pinned dependencies", async () => {
+  await assert.rejects(() => createReachProductionJournal(evidence(), {
+    cryptoProvider: webcrypto,
+    sourceRevisions: { hermit: "a".repeat(40), gestures: "not-a-sha", neuralNetworks: "c".repeat(40) }
+  }), /full lowercase Git commit SHA/);
 });
