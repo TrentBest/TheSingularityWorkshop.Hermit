@@ -169,6 +169,7 @@
         {
             _lastDiagram = null;
             _diagramPreviewPending = false;
+            _diagramClearPending = true;
             _status = $"Step rejected or authoring failed: {exception.Message}";
         }
     }
@@ -178,7 +179,7 @@
         if (!_diagramPreviewPending && !_diagramClearPending)
             return;
 
-        var shouldRender = _diagramPreviewPending && _lastDiagram is { } diagram;
+        var shouldRender = _diagramPreviewPending && _lastDiagram is not null;
         _diagramPreviewPending = false;
         _diagramClearPending = false;
 
@@ -194,6 +195,7 @@
         catch (Exception exception)
         {
             _lastDiagram = null;
+            _diagramClearPending = true;
             _status = $"Visualize preview failed: {exception.Message}";
             await InvokeAsync(StateHasChanged);
         }
