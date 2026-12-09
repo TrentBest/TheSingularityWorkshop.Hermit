@@ -46,9 +46,6 @@ No NuGet package is published. No server or secret is required at runtime.
 
 ## Verification evidence
 
-The browser app and the existing adapter tests were built from Hermit commit `177afa79ec2f1c31beb562f42503f30ae108a7b8`:
+The current browser-hosted lab is included in the Hermit Pages artifact. Exact implementation/documentation source `ed066f7516f1a1305cb2e6c249654399c9179593` passed [Verify #705](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/48229439129) and [Sith Policy #743](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/48229439198). [Pages run #637](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/48229439703) successfully checked out the pinned Gestures and NeuralNetworks commits, published the .NET 10 WebAssembly project, assembled the static site, and uploaded the artifact. The deploy job was skipped by the manual gate; this is artifact verification, not a current public deployment.
 
-- [Hermit embodied reach conformance run 46225307604](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46225307604) — existing six tests passed and the browser WebAssembly project built successfully.
-- [Hermit Pages run 46225307871](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/46225307871) — browser app published, static artifact assembled, and Pages deployment succeeded.
-
-The Pages URL is `https://thesingularityworkshop.github.io/TheSingularityWorkshop.Hermit/embodied-reach/`. The app is a separate browser runtime proof; it is not yet connected to the main JavaScript shell.
+The current development head `a7ee27f26c19898d964b522dbf30808a29c0bcec` is a generated Sith-policy evidence refresh after that tested source commit. The browser app is available in the candidate artifact at `/TheSingularityWorkshop.Hermit/embodied-reach/`, but the public URL has not received this candidate. It remains a separate browser runtime proof and is not yet connected to the main JavaScript shell.
