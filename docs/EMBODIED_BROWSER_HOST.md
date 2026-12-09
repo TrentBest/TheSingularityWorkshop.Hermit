@@ -1,53 +1,71 @@
 # Browser-hosted embodied reach lab
 
-**Status: browser-hosted .NET WebAssembly proof implemented and verified; JavaScript-shell bridge remains open.** This is a static Pages-hosted .NET 10 WebAssembly consumer, not a production physical simulation or a live bridge into the main Hermit JavaScript shell.
+**Status: source-pinned .NET 10 WebAssembly inference, Gestures kinematics, Visualize SVG authoring, and evidence-journal handoff implemented; live JavaScript-shell bridge remains open.** This is a static Pages-hosted browser application, not a production physical simulation.
 
-## Why this is the first host slice
+## Why this host slice exists
 
-Hermit's current Pages experience is a JavaScript shell. The existing reach adapter is a .NET consumer of the real Gestures v1 planar armature and NeuralNetworks' bounded CPU evaluator. A static Pages deployment cannot host a long-running .NET server, but it can serve a browser-local .NET WebAssembly application.
+Hermit's primary experience remains a JavaScript shell. The reach adapter is a .NET consumer of the real Gestures planar armature and NeuralNetworks CPU reference evaluator. GitHub Pages cannot host a long-running .NET server, but it can serve a browser-local .NET WebAssembly application.
 
-The lab therefore keeps the existing JavaScript experience intact and publishes a separate browser-hosted .NET runtime at:
+The lab is published at:
 
 `/TheSingularityWorkshop.Hermit/embodied-reach/`
 
-The browser executes the same `ReachAdapter.Step` implementation used by the isolated .NET conformance tests. Both upstream repositories are checked out at the same exact commits used by the existing harness.
+The browser executes the same `ReachAdapter.Step` implementation used by the isolated .NET conformance tests. It then passes the measured result to a host-registered Visualize authoring capability.
 
 ## What the visitor can verify
 
-- Change shoulder and elbow target angles.
+- Adjust shoulder and elbow target angles.
 - Advance the deterministic armature by one fixed 100 ms step.
-- Inspect the actual achieved two-link pose and end-effector world position.
+- Inspect actual achieved joint state and end-effector world position.
 - Compare raw neural corrections, bounded proposals, requested targets, Gestures-accepted targets, and achieved joint state.
 - Inspect the bounded evaluator trace and per-stage diagnostic timings.
-- Export the actual inference input, raw output, trace, Gestures-accepted targets, and achieved kinematic state as a validated Hermit production journal.
-- Import that journal in Creator Workbench section 04 to create a text-only, evidence-linked draft.
+- See a Visualize-authored comparison of desired, accepted, and achieved arm poses.
+- Download the SVG artifact separately.
+- Export a source-pinned, digest-bound production journal and import it in Creator Workbench section 04 to create a private text-only draft.
 - Reset to the same episode identity and seed.
 
-The SVG is drawn from the armature's measured joint and end-effector positions. It is not a prerecorded animation.
+The armature drawing is based on measured state, not a prerecorded animation. The additional diagram is a separate SVG artifact authored through Visualize's real static backend.
 
 ## Ownership and limits
 
 - **Gestures** owns the versioned planar armature state, legal joint ranges, speed limits, and achieved kinematic observation.
-- **NeuralNetworks** supplies bounded stateless CPU inference. Its outputs are proposals, not commands with authority.
-- **Hermit** supplies the consumer-side mapping, inspectable browser lab, and a JavaScript export adapter that hashes the evaluator input/output/trace and creates an immutable production journal.
+- **NeuralNetworks** supplies bounded stateless CPU inference. Outputs are proposals, not commands with authority.
+- **Hermit** owns the consumer mapping, task orchestration, host adapter, evidence journal, and creator-draft lifecycle.
+- **Visualize** supplies the real SVG backend. Hermit's narrow `ReachDiagramAuthoringCapability` constructs a frame/resource catalog from the measured reach evidence and calls `SvgVisualizerBackend.BuildSvg`.
+- **FSM_API** and **MicroBundleDomain** are pinned Visualize build dependencies and are included in the provenance set.
 - **Physics** is not invoked. There are no force, torque, mass, collision, contact, balance, or physical-success claims.
-- This is not a trained policy and does not imply GPU execution.
 
-The browser app remains an isolated .NET WebAssembly host. It does not yet receive messages from the existing JavaScript Hermit shell or dispatch shell capabilities. The production-journal export is a user-initiated JSON file handoff, not a live shell bridge or a host-registered capability invocation. The next bridge must be versioned, same-origin constrained, session/step correlated, and fail closed on stale or malformed messages. It must preserve host-owned authorization and must not turn a kinematic step into a physical action. The exported plan is explicitly a local non-canonical outline; no StoryBuilder episode plan is inferred.
+The Visualize backend reports `execution = CPU/static SVG`, `gpuExecution = false`, and `wasPresented = false`. The Blazor host displays a separate image preview after its DOM update; this does not change the backend's presentation result. The journal exporter validates SVG structure, semantic entity identities, and absence of active markup before recording the artifact as structurally verified. That verification is not independent human visual review or rights clearance.
 
-## Reproducible build
+The Visualize adapter is registered in the isolated .NET WebAssembly host. It is not a general JavaScript-shell capability bridge. The main Hermit JavaScript shell still cannot call arbitrary .NET services; the journal handoff remains a user-initiated JSON file import/export. The exported plan is explicitly a local non-canonical outline: no StoryBuilder episode plan is inferred. The resulting Creator Workbench revision contains text and artifact references, not embedded media bytes, and remains unpublished with creator and rights review pending.
 
-The Pages workflow checks out:
+## Reproducible source inputs
 
-- Gestures `8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8`
-- NeuralNetworks `5b8c9163c8f33e3d5c26940942d96cb9316b9e2c`
+The Pages workflow checks out exact commits:
 
-Then it publishes `integration/embodied-reach/browser/Hermit.EmbodiedReach.Browser.csproj` and copies the generated static web assets into the Pages artifact. The dedicated embodied-reach workflow builds this browser project alongside the existing .NET conformance tests.
+- Gestures: `8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8`
+- NeuralNetworks: `5b8c9163c8f33e3d5c26940942d96cb9316b9e2c`
+- Visualize: `4f0ad4a7762b860459455416dbc45d52c9e88611`
+- FSM_API for Visualize: `c8f7c8fd02f383f71254f36fd7231a2cc72214a1`
+- MicroBundleDomain for Visualize: `45a355251591ad2c679cbaa019e3ad5e322f7409`
 
-The Pages build stamps the exact Hermit source SHA and both pinned dependency SHAs into the browser host's metadata. Export refuses to proceed unless all three are full Git commit SHAs, and it copies them into the journal as source provenance. The export uses browser Web Crypto SHA-256 and fails closed if SHA-256 is unavailable. It records inference input, raw evaluator output, trace, and separate bounded/accepted/achieved kinematic values; it does not create media bytes or claim rights clearance. No NuGet package is published. No server or secret is required at runtime.
+The build stamps the exact Hermit, Gestures, NeuralNetworks, Visualize, FSM_API, and MicroBundleDomain commit SHAs into the browser host. Export refuses incomplete or malformed source provenance. It uses browser Web Crypto SHA-256 and fails closed when SHA-256 is unavailable.
 
-## Verification evidence
+## Evidence journal
 
-The current browser-hosted lab and production-evidence export are included in the Hermit Pages artifact. Exact implementation/documentation source `8c9af1c9bf82fa0448b4b5ee41e52fe08aaf1480` passed [Verify #745](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/48252162433), [Sith Policy #783](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/48252162365), and [Pages build #677](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/48252162710). The build checked out the pinned Gestures and NeuralNetworks commits, published the .NET 10 WebAssembly project, stamped all three source revisions into its metadata, ran the Hermit, inference-export, and creator-draft provenance tests, assembled the static site, and uploaded the artifact. The `github-pages` artifact is 10,639,297 bytes (SHA-256 `de03d85116b994b98fc2b72994d1875c54c6a18107611e91244cfa06cab2c50c`). The deploy job was skipped by the manual gate; this is artifact verification, not a current public deployment.
+One user-advanced step produces a validated six-event journal:
 
-The current development head `1115703cbc0ed62ce5fdcdf975fe379602fc3b9b` is a generated Sith-policy evidence refresh after that tested source commit. The browser app is available in the candidate artifact at `/TheSingularityWorkshop.Hermit/embodied-reach/`, but the public URL has not received this candidate. The export is a user-initiated JSON file handoff into Creator Workbench, not a live connection to the main JavaScript shell.
+1. Actual NeuralNetworks inference result, including exact input/output/trace digests and model revision.
+2. Focus selection referencing the inference result.
+3. Invocation of the registered `visualize.svg.render` capability.
+4. Successful Visualize tool result with the SVG content digest and exact Visualize source revision.
+5. Structural verification of SVG shape, entity identities, and active-markup rejection.
+6. Commentary referencing the measured inference and authoring evidence.
+
+The plan allows exactly one tool call and remains `local-outline`. It does not claim StoryBuilder canon, trained model behavior, GPU execution, physical action, media completion, or publication. The SVG file is downloaded separately; Creator Workbench imports the JSON journal and revalidates it before creating an unpublished text-only draft.
+
+## Verification and publication boundary
+
+The dedicated embodied-reach workflow restores and runs the .NET 10 consumer tests, then builds the browser-hosted WebAssembly project against the pinned Gestures, NeuralNetworks, and Visualize dependency sources. The Pages workflow repeats the browser publish, stamps all six source revisions, runs the Hermit/export/draft tests, assembles the static site, and uploads a `github-pages` artifact.
+
+A successful Pages artifact is build evidence only. The deployment job remains behind the manual `workflow_dispatch` boolean gate; no public deployment is claimed until the owner enables Pages and authorizes the CiAi deployment path. No package is published and no server secret is required at runtime.
