@@ -45,7 +45,7 @@ function sourceRevisionSnapshot(value) {
     throw new TypeError("Build source revisions must contain exactly hermit, gestures, neuralNetworks, visualize, fsmApi, and microBundleDomain.");
   }
   const result = {};
-  for (const key of ["hermit", "gestures", "neuralNetworks"]) {
+  for (const key of ["hermit", "gestures", "neuralNetworks", "visualize", "fsmApi", "microBundleDomain"]) {
     const revision = text(value[key], key + " source revision", 64);
     if (!/^[a-f0-9]{40}$/.test(revision)) {
       throw new TypeError(key + " source revision must be a full lowercase Git commit SHA.");
