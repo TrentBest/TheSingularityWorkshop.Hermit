@@ -87,3 +87,14 @@ test("production-to-draft handoff rejects an oversized rendered draft instead of
     draftId: "draft-too-large"
   }), /Body must contain/);
 });
+
+test("Creator Workbench exposes the production-journal-to-draft handoff", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../creator-workbench.html", import.meta.url), "utf8");
+  const script = await readFile(new URL("../assets/hermit-creator-workbench.js", import.meta.url), "utf8");
+  assert.match(html, /id="production-journal-file"/);
+  assert.match(html, /Continue from a production trace/);
+  assert.match(script, /createHermitCreatorDraftFromProduction/);
+  assert.match(script, /importProductionJournal/);
+  assert.match(script, /createHermitCreatorJournal\(\{/);
+});
