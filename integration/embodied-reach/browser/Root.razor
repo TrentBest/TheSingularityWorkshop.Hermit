@@ -195,7 +195,7 @@
         catch (Exception exception)
         {
             _lastDiagram = null;
-            _diagramClearPending = true;
+            _diagramClearPending = false;
             _status = $"Visualize preview failed: {exception.Message}";
             await InvokeAsync(StateHasChanged);
         }
