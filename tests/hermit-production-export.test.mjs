@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createReachProductionJournal } from "../assets/hermit-production-export.js";
+import { createHermitCreatorDraftFromProduction } from "../src/hermit-content-production-draft.js";
 
 const sourceRevisions = { hermit: "a".repeat(40), gestures: "8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8", neuralNetworks: "5b8c9163c8f33e3d5c26940942d96cb9316b9e2c" };
 
@@ -84,6 +85,20 @@ test("projects one actual reach step into a validated, non-canonical production 
   assert.match(journal.events[2].narration, /not a trained policy or physical simulation/);
   assert.ok(Object.isFrozen(journal));
   assert.ok(Object.isFrozen(journal.events[0].evidence.traceRecords));
+
+  const draft = createHermitCreatorDraftFromProduction({
+    journal,
+    draftId: "draft-reach-export-1"
+  });
+  assert.equal(draft.status, "draft");
+  assert.equal(draft.publication.status, "not-published");
+  assert.equal(draft.creatorReview.status, "pending");
+  assert.equal(draft.rightsReview.status, "pending");
+  assert.match(draft.body, /Narrative authority: local non-canonical outline/);
+  assert.match(draft.body, new RegExp(sourceRevisions.gestures));
+  assert.match(draft.body, new RegExp(sourceRevisions.neuralNetworks));
+  assert.match(draft.body, /not a trained policy or physical simulation/);
+  assert.match(draft.body, /text-only creator draft/);
 });
 
 test("rejects stale step pairs, missing trace capture, malformed trace, and non-finite outputs", async () => {
