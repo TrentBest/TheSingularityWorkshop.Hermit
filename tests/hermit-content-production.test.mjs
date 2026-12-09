@@ -95,6 +95,35 @@ test("inference result must carry digests and identify inference rather than imp
   })), /records inference/);
 });
 
+test("inference evidence optionally validates an exact source-revision set", () => {
+  const sourceRevisions = {
+    hermit: "a".repeat(40),
+    gestures: "b".repeat(40),
+    neuralNetworks: "c".repeat(40)
+  };
+  assert.doesNotThrow(() => createHermitContentProductionEvent(event({
+    evidence: {
+      modelId: "m", modelRevision: "1", inputDigest: digest,
+      outputDigest: digest, traceDigest: digest, executionKind: "inference",
+      sourceRevisions
+    }
+  })));
+  assert.throws(() => createHermitContentProductionEvent(event({
+    evidence: {
+      modelId: "m", modelRevision: "1", inputDigest: digest,
+      outputDigest: digest, traceDigest: digest, executionKind: "inference",
+      sourceRevisions: { hermit: "a".repeat(40), gestures: "b".repeat(40) }
+    }
+  })), /identify Hermit, Gestures, and NeuralNetworks exactly/);
+  assert.throws(() => createHermitContentProductionEvent(event({
+    evidence: {
+      modelId: "m", modelRevision: "1", inputDigest: digest,
+      outputDigest: digest, traceDigest: digest, executionKind: "inference",
+      sourceRevisions: { hermit: "a".repeat(40), gestures: "b".repeat(40), neuralNetworks: "not-a-sha" }
+    }
+  })), /full lowercase Git commit SHAs/);
+});
+
 test("focus selection must cite earlier inference/tool evidence", () => {
   const inference = event();
   const focus = {
