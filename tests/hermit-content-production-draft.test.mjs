@@ -70,6 +70,18 @@ test("production-to-draft handoff revalidates the journal rather than trusting f
   }), /earlier event/);
 });
 
+test("production-to-draft handoff rejects a forged journal envelope", () => {
+  const journal = productionJournal();
+  assert.throws(() => createHermitCreatorDraftFromProduction({
+    journal: { ...journal, lastSequence: 999 },
+    draftId: "draft-forged-envelope"
+  }), /envelope is inconsistent/);
+  assert.throws(() => createHermitCreatorDraftFromProduction({
+    journal: { ...journal, productionId: "another-production" },
+    draftId: "draft-wrong-production"
+  }), /envelope is inconsistent/);
+});
+
 test("production-to-draft handoff rejects an oversized rendered draft instead of truncating evidence", () => {
   const journal = productionJournal();
   const longNarration = "x".repeat(2000);
