@@ -39,6 +39,8 @@ The consumer-facing plan needs to expose enough information for Hermit to coordi
 
 These are requirements for the StoryBuilder coordination conversation, not a claim that a new StoryBuilder DTO already exists. Until the owner confirms the canonical contract, Hermit may use an explicitly local, non-canonical production outline, clearly labelled as such.
 
+**Current consumer audit (2026-12-09):** the accessible `StoryBuilder.Core` source exposes `StoryProject` schema v1 with project identity, title, premise, manuscript, passage anchors, and timeline events, plus local save/reopen. It does not currently expose a versioned episode/scene/beat plan DTO or a stable story-plan revision contract. Hermit therefore must not reinterpret a manuscript or timeline as a canonical production plan. Until StoryBuilder defines the composition path, the existing project can be cited as source context, while production segments remain explicitly local and non-canonical.
+
 ## Neural-network boundary
 
 FSM_NeuralNetworks owns graph semantics, operation definitions, input/output shape and type contracts, numerical evaluation, backend/device evidence, and training semantics.
