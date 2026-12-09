@@ -409,16 +409,31 @@ function safePreviewSvg(diagram) {
 /** Render the Visualize SVG artifact into the isolated browser lab's image preview. */
 export function renderReachDiagramPreview(diagram) {
   const svg = safePreviewSvg(diagram);
-  if (currentDiagramUrl) URL.revokeObjectURL(currentDiagramUrl);
-  currentDiagramUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
   const image = document.getElementById("reach-diagram-preview");
   const download = document.getElementById("reach-diagram-download");
   if (!image || !download) throw new Error("Reach diagram preview controls are not mounted.");
+  if (currentDiagramUrl) URL.revokeObjectURL(currentDiagramUrl);
+  currentDiagramUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
   image.src = currentDiagramUrl;
   image.hidden = false;
   download.href = currentDiagramUrl;
   download.download = "hermit-reach-diagram.svg";
   download.hidden = false;
+}
+
+export function clearReachDiagramPreview() {
+  if (currentDiagramUrl) URL.revokeObjectURL(currentDiagramUrl);
+  currentDiagramUrl = null;
+  const image = document.getElementById("reach-diagram-preview");
+  const download = document.getElementById("reach-diagram-download");
+  if (image) {
+    image.removeAttribute("src");
+    image.hidden = true;
+  }
+  if (download) {
+    download.removeAttribute("href");
+    download.hidden = true;
+  }
 }
 
 /** Download the validated production journal for import into Creator Workbench section 04. */
