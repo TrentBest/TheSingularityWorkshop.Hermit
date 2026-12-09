@@ -53,9 +53,17 @@ test("production journal becomes an unpublished text draft with pinned story and
 test("production-to-draft handoff rejects journals without evidence-linked narration", () => {
   const journal = productionJournal();
   assert.throws(() => createHermitCreatorDraftFromProduction({
-    journal: { ...journal, events: [journal.events[0]] },
+    journal: { ...journal, events: [journal.events[0]], lastSequence: 1 },
     draftId: "draft-no-commentary"
   }), /commentary event/);
+});
+
+test("production-to-draft handoff rejects inconsistent journal envelope metadata", () => {
+  const journal = productionJournal();
+  assert.throws(() => createHermitCreatorDraftFromProduction({
+    journal: { ...journal, lastSequence: journal.lastSequence + 1 },
+    draftId: "draft-inconsistent-envelope"
+  }), /envelope is inconsistent/);
 });
 
 test("production-to-draft handoff revalidates the journal rather than trusting forged records", () => {
