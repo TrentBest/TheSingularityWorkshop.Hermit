@@ -47,6 +47,27 @@ jobs:
           ref: 5b8c9163c8f33e3d5c26940942d96cb9316b9e2c
           path: integration/dependencies/NeuralNetworks
 
+      - name: Check out pinned Visualize source for static SVG authoring
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Visualize
+          ref: 4f0ad4a7762b860459455416dbc45d52c9e88611
+          path: integration/dependencies/Visualize
+
+      - name: Check out pinned FSM_API source for Visualize
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
+        with:
+          repository: TrentBest/FSM_API
+          ref: c8f7c8fd02f383f71254f36fd7231a2cc72214a1
+          path: integration/dependencies/FSM_API
+
+      - name: Check out pinned MicroBundleDomain source for Visualize
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: 45a355251591ad2c679cbaa019e3ad5e322f7409
+          path: integration/dependencies/TheSingularityWorkshop.MicroBundleDomain
+
       - name: Set up .NET 10 for the browser-hosted consumer
         uses: actions/setup-dotnet@v4
         with:
