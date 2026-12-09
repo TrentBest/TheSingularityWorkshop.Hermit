@@ -118,6 +118,14 @@ export async function createReachProductionJournal(
     evidence.maximumCorrectionRadiansPerStep, "Maximum correction", 0.000001, Math.PI
   );
   const deltaTimeSeconds = finite(evidence.deltaTimeSeconds, "Fixed timestep", 0.000001, 1);
+  const targetJointAngles = [
+    finite(evidence.targetShoulderAngleRadians, "User shoulder target"),
+    finite(evidence.targetElbowAngleRadians, "User elbow target")
+  ];
+  const observedJointState = [
+    targetJointAngles[0] - inputValues[0],
+    targetJointAngles[1] - inputValues[1]
+  ];
   const requestedTargets = [
     finite(evidence.requestedShoulderTargetRadians, "Requested shoulder target"),
     finite(evidence.requestedElbowTargetRadians, "Requested elbow target")
@@ -182,6 +190,8 @@ export async function createReachProductionJournal(
     inputStepIndex,
     outputStepIndex,
     inputValues,
+    targetJointAngles,
+    observedJointState,
     rawOutputValues,
     boundedOutputValues,
     maximumCorrectionRadiansPerStep,
