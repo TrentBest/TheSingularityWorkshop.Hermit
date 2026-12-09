@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { createReachProductionJournal } from "../assets/hermit-production-export.js";
 import { createHermitCreatorDraftFromProduction } from "../src/hermit-content-production-draft.js";
 
-const sourceRevisions = { hermit: "a".repeat(40), gestures: "8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8", neuralNetworks: "5b8c9163c8f33e3d5c26940942d96cb9316b9e2c" };
+const sourceRevisions = { hermit: "a".repeat(40), gestures: "8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8", neuralNetworks: "5b8c9163c8f33e3d5c26940942d96cb9316b9e2c", visualize: "4f0ad4a7762b860459455416dbc45d52c9e88611", fsmApi: "c8f7c8fd02f383f71254f36fd7231a2cc72214a1", microBundleDomain: "45a355251591ad2c679cbaa019e3ad5e322f7409" };
 
 const evidence = () => ({
   adapterSchemaVersion: 1,
@@ -138,6 +138,9 @@ test("keeps evidence source pins aligned with the Pages build checkouts", () => 
   const workflow = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
   assert.ok(workflow.includes("ref: " + sourceRevisions.gestures));
   assert.ok(workflow.includes("ref: " + sourceRevisions.neuralNetworks));
+  assert.ok(workflow.includes("ref: " + sourceRevisions.visualize));
+  assert.ok(workflow.includes("ref: " + sourceRevisions.fsmApi));
+  assert.ok(workflow.includes("ref: " + sourceRevisions.microBundleDomain));
   assert.ok(workflow.includes("__HERMIT_SOURCE_REVISION__"));
   assert.ok(workflow.includes("__GESTURES_SOURCE_REVISION__"));
   assert.ok(workflow.includes("__NEURALNETWORKS_SOURCE_REVISION__"));
