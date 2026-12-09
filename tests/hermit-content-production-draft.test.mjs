@@ -4,6 +4,7 @@ import { createHermitCreatorDraftFromProduction } from "../src/hermit-content-pr
 import { createHermitContentProductionJournal, createHermitContentProductionPlan } from "../src/hermit-content-production.js";
 
 const digest = "sha-256:" + "b".repeat(64);
+const sourceRevisions = { hermit: "a".repeat(40), gestures: "b".repeat(40), neuralNetworks: "c".repeat(40) };
 function productionJournal({ narrativeAuthority = "local-outline" } = {}) {
   // The StoryBuilder reference below is a synthetic shape fixture only; no live StoryBuilder plan DTO/adapter exists.
   const plan = createHermitContentProductionPlan({
@@ -26,7 +27,7 @@ function productionJournal({ narrativeAuthority = "local-outline" } = {}) {
   const inference = {
     eventId: "inference-1", sequence: 1, kind: "inference-result", segmentId: "experiment",
     occurredAt: "2026-12-08T00:00:00.000Z", summary: "The reference graph evaluated.",
-    evidence: { modelId: "dense-demo", modelRevision: "2", inputDigest: digest, outputDigest: digest, traceDigest: digest, executionKind: "inference" }
+    evidence: { modelId: "dense-demo", modelRevision: "2", inputDigest: digest, outputDigest: digest, traceDigest: digest, executionKind: "inference", sourceRevisions }
   };
   const commentary = {
     eventId: "commentary-1", sequence: 2, kind: "commentary", segmentId: "experiment",
@@ -48,6 +49,7 @@ test("production journal becomes an unpublished text draft with pinned story and
   assert.match(draft.body, /The graph produced this output during inference/);
   assert.match(draft.body, /inference-1/);
   assert.match(draft.body, /sha-256:/);
+  assert.match(draft.body, /sources=Hermit@a{40}; Gestures@b{40}; NeuralNetworks@c{40}/);
   assert.match(draft.body, /contains no generated media bytes/);
 });
 
