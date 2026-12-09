@@ -64,6 +64,17 @@ Hermit owns the creative objective and orchestration, not the neural evaluator. 
 
 The current NeuralNetworks repository documents a CPU reference evaluator and proposed intentional-network-authoring path. The current browser observatories are teaching visualizations, not live Hermit integration. A first integration must target the actual accepted .NET API and exact model revision.
 
+## Browser inference evidence handoff
+
+The browser-hosted embodied-reach lab now has an explicit, user-initiated export path into this production journal:
+
+1. `ReachAdapter.Step` evaluates the pinned NeuralNetworks CPU reference graph against the measured Gestures joint-error input.
+2. The adapter returns the actual raw evaluator output and bounded proposal alongside Gestures-accepted targets, achieved joint state, end-effector position, trace records, model revision, and diagnostic timings.
+3. `assets/hermit-production-export.js` validates that record, computes Web Crypto SHA-256 digests for the exact input vector, raw output vector, and trace snapshot, and creates a validated three-event journal: inference result, focus selection, and evidence-linked commentary.
+4. The plan is explicitly `local-outline`, has zero tool-call budget, and makes no StoryBuilder canon claim. The user downloads the JSON and imports it through Creator Workbench section 04, where the existing production-draft adapter revalidates it and creates an unpublished text-only revision.
+
+This is a real NeuralNetworks → Gestures → Hermit journal → creator-draft evidence handoff, but it is **file-mediated**, not a live JavaScript-shell capability bridge. It records one kinematic reference step; it does not train a model, execute a physical action, create a media artifact, or publish. The exact inference, proposal, accepted target, and achieved state remain distinct. The automated tests verify digest binding and fail-closed handling of stale step pairs, missing traces, malformed values, and unavailable Web Crypto.
+
 ## Creator tooling and artifact evidence
 
 CreatorNetwork is the publication and portability layer. It is not a DAW, capture engine, transcoder, video editor or media player.
@@ -143,12 +154,12 @@ Already implemented:
 - immutable content-production plan/event/journal records with evidence-linked focus, tool result, verification and commentary semantics;
 - deterministic journal enforcement for per-segment capability allowlists, total tool-call and duration budgets, chronological event ordering, and truthful verification outcomes;
 - deterministic browser playground with registered inspect/move fixture capabilities and host approval boundary;
-- NeuralNetworks' separate CPU reference inference implementation and educational observatories.
+- A browser-hosted .NET WebAssembly consumer that runs the pinned NeuralNetworks CPU reference evaluator through Gestures and exports actual input/output/trace plus accepted/achieved kinematic evidence into a local non-canonical production journal.
 
 Not implemented:
 - live provider connection for Hermit's creative session;
 - StoryBuilder read-only composition adapter with confirmed workspace-record revision semantics and retrieval/export contract (existing scene/beat/manuscript records are available, but no unified episode-plan contract is confirmed);
-- live Hermit-to-NeuralNetworks adapter;
+- live JavaScript-shell capability bridge or general model-injected production adapter (the current browser lab uses an explicit file-mediated evidence export);
 - model-directed building actions in the creative session;
 - authoring capability catalog for audio/video/image composition;
 - synchronized production commentary/media timeline;
