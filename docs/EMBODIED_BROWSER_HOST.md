@@ -19,6 +19,8 @@ The browser executes the same `ReachAdapter.Step` implementation used by the iso
 - Inspect the actual achieved two-link pose and end-effector world position.
 - Compare raw neural corrections, bounded proposals, requested targets, Gestures-accepted targets, and achieved joint state.
 - Inspect the bounded evaluator trace and per-stage diagnostic timings.
+- Export the actual inference input, raw output, trace, Gestures-accepted targets, and achieved kinematic state as a validated Hermit production journal.
+- Import that journal in Creator Workbench section 04 to create a text-only, evidence-linked draft.
 - Reset to the same episode identity and seed.
 
 The SVG is drawn from the armature's measured joint and end-effector positions. It is not a prerecorded animation.
@@ -27,11 +29,11 @@ The SVG is drawn from the armature's measured joint and end-effector positions. 
 
 - **Gestures** owns the versioned planar armature state, legal joint ranges, speed limits, and achieved kinematic observation.
 - **NeuralNetworks** supplies bounded stateless CPU inference. Its outputs are proposals, not commands with authority.
-- **Hermit** supplies the consumer-side mapping and the inspectable browser lab.
+- **Hermit** supplies the consumer-side mapping, inspectable browser lab, and a JavaScript export adapter that hashes the evaluator input/output/trace and creates an immutable production journal.
 - **Physics** is not invoked. There are no force, torque, mass, collision, contact, balance, or physical-success claims.
 - This is not a trained policy and does not imply GPU execution.
 
-The browser app is an isolated .NET WebAssembly host. It does not yet receive messages from the existing JavaScript Hermit shell or dispatch shell capabilities. The next bridge must be versioned, same-origin constrained, session/step correlated, and fail closed on stale or malformed messages. It must preserve host-owned authorization and must not turn a kinematic step into a physical action.
+The browser app remains an isolated .NET WebAssembly host. It does not yet receive messages from the existing JavaScript Hermit shell or dispatch shell capabilities. The production-journal export is a user-initiated JSON file handoff, not a live shell bridge or a host-registered capability invocation. The next bridge must be versioned, same-origin constrained, session/step correlated, and fail closed on stale or malformed messages. It must preserve host-owned authorization and must not turn a kinematic step into a physical action. The exported plan is explicitly a local non-canonical outline; no StoryBuilder episode plan is inferred.
 
 ## Reproducible build
 
@@ -42,7 +44,7 @@ The Pages workflow checks out:
 
 Then it publishes `integration/embodied-reach/browser/Hermit.EmbodiedReach.Browser.csproj` and copies the generated static web assets into the Pages artifact. The dedicated embodied-reach workflow builds this browser project alongside the existing .NET conformance tests.
 
-No NuGet package is published. No server or secret is required at runtime.
+The export uses browser Web Crypto SHA-256 and fails closed if SHA-256 is unavailable. It records inference input, raw evaluator output, trace, and separate bounded/accepted/achieved kinematic values; it does not create media bytes or claim rights clearance. No NuGet package is published. No server or secret is required at runtime.
 
 ## Verification evidence
 
