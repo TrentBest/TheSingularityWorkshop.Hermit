@@ -39,6 +39,28 @@ function dataRecord(value, label) {
   return value;
 }
 
+function sourceRevisionSnapshot(value) {
+  dataRecord(value, "Build source revisions");
+  const result = {};
+  for (const key of ["hermit", "gestures", "neuralNetworks"]) {
+    const revision = text(value[key], key + " source revision", 64);
+    if (!/^[a-f0-9]{40}$/.test(revision)) {
+      throw new TypeError(key + " source revision must be a full lowercase Git commit SHA.");
+    }
+    result[key] = revision;
+  }
+  return result;
+}
+
+function readBuildSourceRevisions() {
+  const read = name => document.querySelector('meta[name="' + name + '"]')?.content ?? "";
+  return sourceRevisionSnapshot({
+    hermit: read("hermit-source-revision"),
+    gestures: read("gestures-source-revision"),
+    neuralNetworks: read("neuralnetworks-source-revision")
+  });
+}
+
 function traceSnapshot(value) {
   if (!Array.isArray(value) || value.length > 32) {
     throw new RangeError("Neural trace must contain at most 32 records.");
@@ -73,9 +95,10 @@ async function digestJson(value, cryptoProvider) {
  */
 export async function createReachProductionJournal(
   evidence,
-  { cryptoProvider = globalThis.crypto, now = () => Date.now() } = {}
+  { cryptoProvider = globalThis.crypto, now = () => Date.now(), sourceRevisions } = {}
 ) {
   dataRecord(evidence, "Reach step evidence");
+  const pinnedSources = sourceRevisionSnapshot(sourceRevisions);
 
   const modelVersion = text(evidence.modelVersion, "Model version", 160);
   const scenarioId = text(evidence.scenarioId, "Scenario id", 120);
@@ -178,6 +201,7 @@ export async function createReachProductionJournal(
   const inferenceEvidence = {
     modelId: "hermit.planar-reach-proposal",
     modelRevision: modelVersion,
+    sourceRevisions: pinnedSources,
     inputDigest,
     outputDigest,
     traceDigest,
@@ -251,7 +275,7 @@ export async function createReachProductionJournal(
 
 /** Download the validated one-step journal for import into Creator Workbench section 04. */
 export async function downloadReachProductionJournal(evidence) {
-  const journal = await createReachProductionJournal(evidence);
+  const journal = await createReachProductionJournal(evidence, { sourceRevisions: readBuildSourceRevisions() });
   const blob = new Blob([JSON.stringify(journal, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
