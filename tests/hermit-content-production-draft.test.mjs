@@ -61,9 +61,13 @@ test("production-to-draft handoff preserves a host-supplied StoryBuilder referen
 });
 
 test("production-to-draft handoff rejects journals without evidence-linked narration", () => {
-  const journal = productionJournal();
+  const source = productionJournal();
+  const journal = createHermitContentProductionJournal({
+    plan: source.plan,
+    events: [source.events[0]]
+  });
   assert.throws(() => createHermitCreatorDraftFromProduction({
-    journal: { ...journal, events: [journal.events[0]], lastSequence: 1 },
+    journal,
     draftId: "draft-no-commentary"
   }), /commentary event/);
 });
