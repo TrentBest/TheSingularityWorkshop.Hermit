@@ -29,7 +29,10 @@ function eventEvidence(event) {
       ...(event.evidence.sourceRevisions ? [
         "sources=Hermit@" + event.evidence.sourceRevisions.hermit +
           "; Gestures@" + event.evidence.sourceRevisions.gestures +
-          "; NeuralNetworks@" + event.evidence.sourceRevisions.neuralNetworks
+          "; NeuralNetworks@" + event.evidence.sourceRevisions.neuralNetworks +
+          "; Visualize@" + event.evidence.sourceRevisions.visualize +
+          "; FSM_API@" + event.evidence.sourceRevisions.fsmApi +
+          "; MicroBundleDomain@" + event.evidence.sourceRevisions.microBundleDomain
       ] : [])
     ].join("; ");
   }
