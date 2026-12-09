@@ -39,7 +39,16 @@ The consumer-facing plan needs to expose enough information for Hermit to coordi
 
 These are requirements for the StoryBuilder coordination conversation, not a claim that a new StoryBuilder DTO already exists. Until the owner confirms the canonical contract, Hermit may use an explicitly local, non-canonical production outline, clearly labelled as such.
 
-**Current consumer audit (2026-12-09):** the accessible `StoryBuilder.Core` source exposes `StoryProject` schema v1 with project identity, title, premise, manuscript, passage anchors, and timeline events, plus local save/reopen. It does not currently expose a versioned episode/scene/beat plan DTO or a stable story-plan revision contract. Hermit therefore must not reinterpret a manuscript or timeline as a canonical production plan. Until StoryBuilder defines the composition path, the existing project can be cited as source context, while production segments remain explicitly local and non-canonical.
+**Current consumer audit (2026-12-09; StoryBuilder `development` source `c39a15dc6d818e3f5ce20f188012487f9538908e`):** StoryBuilder now exposes concrete canonical building blocks that were absent from the earlier Core snapshot:
+
+- `SceneRecord` / `SceneBeat` provide stable GUID identities, ordered beats, capture fields, canon status, and event provenance.
+- `ManuscriptEdition` / `ManuscriptSection` provide manuscript/section identities, explicit reading order, section kind/body, and links to scene/event IDs.
+- `NarrationDraftRequest` / `NarrationSourceBeat` plus `NarrationDraftRequestBuilder` provide a provider-neutral snapshot of explicitly selected beats. The builder can attach observer-safe knowledge projection; `NarrationDraftProposalValidator` constrains proposed text and event claims to the supplied beat/event provenance.
+- `CompositionPackageManifest` v2 carries workspace/package IDs, `ContentRevision`, content SHA-256, configuration SHA-256, and resolved bundle requirements.
+
+These records are a credible foundation for a narrow read-only Hermit consumer; they are not, by themselves, a unified episode/production plan. I have not confirmed that `CompositionPackageManifest.ContentRevision` is the immutable revision contract for arbitrary workspace scene/manuscript records, nor identified an authoritative retrieval/export path that binds the selected records to that manifest. The current StoryBuilder Core still does not expose one canonical episode-plan DTO combining ordered scenes/beats, manuscript placement, production cues, and acceptance criteria.
+
+The coordination request now asks StoryBuilder to confirm the composition/retrieval path, the scope of the manifest revision/digest, and ownership of production cues/acceptance criteria. Until those semantics are confirmed, Hermit must not infer canonicality from a repository commit SHA, a mutable workspace object, or a local outline. It may use the existing records only as explicitly source-referenced context; production segments remain local and non-canonical.
 
 ## Neural-network boundary
 
@@ -109,7 +118,7 @@ The commentary timeline may be rendered as voiceover, captions, a podcast track,
 ## First demonstrator
 
 The first episode should be a short tutorial/podcast about one real Workshop building block:
-1. StoryBuilder provides the episode plan or confirms which existing Stage/manuscript contracts compose it.
+1. StoryBuilder provides a revision-pinned composition of its existing manuscript sections and scene/beat records, or confirms the canonical plan and retrieval contract that composes them.
 2. Hermit seeds a small, documented neural graph with explicit inputs.
 3. NeuralNetworks returns the actual inference result and trace.
 4. Hermit selects one meaningful output as the focus and explains why.
@@ -138,7 +147,7 @@ Already implemented:
 
 Not implemented:
 - live provider connection for Hermit's creative session;
-- StoryBuilder episode-plan adapter or confirmed plan DTO;
+- StoryBuilder read-only composition adapter with confirmed workspace-record revision semantics and retrieval/export contract (existing scene/beat/manuscript records are available, but no unified episode-plan contract is confirmed);
 - live Hermit-to-NeuralNetworks adapter;
 - model-directed building actions in the creative session;
 - authoring capability catalog for audio/video/image composition;
