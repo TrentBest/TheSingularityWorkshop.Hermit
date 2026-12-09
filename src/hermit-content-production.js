@@ -177,6 +177,20 @@ export function createHermitContentProductionEvent({
     for (const field of ["modelId", "modelRevision"]) text(clonedEvidence[field], "Inference " + field, 160);
     for (const field of ["inputDigest", "outputDigest", "traceDigest"]) digest(clonedEvidence[field], "Inference " + field);
     if (clonedEvidence.executionKind !== "inference") throw new TypeError("This event contract records inference, not unverified training claims.");
+    if (clonedEvidence.sourceRevisions !== undefined) {
+      record(clonedEvidence.sourceRevisions, "Inference source revisions");
+      const revisions = clonedEvidence.sourceRevisions;
+      const revisionKeys = ["hermit", "gestures", "neuralNetworks"];
+      if (Object.keys(revisions).length !== revisionKeys.length ||
+          revisionKeys.some(key => !Object.hasOwn(revisions, key))) {
+        throw new TypeError("Inference source revisions must identify Hermit, Gestures, and NeuralNetworks exactly.");
+      }
+      for (const key of revisionKeys) {
+        if (typeof revisions[key] !== "string" || !/^[a-f0-9]{40}$/.test(revisions[key])) {
+          throw new TypeError("Inference source revisions must be full lowercase Git commit SHAs.");
+        }
+      }
+    }
   }
   if (safeKind === "focus-selected" && event.evidenceEventIds.length === 0) throw new TypeError("Focus selection must cite the evidence that informed it.");
   if (safeKind === "tool-invocation") {
