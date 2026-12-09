@@ -25,7 +25,12 @@ function eventEvidence(event) {
       "execution=" + event.evidence.executionKind,
       "input=" + event.evidence.inputDigest,
       "output=" + event.evidence.outputDigest,
-      "trace=" + event.evidence.traceDigest
+      "trace=" + event.evidence.traceDigest,
+      ...(event.evidence.sourceRevisions ? [
+        "sources=Hermit@" + event.evidence.sourceRevisions.hermit +
+          "; Gestures@" + event.evidence.sourceRevisions.gestures +
+          "; NeuralNetworks@" + event.evidence.sourceRevisions.neuralNetworks
+      ] : [])
     ].join("; ");
   }
   if (event.kind === "tool-invocation" || event.kind === "tool-result") {
