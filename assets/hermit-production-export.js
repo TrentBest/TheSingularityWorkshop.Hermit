@@ -99,10 +99,10 @@ function timestamp(value, label) {
 function validateDiagram(value) {
   dataRecord(value, "Visualize SVG artifact");
   const svg = text(value.svg, "SVG artifact", 262_144);
-  if (!/<svg\\b/i.test(svg) || !/<polygon\\b/i.test(svg) || !/data-entity-id=/.test(svg)) {
+  if (!/<svg\b/i.test(svg) || !/<polygon\b/i.test(svg) || !/data-entity-id=/.test(svg)) {
     throw new TypeError("Visualize SVG must contain an SVG root, semantic polygons, and entity identities.");
   }
-  if (/<script\\b|<foreignObject\\b|\\son[a-z0-9_-]+\\s*=|javascript:/i.test(svg)) {
+  if (/<script\b|<foreignObject\b|\son[a-z0-9_-]+\s*=|javascript:/i.test(svg)) {
     throw new TypeError("Visualize SVG contains active or unsupported markup.");
   }
   const backend = text(value.backend, "SVG backend", 120);
