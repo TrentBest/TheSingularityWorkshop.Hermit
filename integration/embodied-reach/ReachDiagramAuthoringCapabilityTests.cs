@@ -1,3 +1,5 @@
+using Xunit;
+
 using Hermit.EmbodiedReach;
 
 namespace Hermit.EmbodiedReach.Tests;
