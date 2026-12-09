@@ -72,10 +72,11 @@ The browser-hosted embodied-reach lab now has an explicit, user-initiated export
 
 1. `ReachAdapter.Step` evaluates the pinned NeuralNetworks CPU reference graph against the measured Gestures joint-error input.
 2. The adapter returns the actual raw evaluator output and bounded proposal alongside Gestures-accepted targets, achieved joint state, end-effector position, trace records, model revision, and diagnostic timings.
-3. `assets/hermit-production-export.js` validates that record, computes Web Crypto SHA-256 digests for the exact input vector, raw output vector, and trace snapshot, and creates a validated three-event journal: inference result, focus selection, and evidence-linked commentary.
-4. The plan is explicitly `local-outline`, has zero tool-call budget, and makes no StoryBuilder canon claim. The user downloads the JSON and imports it through Creator Workbench section 04, where the existing production-draft adapter revalidates it and creates an unpublished text-only revision.
+3. The host-registered `ReachDiagramAuthoringCapability` passes the measured desired, Gestures-accepted, and achieved poses to Visualize's real `SvgVisualizerBackend`. Visualize returns a semantic SVG artifact with stable entity identities; the browser host presents it in an isolated image preview and exposes a separate SVG download.
+4. `assets/hermit-production-export.js` validates the actual step and SVG metadata/markup, computes SHA-256 digests for inference input/output/trace, the Visualize input tuple, and the exact SVG bytes, then creates a six-event journal: inference result, focus selection, tool invocation, tool result, structural verification, and evidence-linked commentary. The only tool capability is `visualize.svg.render`; the plan's tool-call budget is one.
+5. The plan remains explicitly `local-outline` and makes no StoryBuilder canon claim. The user downloads the journal JSON and imports it through Creator Workbench section 04; the SVG is a separate artifact download. The existing production-draft adapter revalidates the journal and creates an unpublished, text-only revision with creator and rights review pending.
 
-This is a real NeuralNetworks → Gestures → Hermit journal → creator-draft evidence handoff, but it is **file-mediated**, not a live JavaScript-shell capability bridge. The journal validates and preserves full Hermit/Gestures/NeuralNetworks source SHAs, and the creator draft carries those pins into its event ledger. It records one kinematic reference step; it does not train a model, execute a physical action, create a media artifact, or publish. The exact inference, proposal, accepted target, and achieved state remain distinct. The automated tests verify digest binding, source-pin validation/preservation, and fail-closed handling of stale step pairs, missing traces, malformed values, and unavailable Web Crypto.
+This is a real NeuralNetworks → Gestures → Visualize → Hermit journal → creator-draft evidence handoff, but it is **file-mediated**, not a live JavaScript-shell capability bridge. The journal validates and preserves full Hermit, Gestures, NeuralNetworks, Visualize, FSM_API, and MicroBundleDomain source SHAs. The tool result records the Visualize source revision and content digest. The structural verification checks the generated SVG's semantic identities and rejects active markup; it is not an independent human visual review or rights clearance. The browser host preview is distinct from the Visualize backend's `wasPresented: false` result. The demonstration does not train a model, execute a physical action, invoke Physics, claim GPU execution, generate audio/video, or publish. The exact inference, proposal, accepted target, achieved state, and SVG artifact remain distinct.
 
 ## Creator tooling and artifact evidence
 
@@ -98,7 +99,7 @@ Capture is separate from generation. Screen, microphone or device capture must b
 
 Visualize already exposes a deterministic CPU-side SVG artifact path: `SvgVisualizerBackend.BuildSvg(VisualizerFrame, IVisualizerResourceProvider, CancellationToken)` returns SVG text from an actual Visualize frame and its logical resources. The `Visualizer` facade validates referenced geometry, material, and instance resources before submission; the static SVG backend reports `wasPresented: false`. This is a real artifact-generation capability, not GPU rendering, live display, or audio/video authoring.
 
-It is a candidate for the first technical-tutorial diagram, not yet a Hermit capability. Hermit's host must register a narrow adapter that supplies a validated frame/resource set and returns a content-addressed artifact reference with the Visualize source revision, backend identity/version, input references, output digest, and validation result. Do not add a direct Visualize dependency to Hermit's core or claim the host adapter exists until it is implemented and tested.
+Hermit now has a narrow, tested consumer adapter in `integration/embodied-reach/ReachDiagramAuthoringCapability.cs`, registered by the isolated .NET WebAssembly host. It builds a validated Visualize frame/resource catalog for the measured reach step and calls `SvgVisualizerBackend.BuildSvg`; the returned SVG is pinned to the exact Visualize source revision and journaled as the result of the host capability `visualize.svg.render`. The Pages build also pins the Visualize repository's FSM_API and MicroBundleDomain source inputs. This is a working CPU/static SVG authoring path—not a generic Visualize tool catalog, GPU execution, backend presentation, audio/video authoring, or a direct dependency from Hermit's core.
 
 ## Narration is evidence-linked
 
@@ -156,14 +157,14 @@ Already implemented:
 - immutable content-production plan/event/journal records with evidence-linked focus, tool result, verification and commentary semantics;
 - deterministic journal enforcement for per-segment capability allowlists, total tool-call and duration budgets, chronological event ordering, and truthful verification outcomes;
 - deterministic browser playground with registered inspect/move fixture capabilities and host approval boundary;
-- A browser-hosted .NET WebAssembly consumer that runs the pinned NeuralNetworks CPU reference evaluator through Gestures and exports actual input/output/trace plus accepted/achieved kinematic evidence into a local non-canonical production journal.
+- A browser-hosted .NET WebAssembly consumer that runs the pinned NeuralNetworks CPU reference evaluator through Gestures, invokes the host-registered Visualize static-SVG authoring capability, and exports actual input/output/trace, accepted/achieved kinematics, SVG artifact digest, and all six source revisions into a local non-canonical production journal.
 
 Not implemented:
 - live provider connection for Hermit's creative session;
 - StoryBuilder read-only composition adapter with confirmed workspace-record revision semantics and retrieval/export contract (existing scene/beat/manuscript records are available, but no unified episode-plan contract is confirmed);
 - live JavaScript-shell capability bridge or general model-injected production adapter (the current browser lab uses an explicit file-mediated evidence export);
 - model-directed building actions in the creative session;
-- authoring capability catalog for audio/video/image composition;
+- a general authoring capability catalog for audio/video/image composition beyond the narrow Visualize SVG diagram capability;
 - synchronized production commentary/media timeline;
 - explicit capture integration;
 - durable creative project storage or CreatorNetwork publication handoff.
