@@ -129,7 +129,7 @@ test("projects one actual reach step and Visualize artifact into a validated pro
   assert.match(draft.body, new RegExp(sourceRevisions.fsmApi));
   assert.match(draft.body, new RegExp(sourceRevisions.microBundleDomain));
   assert.match(draft.body, /visualize.svg.render/);
-  assert.match(draft.body, /image\\/svg\\+xml/);
+  assert.match(draft.body, /image\/svg\+xml/);
   assert.match(draft.body, /not a trained policy or physical simulation/);
   assert.match(draft.body, /text-only creator draft/);
 });
