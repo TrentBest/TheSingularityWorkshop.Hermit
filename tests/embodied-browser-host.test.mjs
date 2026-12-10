@@ -31,5 +31,5 @@ test("browser lab labels its evidence as kinematic and does not claim Physics in
   const docs = read("docs/EMBODIED_BROWSER_HOST.md");
   assert.match(page, /Kinematic evidence/);
   assert.match(page, /Physics is not invoked here/);
-  assert.match(docs, /does not yet receive messages from the existing JavaScript Hermit shell/);
+  assert.match(docs, /live JavaScript-shell bridge remains open/);
 });
