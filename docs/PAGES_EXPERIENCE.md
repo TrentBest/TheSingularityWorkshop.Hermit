@@ -105,7 +105,7 @@ The companion presentation has explicit idle, listening, thinking, speaking, wor
 
 ## Primary experience architecture
 
-The current site is still a scrolling document with a detached character panel. The target is a full-viewport inhabited environment: the scene is the home surface, Hermit remains anchored in it, and conversation/tools/documentation appear as contextual surfaces without displacing the encounter. The design decision, phased implementation, ownership boundaries, and acceptance criteria are recorded in [Hermit as an inhabited environment](HERMIT_EXPERIENCE_ARCHITECTURE.md). This is a target architecture, not a claim that the 3D scene, live model, Physics, or Gestures integrations are already implemented.
+The Pages entry is a theatrical threshold, while [the inhabited Workshop passage](../experience.html) is a separate full-viewport browser environment. That passage already keeps the scene as its home surface, anchors Hermit's illustrated presence in the room, and places conversation and environment controls around the encounter without requiring page scrolling. It is an intentional 2D/2.5D browser host—not a 3D world, physics simulation, live model session, or production body. The architecture, ownership boundaries, remaining phases, and acceptance criteria are recorded in [Hermit as an inhabited environment](HERMIT_EXPERIENCE_ARCHITECTURE.md).
 
 ## Shared Workshop universe
 
@@ -134,7 +134,7 @@ The StoryBuilder ecosystem vision is explicitly aspirational where implementatio
 
 This is a navigation and responsibility map, not a claim that the full StoryBuilder → Hermit → domain execution loop is already connected. The Pages fixture remains scripted/local; live model invocation, production durable memory, and the authenticated FSM_Execution handoff are separate implementation gates.
 
-**Coordination:** [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) · [Hermit #6 — HeadlessAi adoption and intent boundary](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/6) · [HeadlessAi integration contract](HEADLESSAI_INTEGRATION.md).
+**Coordination:** [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) · [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26) · [StoryBuilder #32 — canonical scene/beat contract](https://github.com/TrentBest/StoryBuilder/issues/32) · [Hermit #6 — HeadlessAi adoption and intent boundary](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/6) · [HeadlessAi integration contract](HEADLESSAI_INTEGRATION.md).
 
 ## Visitor passage and StoryBuilder coordination — 2026-12-09
 
