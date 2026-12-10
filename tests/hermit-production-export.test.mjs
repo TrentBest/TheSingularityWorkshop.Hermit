@@ -80,7 +80,7 @@ test("projects one actual reach step and Visualize artifact into a validated pro
   assert.equal(journal.recordType, "hermit.content-production-journal/1");
   assert.equal(journal.plan.narrativeAuthority, "local-outline");
   assert.equal(journal.plan.storyPlanRef, null);
-  assert.equal(journal.plan.budgets.maxToolCalls, 0);
+  assert.equal(journal.plan.budgets.maxToolCalls, 1);
   assert.equal(journal.events.length, 6);
   assert.deepEqual(journal.events.map(item => item.kind), [
     "inference-result", "focus-selected", "tool-invocation", "tool-result", "verification", "commentary"
@@ -182,7 +182,7 @@ test("rejects active or mismatched Visualize SVG artifacts before journal creati
   }), /CPU static SVG backend/);
 
   const futureDiagram = diagram();
-  futureDiagram.startedAtUtc = "2026-12-09T07:15:00.000Z";
+  futureDiagram.startedAtUtc = "2026-12-09T07:14:59.999Z";
   futureDiagram.completedAtUtc = "2026-12-09T07:15:00.002Z";
   await assert.rejects(() => createReachProductionJournal(evidence(), futureDiagram, {
     cryptoProvider: webcrypto,
