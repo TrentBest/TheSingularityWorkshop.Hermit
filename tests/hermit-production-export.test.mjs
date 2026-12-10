@@ -15,7 +15,6 @@ const evidence = () => ({
   episodeId: "browser-reach",
   occurredAtUtc: "2026-12-09T07:15:00.000Z",
   seed: 42,
-  occurredAtUtc: "2026-12-09T07:15:00.000Z",
   inputStepIndex: 0,
   targetShoulderAngleRadians: 0.8,
   targetElbowAngleRadians: -0.4,
@@ -59,17 +58,6 @@ const diagram = () => ({
   completedAtUtc: "2026-12-09T07:15:00.015Z"
 });
 
-const diagram = () => ({
-  svg: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><polygon data-entity-id="101" points="0,0 10,0 10,10"/></svg>',
-  backend: "Visualize.SvgVisualizerBackend",
-  execution: "CPU/static SVG",
-  gpuExecution: false,
-  wasPresented: false,
-  drawCommandCount: 3,
-  startedAtUtc: "2026-12-09T07:15:00.001Z",
-  completedAtUtc: "2026-12-09T07:15:00.002Z"
-});
-
 async function sha256Text(value) {
   const digest = await webcrypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return "sha-256:" + Array.from(new Uint8Array(digest), byte =>
@@ -78,13 +66,6 @@ async function sha256Text(value) {
 
 async function sha256(value) {
   const bytes = new TextEncoder().encode(JSON.stringify(value));
-  const digest = await webcrypto.subtle.digest("SHA-256", bytes);
-  return "sha-256:" + Array.from(new Uint8Array(digest), byte =>
-    byte.toString(16).padStart(2, "0")).join("");
-}
-
-async function sha256Text(value) {
-  const bytes = new TextEncoder().encode(value);
   const digest = await webcrypto.subtle.digest("SHA-256", bytes);
   return "sha-256:" + Array.from(new Uint8Array(digest), byte =>
     byte.toString(16).padStart(2, "0")).join("");
