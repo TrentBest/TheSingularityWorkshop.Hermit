@@ -129,7 +129,8 @@ public static class ReachAdapter
             validationTicks,
             inferenceTicks,
             commandTicks,
-            advanceTicks);
+            advanceTicks,
+            DateTimeOffset.UtcNow);
     }
 }
 
