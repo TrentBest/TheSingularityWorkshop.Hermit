@@ -115,7 +115,7 @@ test("inference evidence optionally validates an exact source-revision set", () 
     evidence: {
       modelId: "m", modelRevision: "1", inputDigest: digest,
       outputDigest: digest, traceDigest: digest, executionKind: "inference",
-      sourceRevisions: { hermit: "a".repeat(40), gestures: "b".repeat(40), neuralNetworks: "c".repeat(40), visualize: "d".repeat(40), fsmApi: "e".repeat(40), microBundleDomain: "f".repeat(40) }
+      sourceRevisions: { hermit: "a".repeat(40), gestures: "b".repeat(40), neuralNetworks: "c".repeat(40), visualize: "d".repeat(40), fsmApi: "e".repeat(40), microBundleDomain: "f".repeat(40), unexpected: "0".repeat(40) }
     }
   })), /identify Hermit, Gestures, NeuralNetworks, Visualize, FSM_API, and MicroBundleDomain exactly/);
   assert.throws(() => createHermitContentProductionEvent(event({
