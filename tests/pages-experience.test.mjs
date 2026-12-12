@@ -444,6 +444,8 @@ test("the public Pages entry begins with a first-person encounter rather than a 
   assert.match(firstPersonPage, /Press <span class="key">E<\/span> to sit down with Hermit/);
   assert.match(firstPersonPage, /from "\.\/src\/checkers-game\.js"/);
   assert.match(firstPersonPage, /chooseHermitCheckersMove/);
+  assert.match(firstPersonPage, /revision!==gameRevision/);
+  assert.match(firstPersonPage, /gameRevision\+\+/);
   assert.match(firstPersonPage, /id="dialogue"/);
   assert.match(firstPersonPage, /deterministic checkers opponent—not a live language model/);
   assert.match(pagesWorkflow, /cp first-person\.html _site\/first-person\.html/);
