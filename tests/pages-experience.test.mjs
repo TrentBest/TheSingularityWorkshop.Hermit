@@ -463,5 +463,5 @@ test("the first-person scene module parses before browser execution", () => {
 });
 
 test("the browser-hosted .NET 10 consumer pins the patched validation package line", () => {
-  assert.match(browserProject, /Microsoft\\.AspNetCore\\.Components\\.WebAssembly" Version="10\\.0\\.16"/);
+  assert.match(browserProject, /Microsoft\.AspNetCore\.Components\.WebAssembly" Version="10\.0\.16"/);
 });
