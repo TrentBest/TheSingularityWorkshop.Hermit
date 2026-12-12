@@ -171,6 +171,10 @@ jobs:
           grep -F 'id="enter"' _site/first-person.html
           grep -F 'id="board"' _site/first-person.html
           grep -F 'requestPointerLock' _site/first-person.html
+          grep -F 'type:"window"' _site/first-person.html
+          grep -F 'type:"shelf"' _site/first-person.html
+          grep -F 'type:"plant"' _site/first-person.html
+          grep -F 'type:"lantern"' _site/first-person.html
           grep -F '<script type="module" src="./assets/hermit-stage.js"></script>' _site/stage.html
           grep -F '<script type="module" src="./assets/hermit-checkers.js"></script>' _site/checkers.html
           grep -F '<script type="module" src="./assets/hermit-chess.js"></script>' _site/chess.html
