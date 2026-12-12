@@ -167,7 +167,7 @@ jobs:
           test -s _site/schemas/portable-bot-intent.schema.json
           test -s _site/docs/SURPS_ROLE_CONTEXT.md
           grep -F 'url=./first-person.html' _site/index.html
-          grep -F 'src="./src/checkers-game.js"' _site/first-person.html
+          grep -F 'from "./src/checkers-game.js"' _site/first-person.html
           grep -F 'id="enter"' _site/first-person.html
           grep -F 'id="board"' _site/first-person.html
           grep -F 'requestPointerLock' _site/first-person.html
