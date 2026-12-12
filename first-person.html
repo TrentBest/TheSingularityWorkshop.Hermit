@@ -22,7 +22,7 @@
 import {createInitialCheckersState,getLegalCheckersMoves,applyCheckersMove,getCheckersWinner,chooseHermitCheckersMove} from "./src/checkers-game.js";
 const $=id=>document.getElementById(id),canvas=$("view"),ctx=canvas.getContext("2d",{alpha:false});
 const map=["################","#..............#","#..............#","#..##..........#","#..............#","#..............#","#..............#","#..............#","#..............#","#..............#","#..............#","#..........##..#","#..............#","#..............#","#..............#","################"];
-const player={x:7.5,y:13.2,a:-Math.PI/2},keys=new Set(),sprites=[{x:7.5,y:7.7,type:"table"},{x:8.9,y:6.55,type:"hermit"}];
+const player={x:7.5,y:13.2,a:-Math.PI/2},keys=new Set(),sprites=[{x:7.5,y:7.7,type:"table"},{x:8.9,y:6.55,type:"hermit"},{x:3.3,y:6.3,type:"window"},{x:11.8,y:6.2,type:"shelf"},{x:3.5,y:9.5,type:"plant"},{x:11.6,y:9.6,type:"lantern"}];
 let active=false,seated=false,selected=null,state=createInitialCheckersState(),thinking=false,history=[],last=0,depth=3,gameRevision=0;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
@@ -30,16 +30,65 @@ addEventListener("resize",resize);resize();
 function wall(x,y){return map[Math.floor(y)]?.[Math.floor(x)]!=="."}
 function move(dx,dy){const nx=player.x+dx,ny=player.y+dy;if(!wall(nx,player.y))player.x=nx;if(!wall(player.x,ny))player.y=ny}
 function drawWorld(){
- const w=innerWidth,h=innerHeight,horizon=h*.49;ctx.fillStyle="#172a31";ctx.fillRect(0,0,w,horizon);const glow=ctx.createRadialGradient(w*.5,horizon*.2,10,w*.5,horizon,Math.max(w,h)*.7);glow.addColorStop(0,"#667e70");glow.addColorStop(.55,"#304c49");glow.addColorStop(1,"#172b31");ctx.fillStyle=glow;ctx.fillRect(0,0,w,horizon);
- const floor=ctx.createLinearGradient(0,horizon,0,h);floor.addColorStop(0,"#45544a");floor.addColorStop(1,"#101b1d");ctx.fillStyle=floor;ctx.fillRect(0,horizon,w,h-horizon);
- const fov=Math.PI/3,dirX=Math.cos(player.a),dirY=Math.sin(player.a),planeX=-dirY*Math.tan(fov/2),planeY=dirX*Math.tan(fov/2),zbuffer=new Float32Array(Math.ceil(w));
- for(let x=0;x<w;x+=2){const cameraX=2*x/w-1,rayX=dirX+planeX*cameraX,rayY=dirY+planeY*cameraX;let mx=Math.floor(player.x),my=Math.floor(player.y),ddx=Math.abs(1/(rayX||.00001)),ddy=Math.abs(1/(rayY||.00001)),sx=rayX<0?-1:1,sy=rayY<0?-1:1,sdx=(rayX<0?player.x-mx:mx+1-player.x)*ddx,sdy=(rayY<0?player.y-my:my+1-player.y)*ddy,side=0,steps=0;while(steps++<40){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0}else{sdy+=ddy;my+=sy;side=1}if(wall(mx+.01,my+.01))break}let dist=side===0?sdx-ddx:sdy-ddy;dist=Math.max(.08,dist);zbuffer[x]=dist;const line=Math.min(h*1.7,h/dist),top=horizon-line/2;const shade=clamp(1-dist/13,.13,.9)*(side?.78:1),tone=Math.floor(65*shade);ctx.fillStyle="rgb("+Math.floor(tone*.72)+","+Math.floor(tone*1.12)+","+Math.floor(tone*.94)+")";ctx.fillRect(x,top,2,line);ctx.fillStyle="rgba(225,203,155,"+(shade*.12)+")";ctx.fillRect(x,top,2,2); }
- // Perspective floor seams create a grounded sense of scale.
- ctx.strokeStyle="#d7c89b18";ctx.lineWidth=1;for(let i=1;i<12;i++){const y=horizon+(h-horizon)*i/12;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
- // Billboards: the table is between the visitor and Hermit.
+ const w=innerWidth,h=innerHeight,horizon=h*.49,now=performance.now();
+ const ceiling=ctx.createLinearGradient(0,0,0,horizon);ceiling.addColorStop(0,"#0d1920");ceiling.addColorStop(.72,"#263c3b");ceiling.addColorStop(1,"#52624e");ctx.fillStyle=ceiling;ctx.fillRect(0,0,w,horizon);
+ const glow=ctx.createRadialGradient(w*.5,horizon*.12,8,w*.5,horizon*.35,Math.max(w,h)*.7);glow.addColorStop(0,"#c6a87955");glow.addColorStop(.35,"#8fa88b22");glow.addColorStop(1,"#172b3100");ctx.fillStyle=glow;ctx.fillRect(0,0,w,horizon);
+ const floor=ctx.createLinearGradient(0,horizon,0,h);floor.addColorStop(0,"#75674d");floor.addColorStop(.18,"#4d493b");floor.addColorStop(1,"#10191b");ctx.fillStyle=floor;ctx.fillRect(0,horizon,w,h-horizon);
+ const fov=Math.PI/3,dirX=Math.cos(player.a),dirY=Math.sin(player.a),planeX=-dirY*Math.tan(fov/2),planeY=dirX*Math.tan(fov/2),zbuffer=new Float32Array(Math.ceil(w/2)+1);
+ for(let x=0;x<w;x+=2){
+  const cameraX=2*x/w-1,rayX=dirX+planeX*cameraX,rayY=dirY+planeY*cameraX;
+  let mx=Math.floor(player.x),my=Math.floor(player.y),ddx=Math.abs(1/(rayX||.00001)),ddy=Math.abs(1/(rayY||.00001)),sx=rayX<0?-1:1,sy=rayY<0?-1:1,sdx=(rayX<0?player.x-mx:mx+1-player.x)*ddx,sdy=(rayY<0?player.y-my:my+1-player.y)*ddy,side=0,steps=0;
+  while(steps++<40){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0}else{sdy+=ddy;my+=sy;side=1}if(wall(mx+.01,my+.01))break}
+  let dist=side===0?sdx-ddx:sdy-ddy;dist=Math.max(.08,dist);zbuffer[Math.floor(x/2)]=dist;
+  const line=Math.min(h*1.7,h/dist),top=horizon-line/2,hit=side===0?player.y+dist*rayY:player.x+dist*rayX,grain=hit-Math.floor(hit),panel=Math.floor(grain*10),shade=clamp(1-dist/15,.12,.95)*(side?.72:1),warm=panel===0||panel===9?1.12:.92;
+  const red=Math.floor(74*shade*warm),green=Math.floor(91*shade*warm),blue=Math.floor(76*shade);
+  ctx.fillStyle="rgb("+red+","+green+","+blue+")";ctx.fillRect(x,top,2,line);
+  if(panel===0||panel===9){ctx.fillStyle="rgba(225,190,132,"+(shade*.18)+")";ctx.fillRect(x,top,2,line)}
+  ctx.fillStyle="rgba(238,214,169,"+(shade*.16)+")";ctx.fillRect(x,top+line*.12,2,Math.max(1,line*.012));ctx.fillRect(x,top+line*.88,2,Math.max(1,line*.012));
+ }
+ // Warm plank seams converge toward the room's vanishing point.
+ ctx.strokeStyle="#e0c99b22";ctx.lineWidth=1;
+ for(let i=1;i<13;i++){const y=horizon+(h-horizon)*i/13;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ for(let i=-8;i<=8;i++){ctx.beginPath();ctx.moveTo(w*.5+i*2,horizon);ctx.lineTo(w*.5+i*w*.105,h);ctx.stroke()}
+ // A soft pool of light falls across the table end of the room.
+ const pool=ctx.createRadialGradient(w*.5,horizon+h*.24,4,w*.5,horizon+h*.24,w*.48);pool.addColorStop(0,"#efc17b20");pool.addColorStop(1,"#efc17b00");ctx.fillStyle=pool;ctx.fillRect(0,horizon,w,h-horizon);
  const ordered=[...sprites].map(s=>({...s,d:(s.x-player.x)**2+(s.y-player.y)**2})).sort((a,b)=>b.d-a.d);
- for(const s of ordered){const dx=s.x-player.x,dy=s.y-player.y,inv=1/(planeX*dirY-dirX*planeY),tx=inv*(dirY*dx-dirX*dy),ty=inv*(-planeY*dx+planeX*dy);if(ty<=.2)continue;const sx=w/2*(1+tx/ty),size=Math.min(h*1.3,h/ty*(s.type==="table"?.68:.8)),base=horizon+size*.53;if(s.type==="table"){const tw=size*1.6,th=size*.42;ctx.fillStyle="#090f10aa";ctx.beginPath();ctx.ellipse(sx,base+th*.7,tw*.55,th*.35,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#4d3425";ctx.fillRect(sx-tw*.43,base-th*.1,tw*.12,th*1.2);ctx.fillRect(sx+tw*.31,base-th*.1,tw*.12,th*1.2);ctx.fillStyle="#805b3d";ctx.beginPath();ctx.moveTo(sx-tw*.55,base-th*.2);ctx.lineTo(sx+tw*.55,base-th*.2);ctx.lineTo(sx+tw*.43,base+th*.18);ctx.lineTo(sx-tw*.43,base+th*.18);ctx.closePath();ctx.fill();ctx.strokeStyle="#c39a62";ctx.lineWidth=3;ctx.stroke();const bx=sx-tw*.29,by=base-th*.12,bw=tw*.58,bh=th*.23;ctx.fillStyle="#d8c49b";ctx.fillRect(bx,by,bw,bh);for(let r=0;r<8;r++)for(let c=0;c<8;c++){ctx.fillStyle=(r+c)%2?"#435c50":"#d8c49b";ctx.fillRect(bx+c*bw/8,by+r*bh/8,bw/8,bh/8)}}
- else{const r=size*.17;ctx.fillStyle="#091211";ctx.beginPath();ctx.ellipse(sx,base+size*.25,r*1.5,r*.35,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#8b5d3e";ctx.beginPath();ctx.ellipse(sx,base-size*.02,r*1.1,r*1.35,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#c99b64";ctx.lineWidth=Math.max(2,size*.025);ctx.stroke();ctx.fillStyle="#d8e7db";ctx.beginPath();ctx.arc(sx-r*.38,base-size*.14,r*.22,0,Math.PI*2);ctx.arc(sx+r*.38,base-size*.14,r*.22,0,Math.PI*2);ctx.fill();ctx.fillStyle="#172421";ctx.beginPath();ctx.arc(sx-r*.38,base-size*.14,r*.09,0,Math.PI*2);ctx.arc(sx+r*.38,base-size*.14,r*.09,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#e5c58d";ctx.lineWidth=Math.max(2,size*.025);ctx.beginPath();ctx.moveTo(sx,base-size*.25);ctx.lineTo(sx,base-size*.72);ctx.stroke();ctx.fillStyle="#8ce0c6";ctx.beginPath();ctx.arc(sx,base-size*.73,Math.max(3,size*.045),0,Math.PI*2);ctx.fill();ctx.fillStyle="#f1d5a5";ctx.font="bold "+Math.max(11,size*.09)+"px system-ui";ctx.textAlign="center";ctx.fillText("HERMIT",sx,base-size*.92)}
+ for(const s of ordered){
+  const dx=s.x-player.x,dy=s.y-player.y,inv=1/(planeX*dirY-dirX*planeY),tx=inv*(dirY*dx-dirX*dy),ty=inv*(-planeY*dx+planeX*dy);
+  if(ty<=.2)continue;const sx=w/2*(1+tx/ty),zi=clamp(Math.floor(sx/2),0,zbuffer.length-1);if(ty>zbuffer[zi]+.08)continue;
+  const size=Math.min(h*1.35,h/ty*(s.type==="table"? .72:s.type==="hermit"?.9:1.05)),base=horizon+size*.53;
+  if(s.type==="table"){
+   const tw=size*1.62,th=size*.46,topY=base-th*.16;
+   ctx.fillStyle="#050b0c99";ctx.beginPath();ctx.ellipse(sx,base+th*.75,tw*.58,th*.42,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#3e291e";ctx.fillRect(sx-tw*.43,topY,tw*.105,th*1.5);ctx.fillRect(sx+tw*.325,topY,tw*.105,th*1.5);
+   ctx.fillStyle="#8a6343";ctx.beginPath();ctx.moveTo(sx-tw*.58,topY-th*.18);ctx.lineTo(sx+tw*.58,topY-th*.18);ctx.lineTo(sx+tw*.47,topY+th*.28);ctx.lineTo(sx-tw*.47,topY+th*.28);ctx.closePath();ctx.fill();ctx.strokeStyle="#d0a36b";ctx.lineWidth=Math.max(1,size*.012);ctx.stroke();
+   const bx=sx-tw*.29,by=topY-th*.12,bw=tw*.58,bh=th*.28;ctx.fillStyle="#d8c49b";ctx.fillRect(bx,by,bw,bh);
+   for(let rr=0;rr<8;rr++)for(let cc=0;cc<8;cc++){ctx.fillStyle=(rr+cc)%2?"#405c50":"#d9c7a0";ctx.fillRect(bx+cc*bw/8,by+rr*bh/8,bw/8+.5,bh/8+.5)}
+   for(let rr=0;rr<3;rr++)for(let cc=0;cc<4;cc++){const px=bx+(cc*2+(rr%2?1:0)+.5)*bw/8,py=by+(rr+.5)*bh/8;ctx.fillStyle="#873c35";ctx.beginPath();ctx.arc(px,py,Math.max(1.5,size*.012),0,Math.PI*2);ctx.fill();const qx=bx+(cc*2+(rr%2?0:1)+.5)*bw/8,qy=by+(7-rr+.5)*bh/8;ctx.fillStyle="#283b37";ctx.beginPath();ctx.arc(qx,qy,Math.max(1.5,size*.012),0,Math.PI*2);ctx.fill()}
+  }else if(s.type==="hermit"){
+   const bob=Math.sin(now/520)*size*.012,r=size*.18,feet=base+size*.22+bob,headY=base-size*.48+bob;
+   // Chair and shell make the little host feel seated at the far side of the board.
+   ctx.fillStyle="#3b2a21";ctx.fillRect(sx-r*.95,base-size*.16,r*1.9,size*.42);ctx.fillRect(sx-r*.8,base+size*.12,r*.2,size*.25);ctx.fillRect(sx+r*.6,base+size*.12,r*.2,size*.25);
+   ctx.fillStyle="#a76c3f";ctx.beginPath();ctx.ellipse(sx+r*.48,base-size*.03,r*.9,r*1.03,-.25,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#e0b27a";ctx.lineWidth=Math.max(1,size*.018);ctx.stroke();
+   ctx.strokeStyle="#d89a5b";ctx.lineWidth=Math.max(2,size*.045);ctx.lineCap="round";
+   for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(sx+side*r*.5,base+size*.04+bob);ctx.lineTo(sx+side*r*1.25,base+size*.12+bob);ctx.stroke();ctx.beginPath();ctx.arc(sx+side*r*1.34,base+size*.13+bob,size*.045,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(sx+side*r*.35,feet);ctx.lineTo(sx+side*r*.72,feet+size*.12);ctx.stroke()}
+   ctx.fillStyle="#c77c4a";ctx.beginPath();ctx.ellipse(sx,base+size*.04+bob,r*.88,r*.7,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#f0bb79";ctx.lineWidth=Math.max(1,size*.015);ctx.stroke();
+   ctx.fillStyle="#d98f59";ctx.beginPath();ctx.ellipse(sx,headY,r*.92,r*.72,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#f4c48a";ctx.stroke();
+   ctx.fillStyle="#f8e7c9";ctx.beginPath();ctx.ellipse(sx-r*.38,headY-size*.04,r*.23,r*.3,0,0,Math.PI*2);ctx.ellipse(sx+r*.38,headY-size*.04,r*.23,r*.3,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#1d2925";ctx.beginPath();ctx.arc(sx-r*.37,headY-size*.04,r*.105,0,Math.PI*2);ctx.arc(sx+r*.37,headY-size*.04,r*.105,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle="#542f28";ctx.lineWidth=Math.max(1,size*.018);ctx.beginPath();ctx.arc(sx,headY+size*.12,r*.22,.15,Math.PI-.15);ctx.stroke();
+   ctx.strokeStyle="#e9b778";ctx.lineWidth=Math.max(1,size*.023);ctx.beginPath();ctx.moveTo(sx-r*.3,headY-r*.5);ctx.quadraticCurveTo(sx-r*.42,headY-size*.9,sx-r*.18,headY-size*.95);ctx.moveTo(sx+r*.3,headY-r*.5);ctx.quadraticCurveTo(sx+r*.42,headY-size*.9,sx+r*.18,headY-size*.95);ctx.stroke();
+   ctx.fillStyle="#8ce0c6";ctx.shadowColor="#8ce0c6";ctx.shadowBlur=size*.09;ctx.beginPath();ctx.arc(sx-r*.18,headY-size*.95,Math.max(2,size*.035),0,Math.PI*2);ctx.arc(sx+r*.18,headY-size*.95,Math.max(2,size*.035),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+   ctx.fillStyle="#f2d39d";ctx.font="800 "+Math.max(10,size*.085)+"px system-ui";ctx.textAlign="center";ctx.fillText("HERMIT",sx,headY-size*1.08);
+  }else if(s.type==="window"){
+   const ww=size*.92,hh=size*.72,wy=base-size*.75;ctx.fillStyle="#4c3c2d";ctx.fillRect(sx-ww*.58,wy-hh*.08,ww*1.16,hh*1.16);const glass=ctx.createLinearGradient(0,wy,0,wy+hh);glass.addColorStop(0,"#6b91a0");glass.addColorStop(.58,"#e6bd82");glass.addColorStop(1,"#526b54");ctx.fillStyle=glass;ctx.fillRect(sx-ww*.5,wy,ww,hh);ctx.fillStyle="#5d4a35";ctx.fillRect(sx-ww*.035,wy,ww*.07,hh);ctx.fillRect(sx-ww*.5,wy+hh*.52,ww,hh*.07);ctx.strokeStyle="#d8b47a";ctx.lineWidth=Math.max(1,size*.025);ctx.strokeRect(sx-ww*.58,wy-hh*.08,ww*1.16,hh*1.16);
+  }else if(s.type==="shelf"){
+   const sw=size*.8,sh=size*1.05,sy=base-sh*.92;ctx.fillStyle="#39281f";ctx.fillRect(sx-sw*.5,sy,sw,sh);ctx.fillStyle="#a2774d";for(let n=0;n<4;n++)ctx.fillRect(sx-sw*.5,sy+sh*(n+.8)/4,sw,sh*.055);const colors=["#a44d3f","#587a69","#d0a45f","#526b87","#b4774c"];for(let row=0;row<3;row++)for(let col=0;col<6;col++){const bh=sh*(.17+((row+col)%3)*.025),bw=sw*.105;ctx.fillStyle=colors[(row*3+col)%colors.length];ctx.fillRect(sx-sw*.43+col*sw*.145,sy+sh*(row+.8)/3-bh,bw,bh)}ctx.strokeStyle="#c69b69";ctx.lineWidth=Math.max(1,size*.018);ctx.strokeRect(sx-sw*.5,sy,sw,sh);
+  }else if(s.type==="plant"){
+   const r=size*.18,py=base-size*.2;ctx.fillStyle="#8a5a39";ctx.beginPath();ctx.moveTo(sx-r,py);ctx.lineTo(sx+r,py);ctx.lineTo(sx+r*.75,py+size*.23);ctx.lineTo(sx-r*.75,py+size*.23);ctx.closePath();ctx.fill();ctx.strokeStyle="#d4a36b";ctx.stroke();ctx.strokeStyle="#5d9868";ctx.lineWidth=Math.max(2,size*.035);for(let n=0;n<5;n++){ctx.beginPath();ctx.moveTo(sx,py);ctx.quadraticCurveTo(sx+(n-2)*r*.9,py-size*.5,sx+(n-2)*r*.72,py-size*(.42+(n%2)*.12));ctx.stroke();ctx.fillStyle="#6da875";ctx.beginPath();ctx.ellipse(sx+(n-2)*r*.72,py-size*(.42+(n%2)*.12),r*.3,r*.12,(n-2)*.25,0,Math.PI*2);ctx.fill()}
+  }else if(s.type==="lantern"){
+   const r=size*.19,ly=base-size*.35;ctx.fillStyle="#3a3327";ctx.fillRect(sx-r*.7,ly-size*.45,r*1.4,size*.55);ctx.fillStyle="#efc17b";ctx.shadowColor="#efc17b";ctx.shadowBlur=size*.18;ctx.beginPath();ctx.ellipse(sx,ly,r*.48,size*.22,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle="#6b4d31";ctx.fillRect(sx-r*.9,ly+size*.05,r*1.8,size*.12);ctx.strokeStyle="#d7ad71";ctx.lineWidth=Math.max(1,size*.02);ctx.strokeRect(sx-r*.7,ly-size*.45,r*1.4,size*.55);
+  }
  }
 }
 function render(){drawWorld();const near=Math.hypot(player.x-7.5,player.y-7.7)<2.7;const prompt=$("prompt");prompt.classList.toggle("visible",active&&near&&!seated);if(!seated){$("hud-title").textContent=near?"THE GAME TABLE":"FIND THE TABLE";$("hud-copy").textContent=near?"Hermit is waiting across the board. Press E to sit down.":"Walk through the Workshop toward the checkerboard table. Hermit is waiting ahead."} }
