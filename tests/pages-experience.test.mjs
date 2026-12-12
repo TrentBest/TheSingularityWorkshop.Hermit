@@ -432,8 +432,7 @@ test("the public stage links to the playable chess table", () => {
 
 
 test("the public Pages entry begins with a first-person encounter rather than a detached stage", () => {
-  const root = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(root, /url=\.\/first-person\.html/);
+  assert.match(rootPage, /url=\.\/first-person\.html/);
   assert.match(firstPersonPage, /Come meet Hermit/);
   assert.match(firstPersonPage, /Enter the Workshop/);
   assert.match(firstPersonPage, /id="view"/);
