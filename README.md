@@ -12,6 +12,10 @@ The goal is a portable assistant runtime that can inhabit a desktop application,
 
 > **The environment owns its authority. Hermit discovers and uses capabilities; it does not acquire permission merely because a model suggested an action.**
 
+## The public introduction: a world, not a webpage
+
+The primary Pages introduction is being rebuilt as a true 3D first-person encounter. The current 2.5D Workshop/checkers scene is an interaction prototype, not the final experience and not a 3D implementation. See the [mandatory 3D Pages brief](docs/HERMIT_3D_PAGES_BRIEF.md), [implementation issue #14](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/14), and [StoryBuilder's canonical narrative request #48](https://github.com/TrentBest/StoryBuilder/issues/48). No deployment is claimed for the new direction until its 3D acceptance gates pass.
+
 ## What Hermit owns
 
 - Task orchestration, planning and bounded reasoning.
