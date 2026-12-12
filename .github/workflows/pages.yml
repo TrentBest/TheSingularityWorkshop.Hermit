@@ -107,6 +107,8 @@ jobs:
         run: |
           mkdir -p _site/assets
           cp index.html _site/index.html
+          cp first-person.html _site/first-person.html
+          cp stage.html _site/stage.html
           cp guide.html _site/guide.html
           cp experience.html _site/experience.html
           cp checkers.html _site/checkers.html
@@ -120,6 +122,8 @@ jobs:
           cp -R schemas _site/schemas
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/first-person.html
+          test -s _site/stage.html
           test -s _site/guide.html
           test -s _site/experience.html
           test -s _site/checkers.html
@@ -162,7 +166,12 @@ jobs:
           test -s _site/assets/hermit-laboratory-host.js
           test -s _site/schemas/portable-bot-intent.schema.json
           test -s _site/docs/SURPS_ROLE_CONTEXT.md
-          grep -F '<script type="module" src="./assets/hermit-stage.js"></script>' _site/index.html
+          grep -F 'url=./first-person.html' _site/index.html
+          grep -F 'src="./src/checkers-game.js"' _site/first-person.html
+          grep -F 'id="enter"' _site/first-person.html
+          grep -F 'id="board"' _site/first-person.html
+          grep -F 'requestPointerLock' _site/first-person.html
+          grep -F '<script type="module" src="./assets/hermit-stage.js"></script>' _site/stage.html
           grep -F '<script type="module" src="./assets/hermit-checkers.js"></script>' _site/checkers.html
           grep -F '<script type="module" src="./assets/hermit-chess.js"></script>' _site/chess.html
           grep -F '<script type="module" src="./assets/hermit-laboratory-host.js"></script>' _site/experience.html
