@@ -458,7 +458,7 @@ test("the public Pages entry begins with a first-person encounter rather than a 
 test("the first-person scene module parses before browser execution", () => {
   const match = firstPersonPage.match(/<script type="module">([\s\S]*?)<\/script>/);
   assert.ok(match, "the first-person module script must exist");
-  const source = match[1].replace(/^import .*;\s*/, "");
+  const source = match[1].trimStart().replace(/^import .*;\s*/, "");
   assert.doesNotThrow(() => new Script(source), "the inline scene module must be valid JavaScript");
 });
 
