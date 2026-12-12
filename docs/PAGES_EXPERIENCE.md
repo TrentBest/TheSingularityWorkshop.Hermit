@@ -25,7 +25,7 @@ The separate inhabited Workshop, chess/checkers lessons, Creator Workbench, tech
 | `checkers.html` / `chess.html` | Independent rules-focused game lessons |
 | `.github/workflows/pages.yml` | Copies and verifies the FPS entry plus the preserved stage in the Pages artifact |
 
-The first-person encounter is a deliberately small vertical slice: the visitor moves through a bounded room, approaches the table, explicitly joins the game, makes legal moves, and receives Hermit's response. The rules module—not the presentation—decides which moves can be applied. The first version uses a canvas raycaster-style renderer and a diegetic DOM board overlay; it is a convincing browser presentation prototype, not evidence of the Workshop's future 3D renderer, Physics, host runtime, or live agent service.
+The first-person encounter is a deliberately small vertical slice: the visitor moves through a bounded room, approaches the table, explicitly joins the game, makes legal moves, and receives Hermit's response. The room now includes textured wall panels, perspective floor planks, a warm pool of light, a window, bookcase, plant and lantern; the table carries a visible checkerboard and pieces, while Hermit is drawn as a seated, expressive little crab companion with a shell, eyes, antennae and idle motion. The rules module—not the presentation—decides which moves can be applied. The renderer remains a browser-side canvas raycaster-style 2.5D portrayal with a diegetic DOM board overlay; it is not evidence of the Workshop's future 3D renderer, Physics, host runtime, or live agent service.
 
 ## Playground composition
 
