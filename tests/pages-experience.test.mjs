@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { Script } from "node:vm";
 
 const page = await readFile(new URL("../guide.html", import.meta.url), "utf8");
 const stagePage = await readFile(new URL("../stage.html", import.meta.url), "utf8");
 const firstPersonPage = await readFile(new URL("../first-person.html", import.meta.url), "utf8");
 const rootPage = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const browserProject = await readFile(new URL("../integration/embodied-reach/browser/Hermit.EmbodiedReach.Browser.csproj", import.meta.url), "utf8");
 const rigArtwork = await readFile(new URL("../assets/hermit-rigs.svg", import.meta.url), "utf8");
 const stageScript = await readFile(new URL("../assets/hermit-stage.js", import.meta.url), "utf8");
 const experience = await readFile(new URL("../experience.html", import.meta.url), "utf8");
@@ -450,4 +452,16 @@ test("the public Pages entry begins with a first-person encounter rather than a 
   assert.match(firstPersonPage, /deterministic checkers opponent—not a live language model/);
   assert.match(pagesWorkflow, /cp first-person\.html _site\/first-person\.html/);
   assert.match(pagesWorkflow, /cp stage\.html _site\/stage\.html/);
+});
+
+
+test("the first-person scene module parses before browser execution", () => {
+  const match = firstPersonPage.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+  assert.ok(match, "the first-person module script must exist");
+  const source = match[1].replace(/^import .*;\\s*/, "");
+  assert.doesNotThrow(() => new Script(source), "the inline scene module must be valid JavaScript");
+});
+
+test("the browser-hosted .NET 10 consumer pins the patched validation package line", () => {
+  assert.match(browserProject, /Microsoft\\.AspNetCore\\.Components\\.WebAssembly" Version="10\\.0\\.16"/);
 });
