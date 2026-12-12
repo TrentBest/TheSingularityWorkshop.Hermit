@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const page = await readFile(new URL("../guide.html", import.meta.url), "utf8");
-const stagePage = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const stagePage = await readFile(new URL("../stage.html", import.meta.url), "utf8");
+const firstPersonPage = await readFile(new URL("../first-person.html", import.meta.url), "utf8");
 const rigArtwork = await readFile(new URL("../assets/hermit-rigs.svg", import.meta.url), "utf8");
 const stageScript = await readFile(new URL("../assets/hermit-stage.js", import.meta.url), "utf8");
 const experience = await readFile(new URL("../experience.html", import.meta.url), "utf8");
@@ -426,4 +427,25 @@ test("the public stage links to the playable chess table", () => {
   assert.match(pagesWorkflow, /cp chess\.html _site\/chess\.html/);
   assert.match(pagesWorkflow, /test -s _site\/assets\/hermit-chess\.js/);
   assert.match(pagesWorkflow, /test -s _site\/src\/chess-game\.js/);
+});
+
+
+test("the public Pages entry begins with a first-person encounter rather than a detached stage", () => {
+  const root = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(root, /url=\.\/first-person\.html/);
+  assert.match(firstPersonPage, /Come meet Hermit/);
+  assert.match(firstPersonPage, /Enter the Workshop/);
+  assert.match(firstPersonPage, /id="view"/);
+  assert.match(firstPersonPage, /requestPointerLock/);
+  assert.match(firstPersonPage, /KeyW/);
+  assert.match(firstPersonPage, /KeyA/);
+  assert.match(firstPersonPage, /KeyS/);
+  assert.match(firstPersonPage, /KeyD/);
+  assert.match(firstPersonPage, /Press <span class="key">E<\/span> to sit down with Hermit/);
+  assert.match(firstPersonPage, /from "\.\/src\/checkers-game\.js"/);
+  assert.match(firstPersonPage, /chooseHermitCheckersMove/);
+  assert.match(firstPersonPage, /id="dialogue"/);
+  assert.match(firstPersonPage, /deterministic checkers opponent—not a live language model/);
+  assert.match(pagesWorkflow, /cp first-person\.html _site\/first-person\.html/);
+  assert.match(pagesWorkflow, /cp stage\.html _site\/stage\.html/);
 });
