@@ -18,10 +18,12 @@ The existing scrolling page remains useful as documentation, an accessible fallb
 
 ## Primary layout
 
+**3D requirement (2026-12-12):** the primary scene must use a true perspective 3D renderer with world-space geometry, depth, camera movement and spatially anchored interaction. CSS perspective, raycast-style 2.5D, flat stages, billboards and DOM character cards do not satisfy the primary route. See [the implementation brief](HERMIT_3D_PAGES_BRIEF.md) and [issue #14](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/14).
+
 The initial browser implementation should use a full-viewport application shell with three persistent concepts:
 
 1. **World surface:** the largest area, showing the active room/scene and its objects. It supports camera movement and object focus as the renderer evolves.
-2. **Hermit presence:** an always-visible embodied anchor in the scene, not a detached card. The character's scale and position should feel grounded relative to scene objects. Until a true 3D body exists, a carefully composed 2.5D/illustrated environment is acceptable as an intentional first environment—not as a claim of physics embodiment.
+2. **Hermit presence:** an always-visible embodied anchor in the scene, not a detached card. The character's scale and position should feel grounded relative to scene objects. The primary public Pages introduction now requires a true perspective 3D environment and a world-space 3D Hermit representation. A 2.5D/illustrated environment may remain as a clearly labelled prototype or accessible fallback, but it cannot satisfy the primary-experience acceptance gate. This is a rendering requirement, not a claim that Physics or physical embodiment is integrated.
 3. **Context rail:** compact, collapsible access to conversation, current task, selected object, tools, and documentation. It must not consume the world surface by default or turn the experience into a dashboard.
 
 The shell must fit the viewport without requiring page scrolling for the core encounter. On narrow screens, the world remains primary and the context rail becomes a sheet or focused overlay. Keyboard navigation, screen-reader labels, reduced-motion behavior, and a usable no-audio path are required.
