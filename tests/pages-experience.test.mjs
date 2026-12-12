@@ -438,6 +438,10 @@ test("the public Pages entry begins with a first-person encounter rather than a 
   assert.match(firstPersonPage, /Come meet Hermit/);
   assert.match(firstPersonPage, /Enter the Workshop/);
   assert.match(firstPersonPage, /id="view"/);
+  assert.match(firstPersonPage, /type:"window"/);
+  assert.match(firstPersonPage, /type:"shelf"/);
+  assert.match(firstPersonPage, /type:"plant"/);
+  assert.match(firstPersonPage, /type:"lantern"/);
   assert.match(firstPersonPage, /requestPointerLock/);
   assert.match(firstPersonPage, /KeyW/);
   assert.match(firstPersonPage, /KeyA/);
