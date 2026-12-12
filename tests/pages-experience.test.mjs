@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 const page = await readFile(new URL("../guide.html", import.meta.url), "utf8");
 const stagePage = await readFile(new URL("../stage.html", import.meta.url), "utf8");
 const firstPersonPage = await readFile(new URL("../first-person.html", import.meta.url), "utf8");
+const rootPage = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const rigArtwork = await readFile(new URL("../assets/hermit-rigs.svg", import.meta.url), "utf8");
 const stageScript = await readFile(new URL("../assets/hermit-stage.js", import.meta.url), "utf8");
 const experience = await readFile(new URL("../experience.html", import.meta.url), "utf8");
