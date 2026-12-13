@@ -1,5 +1,6 @@
 import { createHermitCreativeSession } from "./hermit-creative-session.js";
 import { createHermitCreatorDraftFromSession } from "./hermit-creator-draft.js";
+import { createHermitCreatorJournal, createHermitCreatorRevision } from "./hermit-creator-journal.js";
 
 const DRAFT_FIELDS = new Set(["draftId", "title", "description", "format", "audienceIntent"]);
 
@@ -59,4 +60,42 @@ export async function createHermitCreatorWorkflow({
   throwIfAborted(signal);
   const draft = createHermitCreatorDraftFromSession({ session, ...metadata });
   return Object.freeze({ session, draft });
+}
+
+
+/**
+ * Convert a completed creator workflow into its first immutable journal revision.
+ * The host supplies journal/revision identity and time; this is an in-memory
+ * projection only and does not call a persistence adapter.
+ */
+export function createHermitCreatorJournalFromWorkflow({
+  workflow,
+  journalId,
+  revisionId,
+  createdAt,
+  changeSummary = "Initial creator draft"
+} = {}) {
+  if (!workflow || typeof workflow !== "object" || Array.isArray(workflow) ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(workflow))) {
+    throw new TypeError("workflow must be a plain completed creator-workflow result.");
+  }
+  const descriptors = Object.getOwnPropertyDescriptors(workflow);
+  const keys = ["session", "draft"];
+  if (Reflect.ownKeys(descriptors).some(key =>
+    typeof key !== "string" || !keys.includes(key) ||
+    !descriptors[key].enumerable || !Object.hasOwn(descriptors[key], "value")) ||
+      keys.some(key => !Object.hasOwn(workflow, key))) {
+    throw new TypeError("workflow must contain only data-backed session and draft fields.");
+  }
+  if (!workflow.session || typeof workflow.session !== "object") {
+    throw new TypeError("workflow must contain a completed creative session.");
+  }
+  const revision = createHermitCreatorRevision({
+    revisionId,
+    parentRevisionId: null,
+    createdAt,
+    changeSummary,
+    draft: workflow.draft
+  });
+  return createHermitCreatorJournal({ journalId, revisions: [revision] });
 }
