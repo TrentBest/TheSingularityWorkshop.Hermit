@@ -131,7 +131,7 @@ The commentary timeline may be rendered as voiceover, captions, a podcast track,
 ## First demonstrator
 
 The first episode should be a short tutorial/podcast about one real Workshop building block:
-1. StoryBuilder provides a revision-pinned composition of its existing manuscript sections and scene/beat records, or confirms the canonical plan and retrieval contract that composes them.
+1. A trusted host selects a StoryBuilder scene revision and exports the exact `storybuilder.authored-scene-beat.v1` manifest bytes plus the matching source commit; Hermit validates the manifest and adapts the selected ordered beats. Manuscript-section composition remains a separate future handoff.
 2. Hermit seeds a small, documented neural graph with explicit inputs.
 3. NeuralNetworks returns the actual inference result and trace.
 4. Hermit selects one meaningful output as the focus and explains why.
