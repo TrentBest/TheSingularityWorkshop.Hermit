@@ -32,11 +32,11 @@ StoryBuilder issue [#48](https://github.com/TrentBest/StoryBuilder/issues/48) re
 
 ## Technical direction
 
-- Use a true perspective 3D renderer: WebGL or a source-backed Renderer/Visualize integration. A raycast corridor, 2.5D billboard world, CSS perspective stage, or flat illustration does not pass.
+- Use a true perspective 3D presentation path. Prefer the existing Visualize-owned browser WebGPU runner and its host-controlled observer API over a second Experience-owned renderer. A raycast corridor, 2.5D billboard world, CSS perspective stage, or flat illustration does not pass.
 - Use world-space geometry and depth, a perspective camera, material/lighting treatment, spatially anchored objects and interaction affordances.
 - Support desktop keyboard/mouse and touch navigation; pointer lock remains optional and escapable.
 - Establish collision/bounds and world-space focus/interaction checks. Physics owns physical outcomes if and when integrated; a browser collision proxy must be labelled as such.
-- Render Hermit as world-space 3D geometry/rig. Gestures owns motion procedures/evaluation; Physics owns physical state; Renderer owns rendering; Visualize owns its visualization domain. Hermit coordinates but does not impersonate these owners.
+- Render Hermit as world-space 3D geometry/rig. Renderer owns observer-relative representation selection and renderer-neutral frame semantics; Visualize owns scene manifestation, resource validation and backend execution. Gestures owns motion procedures/evaluation; Physics owns physical state and outcomes. The Experience host owns camera/input lifecycle, FPS navigation, accessibility and interaction authority. Hermit composes the scene and coordinates these owners; it does not impersonate them.
 - Keep the scene full viewport. Contextual conversation, task and evidence surfaces should be compact, collapsible and diegetic rather than a dashboard.
 - Provide skip/replay, reduced-motion behavior, captions, keyboard access, mobile controls and a no-audio path to all essential meaning.
 - Respect explicit consent for audio input/output and any capture. No automatic microphone or screen capture.
@@ -54,8 +54,9 @@ The Hermit .NET WebAssembly embodied-reach exhibit is a separate proof of bounde
 | Goals, capability orchestration, interaction/session semantics, technical truth | Hermit |
 | Canon, beats, character intent, continuity, destination placement | StoryBuilder |
 | Source-neutral semantic interaction contracts | FSM_UserIO |
-| Rendering and scene presentation | Renderer |
-| Visualization and authored visual artifacts | Visualize |
+| Observer-relative representation policy and frame semantics | Renderer |
+| Scene manifestation, resource validation and backend execution | Visualize |
+| Browser/desktop host surfaces, camera/input lifecycle and accessibility | Experience host |
 | Pose/motion procedures and evaluation | Gestures |
 | Physical state, collision and physical outcomes | Physics |
 | Lifecycle, permissions, authoritative observations and execution | Host / FSM_Execution |
@@ -85,3 +86,34 @@ The Hermit .NET WebAssembly embodied-reach exhibit is a separate proof of bounde
 5. Add cinematic beats, diegetic context, captions, mobile controls and accessibility paths.
 6. Align README, architecture, Pages and capability documentation with exact implementation evidence.
 7. Build and inspect the exact Pages artifact. Do not deploy until the artifact and manual review satisfy the gates.
+
+
+## Current cross-repository renderer audit — 2026-12-13
+
+This audit narrows the integration choice to the existing Workshop owners. It does not claim that Hermit's Pages route has already changed.
+
+### Renderer: observer policy and frame semantics
+
+Renderer is graphics-API-independent. Its current public contracts include `RenderView` (observer position plus view/projection matrices), `RenderDrawCommand` (geometry/material identities, world transform, draw ranges, representation and optional semantic entity/part IDs), and `RenderFrame` (ordered immutable commands plus optional source revision provenance). Renderer does not create WebGPU/WebGL/Vulkan objects or present pixels. See [Renderer's GPU boundary](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/GPU_BOUNDARY.md).
+
+### Visualize: manifestation and backend execution
+
+Visualize already has the C# `RendererFrameAdapter` and `IVisualizerBackend` contracts. The adapter maps Renderer commands into a backend-neutral `VisualizerFrame` and carries source provenance in a sidecar. Its static SVG backend is CPU artifact generation; its optional Vulkan proof is offscreen software-Vulkan execution on Mesa lavapipe. Neither is browser-hosted interactive presentation.
+
+Visualize also owns a real browser WebGPU scene in [Starbase 01 WebGPU Runner](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/Starbase01/WebGpuRunner). The current development sample has procedural 3D geometry, depth testing, a perspective camera, a host-controlled observer API, and a bounded first-person camera walkabout. Its own README explicitly says the walkabout is camera-only, not Physics locomotion/collision, and that the scene does not yet consume a live Renderer-selected frame. This is the best existing browser presentation reference, but it is not yet the reusable Renderer-to-WebGPU backend Hermit needs.
+
+Hermit's Pages workflow currently pins Visualize source at `4f0ad4a7762b860459455416dbc45d52c9e88611` for the existing static-SVG authoring path. That pinned source includes the earlier Starbase exterior sample; it is not the current development runner revision and is not currently wired into Hermit's Pages route. Any future reuse must update the pin to an explicitly reviewed exact commit and add artifact/source assertions.
+
+### FSM_UserIO: input reference, not a renderer dependency
+
+[FSM_UserIO BLACKOUT PROTOCOL](https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/blackout-protocol.html) is a separate custom WebGL implementation. It demonstrates a perspective camera, world-space prompts, desktop pointer-lock and keyboard input, independent mobile movement/look surfaces, captions, reduced-motion handling and a no-WebGL fallback. Its browser scene is not a Visualize backend and does not load the compiled FSM_UserIO assembly. Hermit uses it as an input/accessibility reference only; it does not copy its mission fiction or depend on its runtime.
+
+### Selected integration direction and remaining gates
+
+- Keep Renderer and Visualize as the owners of representation policy and manifestation respectively. Do not add a parallel WebGL/WebGPU engine to Hermit.
+- Coordinate with Visualize issue [#62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62) to generalize the existing browser WebGPU path so it can consume a Renderer-adapted `VisualizerFrame`, resource catalog and provenance sidecar.
+- Hermit supplies Experience-owned scene meaning, stable scene identities, authored content mapping, and the host-level first-contact composition. The host owns FPS camera/input lifecycle, focus, interaction range, accessibility and collision authority.
+- Physics-backed collision and Gestures-backed character motion remain separate future integrations. A bounded browser camera is not Physics locomotion; a procedural character proxy is not a Gestures rig.
+- StoryBuilder issue [#48](https://github.com/TrentBest/StoryBuilder/issues/48) remains the canonical first-contact scene/beat plan dependency. The plan must be owner-reviewed before Hermit maps its beats into the Pages sequence.
+
+Until the Visualize browser frame/backend handoff and StoryBuilder plan are available, the root route remains the existing 2.5D prototype and the true-3D gate remains open. This is an explicit implementation blocker, not a claim of completed 3D integration.
