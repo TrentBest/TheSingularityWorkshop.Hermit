@@ -23,12 +23,13 @@ The repository already contains:
 - A deterministic playground with selectable fixture objects, a workbench, and bounded object actions.
 - A toy-play demonstration and rig-specific toy catalog.
 - A small model-injected topic → creation → reflection → revision sequence.
+- An optional read-only environment observation adapter that validates the existing versioned world-state snapshot before Hermit chooses a topic.
 
-These pieces are separate demonstrations today. They are not yet connected into one live creative making session.
+These pieces are now connected at the observation-to-topic boundary, but this is not yet one live creative making session: the browser world remains a fixture, research is host-injected, and authoring/capture actions are not orchestrated by the creative loop.
 
 ## Executable boundary today
 
-`src/hermit-creative-session.js` implements the initial bounded text sequence through a host-supplied `generateText` adapter. It does not contain a provider client, make network requests, write files, or publish content. Tests use a fake model adapter.
+`src/hermit-creative-session.js` implements the bounded text sequence through a host-supplied `generateText` adapter. An optional `environment` adapter supplies `observe({ signal })` plus an explicit source classification (`fixture`, `simulated`, `rendered`, or `live`). Hermit validates the returned `world-state` snapshot and includes only its bounded object identities, descriptions, locations and declared affordances in the topic-selection prompt. The source classification is retained in the result and trace; a fixture is never described as live. The adapter is read-only and grants no capability. No provider client, network request, file write or publication is implemented here. Tests use fake model and environment adapters.
 
 The model is allowed to choose topics and creative direction. It is not granted tools, file access, publication rights, or authority over the host. Creation remains a draft. A human or separately authorized host workflow decides what to keep or publish.
 
@@ -55,6 +56,7 @@ This is a planned integration, not a claim that StoryBuilder episode planning, l
 - Implemented: provider-neutral creative-session orchestration, bounded self-review/revision, cancellation checks, and deterministic tests using a fake model adapter.
 - Implemented: content-production journal validation now enforces segment-declared tool capabilities, tool-call and elapsed-duration budgets, chronological evidence events, and truthful verification states. This validates recorded traces; it does not execute the tools.
 - Existing but separate: browser Workshop, local playground fixture, toy-play demonstration, and voice presentation.
+- Implemented: optional host-supplied environment observation in `createHermitCreativeSession`. It validates the existing immutable world-state snapshot, records explicit fixture/simulated/rendered/live provenance, and grounds the topic-selection prompt in the bounded observed objects and affordances. This remains read-only; the current browser environment is a deterministic fixture, not a live host or Physics integration.
 - Implemented: a provider-neutral bounded research adapter in `src/hermit-research.js` with host-injected search, query/result budgets, HTTPS-only source URLs, deduplication, retrieval timestamps, immutable source records, cancellation and fail-closed record validation ([contract](HERMIT_RESEARCH_ADAPTER.md)). Its tests use a fake host search function; this is not a live search integration.
 - Implemented: `createHermitCreativeSession` accepts that host-approved research adapter. It researches the selected topic between topic selection and creation, passes only bounded HTTPS source snapshots into the creation prompt as explicitly untrusted evidence, returns immutable source references (including source name, retrieval timestamp and optional preview URL), and records research in its trace. Unsafe source URLs and malformed/oversized records fail closed. The integration is covered by deterministic tests.
 - Implemented: `createHermitCreatorDraft` packages a completed creation as a bounded immutable draft with preserved source references, an explicit Hermit authorship contribution, pending creator/rights review, optional audience intent, and a permanently unpublished state. `createHermitCreatorDraftFromSession` connects the existing creative-session result to this handoff.
