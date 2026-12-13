@@ -36,6 +36,13 @@ The module `src/hermit-creator-draft.js` exports `createHermitCreatorDraft` and 
 
 The contract deliberately has no creator identity, license grant, rights verdict, media upload, publication call, or network client. A host owns identity, policy, media adapters, approval and persistence. A creator can export or keep the draft locally without CreatorNetwork.
 
+### One-call creative-to-draft workflow
+
+`src/hermit-creator-workflow.js` exports `createHermitCreatorWorkflow`, which composes the existing `createHermitCreativeSession` and `createHermitCreatorDraftFromSession` boundaries. The host supplies the model adapter, optional research/environment adapters, cancellation signal, and draft metadata (`draftId` and `title` are required). Hermit then runs the bounded topic → optional research → creation → optional reflection/revision sequence and packages the completed text plus normalized source snapshots as one immutable creator draft.
+
+Draft metadata is validated before the model is invoked; unknown, hidden, and accessor-backed fields are rejected. The wrapper returns both the full creative-session trace and the creator draft. If the provider fails or the session is cancelled, no draft is returned. The wrapper does not infer creator identity, persist a journal, capture/render media, upload assets, grant rights, or publish. A successful return means only that an unpublished text draft was constructed; creator and rights review remain pending.
+
+
 ## Narrated production with creator tools
 
 Hermit's next creative direction is a tool-led, narrated production session: StoryBuilder may supply the canonical episode plan; FSM_NeuralNetworks validates/evaluates the exact model graph and returns output plus trace; Hermit chooses a focus and invokes registered creator authoring capabilities; and the commentary track explains only evidenced steps/results. The same process can produce a podcast/tutorial now and later narrate the construction of a city from domain-owned digital building blocks. See [Narrated Content Production](CONTENT_PRODUCTION.md) for the trust, artifact-lineage, and acceptance contract and [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13).
