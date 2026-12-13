@@ -94,7 +94,7 @@ export async function createHermitCreativeSession({
           }))
         }),
         "Choose only from the objects and affordances in this observation. Do not claim hidden contents or actions. Preserve the source classification: a fixture or simulation is not a live Workshop observation."
-      ].join("\\n")
+      ].join("\n")
     : "No Workshop environment observation was supplied. Do not claim to have inspected the Workshop.";
 
   const topic = await ask("topic", [
