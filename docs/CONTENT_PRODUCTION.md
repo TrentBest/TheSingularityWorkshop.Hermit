@@ -158,10 +158,11 @@ Already implemented:
 - deterministic journal enforcement for per-segment capability allowlists, total tool-call and duration budgets, chronological event ordering, and truthful verification outcomes;
 - deterministic browser playground with registered inspect/move fixture capabilities and host approval boundary;
 - A browser-hosted .NET WebAssembly consumer that runs the pinned NeuralNetworks CPU reference evaluator through Gestures, invokes the host-registered Visualize static-SVG authoring capability, and exports actual input/output/trace, accepted/achieved kinematics, SVG artifact digest, and all six source revisions into a local non-canonical production journal.
+- A strict, read-only consumer for StoryBuilder's versioned authored-scene/beat v1 manifest. It retains the exact scene revision, beat identities/order, media rights declarations, exact exported-byte digest and trusted StoryBuilder source commit. This is file-mediated; live workspace retrieval and manuscript composition remain host-side integration work.
 
 Not implemented:
 - live provider connection for Hermit's creative session;
-- StoryBuilder read-only composition adapter with confirmed workspace-record revision semantics and retrieval/export contract (existing scene/beat/manuscript records are available, but no unified episode-plan contract is confirmed);
+- Live StoryBuilder workspace retrieval and selected-scene export through a trusted host. The strict file-mediated consumer for `storybuilder.authored-scene-beat.v1` is implemented in `src/storybuilder-scene-beat-consumer.js`; it validates exact manifest bytes, pins the trusted StoryBuilder source SHA and manifest digest, maps authored beats to Hermit segments, and preserves a distinct `storySceneRef` through journal validation. It does not yet retrieve the manifest or compose manuscript sections itself;
 - live JavaScript-shell capability bridge or general model-injected production adapter (the current browser lab uses an explicit file-mediated evidence export);
 - model-directed building actions in the creative session;
 - a general authoring capability catalog for audio/video/image composition beyond the narrow Visualize SVG diagram capability;
