@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { createStoryBuilderSceneProductionPlan } from "../src/storybuilder-scene-beat-consumer.js";
+import { createHermitContentProductionJournal } from "../src/hermit-content-production.js";
 
 const uuid = (n) => "00000000-0000-4000-8000-" + String(n).padStart(12, "0");
 const manifest = () => ({
@@ -50,6 +51,9 @@ test("consumes exact StoryBuilder v1 bytes into a revision-pinned Hermit product
   assert.equal(result.manifest.beats[0].mediaReferences[0].rightsStatus, "requiresReview");
   assert.ok(Object.isFrozen(result.manifest.beats[0]));
   assert.ok(Object.isFrozen(result.plan.storySceneRef));
+  const journal = createHermitContentProductionJournal({ plan: result.plan, events: [] });
+  assert.equal(journal.plan.storySceneRef.manifestDigest, result.provenance.manifestDigest);
+  assert.equal(journal.plan.storySceneRef.sceneRevisionId, uuid(3));
 });
 
 test("preserves authored order and rejects duplicate or reordered beat identities", async () => {
