@@ -87,7 +87,7 @@ function digest(value, label) {
 /** Create a bounded production outline; StoryBuilder references are explicit and revision-bound. */
 export function createHermitContentProductionPlan({
   productionId, title, objective, format = "tutorial", narrativeAuthority = "local-outline",
-  storyPlanRef = null, segments = [], acceptanceCriteria = [], budgets = {}
+  storyPlanRef = null, storySceneRef = null, segments = [], acceptanceCriteria = [], budgets = {}
 } = {}) {
   record(arguments[0] ?? {}, "Production plan input");
   const safeId = id(productionId, "Production id");
@@ -108,6 +108,31 @@ export function createHermitContentProductionPlan({
       if (!/^[a-f0-9]{40,64}$/.test(story.sourceRevision)) throw new TypeError("StoryBuilder source revision must be a commit SHA.");
   } else if (storyPlanRef !== null) {
     throw new TypeError("A local outline must not claim a canonical StoryBuilder plan reference.");
+  }
+  let scene = null;
+  if (storySceneRef !== null) {
+    if (narrativeAuthority !== "storybuilder" || storyPlanRef !== null) {
+      throw new TypeError("A canonical StoryBuilder scene reference requires StoryBuilder authority and cannot be combined with a plan reference.");
+    }
+    record(storySceneRef, "StoryBuilder scene reference");
+    const sceneKeys = ["schema", "workspaceId", "sceneId", "sceneRevisionId", "sceneRevisionNumber", "manifestDigest", "sourceCommit"];
+    if (Object.keys(storySceneRef).length !== sceneKeys.length || sceneKeys.some(key => !Object.hasOwn(storySceneRef, key))) {
+      throw new TypeError("StoryBuilder scene reference must identify the exact v1 manifest and source revision.");
+    }
+    if (storySceneRef.schema !== "storybuilder.authored-scene-beat.v1") throw new TypeError("StoryBuilder scene schema is unsupported.");
+    scene = {
+      schema: storySceneRef.schema,
+      workspaceId: id(storySceneRef.workspaceId, "StoryBuilder workspace id"),
+      sceneId: id(storySceneRef.sceneId, "StoryBuilder scene id"),
+      sceneRevisionId: id(storySceneRef.sceneRevisionId, "StoryBuilder scene revision id"),
+      sceneRevisionNumber: storySceneRef.sceneRevisionNumber,
+      manifestDigest: digest(storySceneRef.manifestDigest, "StoryBuilder manifest digest"),
+      sourceCommit: text(storySceneRef.sourceCommit, "StoryBuilder source commit", 40)
+    };
+    if (!Number.isSafeInteger(scene.sceneRevisionNumber) || scene.sceneRevisionNumber < 1) throw new TypeError("StoryBuilder scene revision number must be a positive integer.");
+    if (!/^[a-f0-9]{40}$/.test(scene.sourceCommit)) throw new TypeError("StoryBuilder source commit must be a full lowercase Git SHA.");
+  } else if (narrativeAuthority === "storybuilder" && storyPlanRef === null) {
+    throw new TypeError("StoryBuilder authority requires an exact plan or scene revision reference.");
   }
   if (!Array.isArray(segments) || segments.length < 1 || segments.length > 32) throw new RangeError("A production plan must contain 1 to 32 segments.");
   const safeSegments = segments.map((item, index) => {
@@ -139,7 +164,7 @@ export function createHermitContentProductionPlan({
   return freezeDeep({
     recordType: "hermit.content-production-plan/1",
     productionId: safeId, title: safeTitle, objective: safeObjective, format,
-    narrativeAuthority, storyPlanRef: story, segments: safeSegments,
+    narrativeAuthority, storyPlanRef: story, storySceneRef: scene, segments: safeSegments,
     acceptanceCriteria: criteria, budgets: { maxToolCalls, maxDurationMs }
   });
 }
@@ -229,11 +254,11 @@ export function createHermitContentProductionEvent({
 /** Validate event ordering and evidence links into an immutable production journal. */
 export function createHermitContentProductionJournal({ plan, events = [] } = {}) {
   record(plan, "Production plan");
-  if (plan.recordType !== "hermit.content-production-plan/1" || Object.keys(plan).some(key => !["recordType", "productionId", "title", "objective", "format", "narrativeAuthority", "storyPlanRef", "segments", "acceptanceCriteria", "budgets"].includes(key))) throw new TypeError("A valid Hermit content-production plan is required.");
+  if (plan.recordType !== "hermit.content-production-plan/1" || Object.keys(plan).some(key => !["recordType", "productionId", "title", "objective", "format", "narrativeAuthority", "storyPlanRef", "storySceneRef", "segments", "acceptanceCriteria", "budgets"].includes(key))) throw new TypeError("A valid Hermit content-production plan is required.");
   const safePlan = createHermitContentProductionPlan({
     productionId: plan.productionId, title: plan.title, objective: plan.objective,
     format: plan.format, narrativeAuthority: plan.narrativeAuthority,
-    storyPlanRef: plan.storyPlanRef, segments: plan.segments,
+    storyPlanRef: plan.storyPlanRef, storySceneRef: plan.storySceneRef, segments: plan.segments,
     acceptanceCriteria: plan.acceptanceCriteria, budgets: plan.budgets
   });
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new RangeError("Production journal exceeds its event limit.");
