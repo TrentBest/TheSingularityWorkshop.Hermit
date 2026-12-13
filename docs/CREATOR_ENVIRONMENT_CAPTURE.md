@@ -40,7 +40,7 @@ The first environment adapter should be host-neutral and read-only before it bec
 
 The snapshot must distinguish what Hermit can see from what exists in the environment. It must not fabricate hidden contents, physical state, audio input, or tool availability.
 
-The current browser playground exposes a bounded, revisioned `world-state` snapshot and fixture-only inspect/move capabilities. This is useful contract evidence, but it is not a live host/Physics observation, observer-relative visibility model, or production Workshop connection. See [the world-state contract](WORLD_STATE.md), [capability catalog](CAPABILITY_CATALOG.md), and [host dispatcher](CAPABILITY_DISPATCH.md).
+The current browser playground exposes a bounded, revisioned `world-state` snapshot and fixture-only inspect/move capabilities. This is useful contract evidence, but it is not a live host/Physics observation, observer-relative visibility model, or production Workshop connection. See [the physical environment observation boundary](PHYSICAL_ENVIRONMENT_ADAPTER.md), [capability catalog](CAPABILITY_CATALOG.md), and [host dispatcher](CAPABILITY_DISPATCH.md).
 
 StoryBuilder has now implemented the canonical `storybuilder.authored-scene-beat.v1` manifest. Hermit's strict consumer preserves the exact scene revision, authored beat order, text alternatives, event references and media rights declarations in a separate `storySceneRef`; it hashes the exact exported bytes and pins the trusted StoryBuilder source commit. The current handoff is file-mediated: a trusted host must still retrieve and select the manifest. See [StoryBuilder scene/beat consumer](STORYBUILDER_SCENE_BEAT_CONSUMER.md).
 
