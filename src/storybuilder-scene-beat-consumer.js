@@ -117,8 +117,8 @@ function snapshotManifest(value) {
   uuid(value.placeId, "Scene place id", true);
   string(value.purpose, "Scene purpose", true);
   if (!CAPTURE_MODES.has(value.captureMode) || !SCENE_STATUSES.has(value.status)) throw new TypeError("StoryBuilder scene capture mode or status is unsupported.");
-  if (!Array.isArray(value.beats) || value.beats.length < 1 || value.beats.length > 32) {
-    throw new RangeError("A Hermit production must select 1 to 32 canonical beats.");
+  if (!Array.isArray(value.beats) || value.beats.length < 1 || value.beats.length > 256) {
+    throw new RangeError("A StoryBuilder scene manifest must contain 1 to 256 beats.");
   }
   const beats = value.beats.map(snapshotBeat);
   if (new Set(beats.map(beat => beat.id)).size !== beats.length) throw new TypeError("Canonical beat identities must be unique.");
@@ -147,7 +147,7 @@ async function sha256Hex(text, cryptoProvider) {
  * and exact exported JSON bytes; this function never retrieves or edits StoryBuilder data.
  */
 export async function createStoryBuilderSceneProductionPlan({
-  manifestJson, sourceCommit, productionId, format = "tutorial", budgets,
+  manifestJson, sourceCommit, productionId, format = "tutorial", budgets, selectedBeatIds,
   cryptoProvider = globalThis.crypto
 } = {}) {
   if (typeof manifestJson !== "string" || manifestJson.length < 2 || manifestJson.length > 512 * 1024) {
@@ -160,7 +160,20 @@ export async function createStoryBuilderSceneProductionPlan({
   try { parsed = JSON.parse(manifestJson); } catch { throw new TypeError("StoryBuilder manifest is not valid JSON."); }
   const manifest = snapshotManifest(parsed);
   const manifestDigest = "sha-256:" + await sha256Hex(manifestJson, cryptoProvider);
-  const segments = manifest.beats.map(beat => {
+  let selectedBeats = manifest.beats;
+  if (selectedBeatIds !== undefined) {
+    if (!Array.isArray(selectedBeatIds) || selectedBeatIds.length < 1 || selectedBeatIds.length > 32 ||
+        selectedBeatIds.some(id => typeof id !== "string" || !UUID.test(id)) ||
+        new Set(selectedBeatIds).size !== selectedBeatIds.length) {
+      throw new TypeError("Select 1 to 32 unique canonical beat UUIDs.");
+    }
+    const selected = new Set(selectedBeatIds);
+    selectedBeats = manifest.beats.filter(beat => selected.has(beat.id));
+    if (selectedBeats.length !== selected.size) throw new TypeError("Every selected beat must exist in the exact StoryBuilder manifest.");
+  } else if (manifest.beats.length > 32) {
+    throw new RangeError("This scene exceeds the 32-segment production limit; select the exact beats to include.");
+  }
+  const segments = selectedBeats.map(beat => {
     const preferredText = beat.textAlternatives.find(item => item.kind === "transcript") ??
       beat.textAlternatives.find(item => item.kind === "caption");
     return {
