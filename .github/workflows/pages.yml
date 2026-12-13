@@ -138,6 +138,10 @@ jobs:
           test -s _site/embodied-reach/index.html
           test -s _site/embodied-reach/_framework/blazor.webassembly.js
           test -s _site/src/hermit-playground.js
+          test -s _site/src/storybuilder-scene-beat-consumer.js
+          test -s _site/src/hermit-content-production.js
+          test -s _site/docs/STORYBUILDER_SCENE_BEAT_CONSUMER.md
+          test -s _site/docs/CREATOR_ENVIRONMENT_CAPTURE.md
           test -s _site/src/hermit-runtime.js
           test -s _site/src/hermit-creator-draft.js
           test -s _site/src/hermit-creator-journal.js
