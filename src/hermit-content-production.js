@@ -96,7 +96,7 @@ export function createHermitContentProductionPlan({
   if (!FORMATS.has(format)) throw new TypeError("Production format is unsupported.");
   if (!["storybuilder", "local-outline"].includes(narrativeAuthority)) throw new TypeError("Narrative authority must be storybuilder or local-outline.");
   let story = null;
-  if (narrativeAuthority === "storybuilder") {
+  if (narrativeAuthority === "storybuilder" && storyPlanRef !== null) {
     record(storyPlanRef, "StoryBuilder plan reference");
     if (Object.keys(storyPlanRef).some(key => !["storyId", "planId", "revision", "sourceRevision"].includes(key))) throw new TypeError("StoryBuilder plan reference contains unsupported fields.");
     story = {
