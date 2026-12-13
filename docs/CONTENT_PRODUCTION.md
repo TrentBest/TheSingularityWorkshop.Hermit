@@ -156,6 +156,7 @@ Already implemented:
 - immutable content-production plan/event/journal records with evidence-linked focus, tool result, verification and commentary semantics;
 - deterministic journal enforcement for per-segment capability allowlists, total tool-call and duration budgets, chronological event ordering, and truthful verification outcomes;
 - deterministic browser playground with registered inspect/move fixture capabilities and host approval boundary;
+- optional host-supplied, read-only environment observation in the creative-session topic-selection stage, with validated world-state snapshots and explicit fixture/simulated/rendered/live source classification;
 - A browser-hosted .NET WebAssembly consumer that runs the pinned NeuralNetworks CPU reference evaluator through Gestures, invokes the host-registered Visualize static-SVG authoring capability, and exports actual input/output/trace, accepted/achieved kinematics, SVG artifact digest, and all six source revisions into a local non-canonical production journal.
 - A strict, read-only consumer for StoryBuilder's versioned authored-scene/beat v1 manifest. It retains the exact scene revision, beat identities/order, media rights declarations, exact exported-byte digest and trusted StoryBuilder source commit. This is file-mediated; live workspace retrieval and manuscript composition remain host-side integration work.
 
