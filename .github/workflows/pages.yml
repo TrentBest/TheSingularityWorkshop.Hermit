@@ -144,6 +144,7 @@ jobs:
           test -s _site/docs/CREATOR_ENVIRONMENT_CAPTURE.md
           test -s _site/src/hermit-runtime.js
           test -s _site/src/hermit-creator-draft.js
+          test -s _site/src/hermit-creator-workflow.js
           test -s _site/src/hermit-creator-journal.js
           test -s _site/src/portable-bot-package.js
           test -s _site/assets/hermit-portable-build.js
@@ -164,6 +165,7 @@ jobs:
           test -s _site/docs/CAPABILITY_CATALOG.md
           test -s _site/docs/ROADMAP.md
           test -s _site/docs/CREATOR_WORKFLOW.md
+          test -s _site/docs/HERMIT_3D_PAGES_BRIEF.md
           test -s _site/docs/CREATOR_JOURNAL.md
           test -s _site/docs/PAGES_EXPERIENCE.md
           test -s _site/docs/SINGULARITY_LABORATORY_INTEGRATION.md
