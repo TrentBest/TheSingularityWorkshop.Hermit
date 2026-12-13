@@ -75,8 +75,7 @@ test("rejects unsupported schema, unknown fields, invalid IDs, and oversized bea
   const cases = [
     { ...manifest(), schema: "storybuilder.authored-scene-beat.v2" },
     { ...manifest(), untrustedExtra: true },
-    { ...manifest(), sceneRevisionId: "not-a-guid" },
-    { ...manifest(), beats: Array.from({ length: 33 }, (_, i) => ({ ...manifest().beats[0], id: uuid(i + 10), sequence: i + 1 })) }
+    { ...manifest(), sceneRevisionId: "not-a-guid" }
   ];
   for (const value of cases) {
     await assert.rejects(createStoryBuilderSceneProductionPlan({
@@ -84,6 +83,23 @@ test("rejects unsupported schema, unknown fields, invalid IDs, and oversized bea
       cryptoProvider: webcrypto
     }));
   }
+});
+
+test("supports an explicit bounded beat selection from a longer canonical scene", async () => {
+  const source = manifest();
+  source.beats = Array.from({ length: 33 }, (_, i) => ({
+    ...source.beats[0], id: uuid(i + 100), sequence: i + 1
+  }));
+  const all = JSON.stringify(source);
+  await assert.rejects(createStoryBuilderSceneProductionPlan({
+    manifestJson: all, sourceCommit: commit, productionId: "too-many",
+    cryptoProvider: webcrypto
+  }), /select the exact beats/);
+  const selected = await createStoryBuilderSceneProductionPlan({
+    manifestJson: all, sourceCommit: commit, productionId: "selected",
+    selectedBeatIds: [uuid(132), uuid(100)], cryptoProvider: webcrypto
+  });
+  assert.deepEqual(selected.plan.segments.map(item => item.segmentId), ["beat-" + uuid(100), "beat-" + uuid(132)]);
 });
 
 test("does not treat media possession or StoryBuilder authored status as rights or runtime verification", async () => {
