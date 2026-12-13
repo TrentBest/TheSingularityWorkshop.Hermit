@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHermitCreativeSession } from "../src/hermit-creative-session.js";
+import { createWorldStateSnapshot } from "../src/world-state.js";
 
 test("Hermit chooses a topic, creates, reflects, and revises through the injected model", async () => {
   const calls = [];
@@ -151,4 +152,78 @@ test("creative session validates its optional research adapter", async () => {
     }),
     /host-approved research/
   );
+});
+
+
+test("creative spark can inspect a bounded host-supplied Workshop snapshot before choosing a topic", async () => {
+  const snapshot = createWorldStateSnapshot({
+    environmentId: "hermit-workshop",
+    revision: 7,
+    objects: [{
+      id: "brass-compass", name: "Brass compass",
+      description: "A navigation instrument with a hinged lid and a freely moving needle.",
+      location: "workbench", affordances: ["inspect", "move"]
+    }]
+  });
+  const prompts = [];
+  const stages = [];
+  const result = await createHermitCreativeSession({
+    maxRevisions: 0,
+    environment: {
+      sourceKind: "fixture",
+      observe: async ({ signal } = {}) => {
+        assert.equal(signal, undefined);
+        return snapshot;
+      }
+    },
+    generateText: async request => {
+      prompts.push(request.prompt);
+      stages.push(request.purpose);
+      return request.purpose === "topic"
+        ? "The tiny engineering hidden inside a compass."
+        : "A field note about how a compass needle finds its way.";
+    }
+  });
+  assert.deepEqual(stages, ["topic", "creation"]);
+  assert.match(prompts[0], /Host-provided Workshop environment observation/);
+  assert.match(prompts[0], /brass-compass/);
+  assert.match(prompts[0], /sourceKind":"fixture/);
+  assert.match(prompts[0], /fixture or simulation is not a live Workshop observation/);
+  assert.equal(result.environmentObservation.sourceKind, "fixture");
+  assert.equal(result.environmentObservation.snapshot.revision, 7);
+  assert.deepEqual(result.trace[0], {
+    stage: "environment-observation", sourceKind: "fixture",
+    environmentId: "hermit-workshop", revision: 7, visibleObjects: 1
+  });
+  assert.ok(Object.isFrozen(result.environmentObservation.snapshot));
+});
+
+test("environment observations fail closed when provenance or snapshot shape is missing", async () => {
+  let modelCalls = 0;
+  await assert.rejects(createHermitCreativeSession({
+    generateText: async () => { modelCalls += 1; return "A topic."; },
+    environment: { observe: async () => ({ environmentId: "workshop", revision: 1, objects: [] }) }
+  }), /explicit fixture, simulated, rendered, or live sourceKind/);
+  await assert.rejects(createHermitCreativeSession({
+    generateText: async () => { modelCalls += 1; return "A topic."; },
+    environment: { sourceKind: "live", observe: async () => ({ environmentId: "workshop", revision: 1, objects: [] }) }
+  }), /Invalid world-state snapshot/);
+  assert.equal(modelCalls, 0);
+});
+
+test("environment observation is cancellable before the model is asked to choose a topic", async () => {
+  const controller = new AbortController();
+  let modelCalls = 0;
+  await assert.rejects(createHermitCreativeSession({
+    signal: controller.signal,
+    environment: {
+      sourceKind: "live",
+      observe: async () => {
+        controller.abort(new Error("Host stopped observation."));
+        return createWorldStateSnapshot({ environmentId: "live-workshop", revision: 1, objects: [] });
+      }
+    },
+    generateText: async () => { modelCalls += 1; return "A topic."; }
+  }), /Host stopped observation/);
+  assert.equal(modelCalls, 0);
 });
