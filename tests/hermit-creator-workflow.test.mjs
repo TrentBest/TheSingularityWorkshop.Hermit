@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHermitCreatorWorkflow } from "../src/hermit-creator-workflow.js";
+import { createHermitCreatorWorkflow, createHermitCreatorJournalFromWorkflow } from "../src/hermit-creator-workflow.js";
 
 test("runs a creative session and packages its source-linked result as an unpublished creator draft", async () => {
   const source = {
@@ -81,4 +81,43 @@ test("does not package a failed creative session or continue after cancellation"
       return "A topic.";
     }
   }), /cancelled|aborted/i);
+});
+
+
+test("hands a completed workflow draft into an immutable initial creator journal", async () => {
+  const workflow = await createHermitCreatorWorkflow({
+    maxRevisions: 0,
+    draftMetadata: { draftId: "draft:episode-01", title: "A Workshop Dispatch" },
+    generateText: async request => request.purpose === "topic"
+      ? "A dispatch about the Workshop."
+      : "The Workshop is a place where ideas become useful things."
+  });
+  const journal = createHermitCreatorJournalFromWorkflow({
+    workflow,
+    journalId: "journal:episode-01",
+    revisionId: "revision:episode-01:1",
+    createdAt: "2026-12-13T23:45:00Z"
+  });
+
+  assert.equal(journal.currentRevisionId, "revision:episode-01:1");
+  assert.equal(journal.revisions.length, 1);
+  assert.equal(journal.revisions[0].draft.body, workflow.draft.body);
+  assert.equal(journal.revisions[0].draft.creatorReview.status, "pending");
+  assert.equal(journal.revisions[0].draft.rightsReview.status, "pending");
+  assert.equal(journal.revisions[0].draft.publication.status, "not-published");
+  assert.ok(Object.isFrozen(journal));
+  assert.ok(Object.isFrozen(journal.revisions[0].draft));
+});
+
+test("journal handoff rejects incomplete or accessor-backed workflow envelopes", () => {
+  assert.throws(() => createHermitCreatorJournalFromWorkflow({
+    workflow: { draft: {} },
+    journalId: "j", revisionId: "r", createdAt: "2026-12-13T23:45:00Z"
+  }), /only data-backed session and draft fields/);
+
+  const workflow = { session: {}, draft: {} };
+  Object.defineProperty(workflow, "hidden", { value: true });
+  assert.throws(() => createHermitCreatorJournalFromWorkflow({
+    workflow, journalId: "j", revisionId: "r", createdAt: "2026-12-13T23:45:00Z"
+  }), /only data-backed session and draft fields/);
 });
