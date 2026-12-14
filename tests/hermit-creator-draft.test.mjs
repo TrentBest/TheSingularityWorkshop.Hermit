@@ -14,7 +14,7 @@ test("packages a Hermit creation as an immutable, unpublished creator draft", ()
     description: "A field note about tidal mills.", format: "field-note",
     body: "The tide is a clock that never needed hands.", sources: [source], audienceIntent: "private"
   });
-  assert.equal(draft.contractVersion, "1.0.0");
+  assert.equal(draft.contractVersion, "1.1.0");
   assert.equal(draft.status, "draft");
   assert.equal(draft.publication.status, "not-published");
   assert.equal(draft.authorship.agent, "Hermit");
