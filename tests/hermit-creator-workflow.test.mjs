@@ -121,3 +121,25 @@ test("journal handoff rejects incomplete or accessor-backed workflow envelopes",
     workflow, journalId: "j", revisionId: "r", createdAt: "2026-12-13T23:45:00Z"
   }), /only data-backed session and draft fields/);
 });
+
+test("journal handoff rejects accessor-backed workflow fields without invoking getters", () => {
+  let invoked = false;
+  const workflow = { session: {} };
+  Object.defineProperty(workflow, "draft", {
+    enumerable: true,
+    get() { invoked = true; throw new Error("must not run"); }
+  });
+
+  assert.throws(() => createHermitCreatorJournalFromWorkflow({
+    workflow, journalId: "j", revisionId: "r", createdAt: "2026-12-13T23:45:00Z"
+  }), /only data-backed session and draft fields/);
+  assert.equal(invoked, false);
+});
+
+test("journal handoff rejects symbol-backed workflow fields", () => {
+  const workflow = { session: {}, draft: {} };
+  workflow[Symbol("untrusted")] = true;
+  assert.throws(() => createHermitCreatorJournalFromWorkflow({
+    workflow, journalId: "j", revisionId: "r", createdAt: "2026-12-13T23:45:00Z"
+  }), /only data-backed session and draft fields/);
+});
