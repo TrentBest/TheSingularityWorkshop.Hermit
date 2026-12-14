@@ -158,6 +158,7 @@ Already implemented:
 - deterministic browser playground with registered inspect/move fixture capabilities and host approval boundary;
 - optional host-supplied, read-only environment observation in the creative-session topic-selection stage, with validated world-state snapshots and explicit fixture/simulated/rendered/live source classification;
 - A browser-hosted .NET WebAssembly consumer that runs the pinned NeuralNetworks CPU reference evaluator through Gestures, invokes the host-registered Visualize static-SVG authoring capability, and exports actual input/output/trace, accepted/achieved kinematics, SVG artifact digest, and all six source revisions into a local non-canonical production journal.
+- A host-owned, loopback-only CreatorNetwork handoff for an explicitly reviewed Hermit text draft. It uses the existing channel/1 and finalized-media routes, verifies the returned asset descriptor against the uploaded bytes, requires an exact-revision creator review plus host authorization, and records creator rights assertions as assertions rather than legal proof. The actual .NET Node round trip passed in [workflow 49188006261](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49188006261); its model adapter is deterministic test input, not a live provider connection.
 - A strict, read-only consumer for StoryBuilder's versioned authored-scene/beat v1 manifest. It retains the exact scene revision, beat identities/order, media rights declarations, exact exported-byte digest and trusted StoryBuilder source commit. This is file-mediated; live workspace retrieval and manuscript composition remain host-side integration work.
 
 Not implemented:
@@ -168,7 +169,7 @@ Not implemented:
 - a general authoring capability catalog for audio/video/image composition beyond the narrow Visualize SVG diagram capability;
 - synchronized production commentary/media timeline;
 - explicit capture integration;
-- durable creative project storage or CreatorNetwork publication handoff.
+- production durable creative project storage, authenticated remote CreatorNetwork hosting, structured rights enforcement, public discovery/delivery, media capture/encoding, or audio/video authoring.
 
 These are separate gates. The existence of a creator draft, a neural lesson, or a Pages artifact does not imply any of those integrations are live.
 
