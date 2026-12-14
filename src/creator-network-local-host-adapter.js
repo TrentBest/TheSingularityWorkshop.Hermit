@@ -288,8 +288,8 @@ export function createHermitCreatorNetworkLocalHostAdapter({
           recordId: "provenance:" + safePublicationId + ":1",
           outputContentId: descriptor.assetId,
           actorId: "agent:hermit",
-          originatorId: identity.id,
-          originatorStatus: 0, // Claimed
+          // A rights-holder assertion does not establish authorship; keep originator explicitly unknown.
+          originatorStatus: 1, // Unknown
           operation: "assisted-authoring",
           occurredAt: rights.assertedAt,
           inputs: Object.freeze(draft.provenance.sources.map(source => Object.freeze({
