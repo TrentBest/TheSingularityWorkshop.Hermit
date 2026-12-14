@@ -1,0 +1,220 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { createHermitCreatorDraft } from "../src/hermit-creator-draft.js";
+import { createHermitCreatorReview } from "../src/hermit-creator-journal.js";
+import {
+  createHermitCreatorNetworkLocalHostAdapter,
+  HermitCreatorNetworkHandoffError
+} from "../src/creator-network-local-host-adapter.js";
+
+function fixture({ sources = [] } = {}) {
+  const draft = createHermitCreatorDraft({
+    draftId: "draft:hermit-episode-001",
+    title: "The Workshop Is the Story",
+    description: "A first creator field note.",
+    format: "field-note",
+    body: "A tutorial draft built from an observed Workshop session.",
+    sources
+  });
+  const revisionId = "revision:hermit-episode-001:1";
+  const creatorReview = createHermitCreatorReview({
+    reviewId: "review:hermit-episode-001:1",
+    revisionId,
+    reviewerRef: "host-actor:creator-01",
+    decision: "accepted",
+    reviewedAt: "2026-12-14T00:00:00Z",
+    note: "Reviewed for this local demonstration."
+  });
+  const rightsDeclaration = {
+    draftId: draft.draftId,
+    revisionId,
+    attestorRef: "host-actor:creator-01",
+    assertedAt: "2026-12-14T00:01:00Z",
+    statement: "I created or have permission to publish the material in this exact revision.",
+    reviewedSourceIds: sources.map(source => source.id)
+  };
+  return {
+    draft, revisionId, creatorReview, rightsDeclaration,
+    creatorIdentity: { id: "creator:workshop-owner", displayName: "Workshop Creator" },
+    publicationId: "publication:hermit-episode-001",
+    assetId: "asset:hermit-episode-001",
+    updatedAt: "2026-12-14T00:02:00Z"
+  };
+}
+
+function jsonResponse(status, value) {
+  return new Response(JSON.stringify(value), {
+    status,
+    headers: { "Content-Type": "application/json" }
+  });
+}
+
+function successfulFetch(calls) {
+  return async (url, init) => {
+    const parsed = new URL(url);
+    calls.push({ url: parsed, init });
+    if (parsed.pathname.includes("/v1/assets/")) {
+      const bytes = Buffer.from(init.body);
+      return jsonResponse(201, {
+        assetId: decodeURIComponent(parsed.pathname.split("/").at(-1)),
+        mediaType: init.headers["Content-Type"],
+        lengthBytes: bytes.length,
+        sha256: createHash("sha256").update(bytes).digest("hex")
+      });
+    }
+    if (parsed.pathname.includes("/v1/channels/")) return new Response(null, { status: 204 });
+    throw new Error("Unexpected route: " + parsed.pathname);
+  };
+}
+
+test("publishes one reviewed text draft through existing local CreatorNetwork endpoints", async () => {
+  const calls = [];
+  let authorizationContext;
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: successfulFetch(calls),
+    authorizePublication: async context => {
+      authorizationContext = context;
+      return true;
+    }
+  });
+
+  const result = await adapter.publishReviewedDraft(fixture());
+
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].init.method, "PUT");
+  assert.equal(calls[0].url.pathname, "/v1/assets/asset:hermit-episode-001");
+  assert.equal(calls[0].init.headers["Content-Type"], "text/markdown; charset=utf-8");
+  assert.match(Buffer.from(calls[0].init.body).toString("utf8"), /The Workshop Is the Story/);
+  assert.equal(calls[1].init.method, "PUT");
+  assert.equal(calls[1].init.headers["If-None-Match"], "*");
+
+  const manifest = JSON.parse(calls[1].init.body);
+  assert.equal(manifest.schema, "creator-network.channel/1");
+  assert.equal(manifest.visibility, "private");
+  assert.equal(manifest.revision, 1);
+  assert.equal(manifest.content[0].resourceKind, "media");
+  assert.equal(manifest.content[0].sha256, result.asset.sha256);
+  assert.equal(authorizationContext.target, "local-loopback-creator-node");
+  assert.equal(result.localOnly, true);
+  assert.equal(result.rightsStatus, "creator-assertion-not-independently-verified");
+  assert.equal(result.publicationId, "publication:hermit-episode-001");
+});
+
+test("requires an accepted review for the exact revision before any network request", async () => {
+  const calls = [];
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: successfulFetch(calls),
+    authorizePublication: async () => true
+  });
+  const input = fixture();
+  input.creatorReview = { ...input.creatorReview, decision: "changes-requested" };
+
+  await assert.rejects(adapter.publishReviewedDraft(input), /accepted Hermit review/);
+  assert.equal(calls.length, 0);
+});
+
+test("requires a creator rights assertion covering the exact draft and all sources", async () => {
+  const calls = [];
+  const source = {
+    id: "source:manual",
+    title: "Workshop manual",
+    url: "https://example.org/manual",
+    snippet: "A cited source.",
+    sourceName: "Example",
+    retrievedAt: "2026-12-13T23:00:00Z",
+    previewUrl: null
+  };
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: successfulFetch(calls),
+    authorizePublication: async () => true
+  });
+  const input = fixture({ sources: [source] });
+  input.rightsDeclaration.reviewedSourceIds = [];
+
+  await assert.rejects(adapter.publishReviewedDraft(input), /Every source/);
+  assert.equal(calls.length, 0);
+});
+
+test("requires trusted-host authorization and performs no upload when denied", async () => {
+  const calls = [];
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: successfulFetch(calls),
+    authorizePublication: async () => false
+  });
+
+  await assert.rejects(adapter.publishReviewedDraft(fixture()), error =>
+    error instanceof HermitCreatorNetworkHandoffError && error.code === "HOST_AUTHORIZATION_REQUIRED");
+  assert.equal(calls.length, 0);
+});
+
+test("refuses remote or non-loopback Creator Nodes", () => {
+  for (const baseUrl of [
+    "https://creator.example.com/",
+    "http://192.0.2.10:5080/",
+    "http://127.0.0.1.evil.example:5080/",
+    "http://user:password@127.0.0.1:5080/"
+  ]) {
+    assert.throws(() => createHermitCreatorNetworkLocalHostAdapter({
+      baseUrl, fetchImpl: async () => new Response(null, { status: 204 }),
+      authorizePublication: async () => true
+    }), /loopback/);
+  }
+});
+
+test("rejects a descriptor that does not match the exact uploaded bytes", async () => {
+  let calls = 0;
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: async () => {
+      calls += 1;
+      return jsonResponse(201, {
+        assetId: "asset:wrong",
+        mediaType: "text/markdown; charset=utf-8",
+        lengthBytes: 1,
+        sha256: "0".repeat(64)
+      });
+    },
+    authorizePublication: async () => true
+  });
+
+  await assert.rejects(adapter.publishReviewedDraft(fixture()), error =>
+    error instanceof HermitCreatorNetworkHandoffError &&
+    error.code === "ASSET_DESCRIPTOR_MISMATCH" && error.assetUploaded);
+  assert.equal(calls, 1);
+});
+
+test("reports an orphaned immutable asset if channel creation fails after upload", async () => {
+  const calls = [];
+  const fetchImpl = successfulFetch(calls);
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: async (url, init) => {
+      const response = await fetchImpl(url, init);
+      return new URL(url).pathname.includes("/v1/channels/")
+        ? new Response(null, { status: 412 })
+        : response;
+    },
+    authorizePublication: async () => true
+  });
+
+  await assert.rejects(adapter.publishReviewedDraft(fixture()), error =>
+    error instanceof HermitCreatorNetworkHandoffError &&
+    error.code === "PUBLICATION_FAILED_AFTER_ASSET_UPLOAD" && error.assetUploaded);
+  assert.equal(calls.length, 2);
+});
+
+test("does not allow non-private visibility for the local prototype", async () => {
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: async () => { throw new Error("must not send"); },
+    authorizePublication: async () => true
+  });
+  const input = fixture();
+  input.visibility = "public";
+  await assert.rejects(adapter.publishReviewedDraft(input), /unexpected|private|visibility/i);
+});
