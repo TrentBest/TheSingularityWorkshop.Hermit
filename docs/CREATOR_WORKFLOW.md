@@ -65,7 +65,7 @@ The host invokes `publishReviewedDraft` only after it has:
 
 The adapter then:
 - Accepts only the unauthenticated development Creator Node on HTTP loopback.
-- Converts the reviewed text draft and its source references to a Markdown asset.
+- Converts the reviewed text draft and its source references to a Markdown asset. The asset begins with a small YAML front matter envelope carrying Hermit's draft contract version, draft ID, exact reviewed revision ID, and selected content format (for example, `article` or `field-note`). These values travel with the finalized bytes; they do not create new CreatorNetwork manifest fields or alter `creator-network.channel/1`.
 - Uploads finalized bytes through the existing `PUT /v1/assets/{assetId}` route and checks the returned asset ID, media type, byte length, and SHA-256 against the exact uploaded bytes.
 - Creates a first `creator-network.channel/1` publication through the existing `PUT /v1/channels/{publicationId}` route using a create-only precondition.
 - Forces the local prototype's declared visibility to `private` and returns a separate handoff result; it does not mutate the immutable Hermit draft or pretend that the draft itself has become a published revision.
