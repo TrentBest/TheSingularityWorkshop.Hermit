@@ -38,29 +38,51 @@ jobs:
       - name: Build the existing CreatorNetwork Node
         run: dotnet build CreatorNetwork/src/CreatorNetwork.Node/CreatorNetwork.Node.csproj --configuration Release
 
-      - name: Start the loopback-only Creator Node
+      - name: Start source Creator Node
         env:
-          CREATORNETWORK_DATA: \${{ runner.temp }}/creatornetwork-hermit-proof
+          CREATORNETWORK_DATA: /tmp/creatornetwork-hermit-source
+          CREATORNETWORK_URL: http://127.0.0.1:5080
         run: |
-          nohup dotnet run --project CreatorNetwork/src/CreatorNetwork.Node/CreatorNetwork.Node.csproj --configuration Release --no-build > "$RUNNER_TEMP/creator-node.log" 2>&1 &
-          echo $! > "$RUNNER_TEMP/creator-node.pid"
+          nohup dotnet run --project CreatorNetwork/src/CreatorNetwork.Node/CreatorNetwork.Node.csproj --configuration Release --no-build --no-launch-profile > "$RUNNER_TEMP/creator-node-source.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/creator-node-source.pid"
           for attempt in $(seq 1 40); do
             if curl --fail --silent http://127.0.0.1:5080/health; then
               exit 0
             fi
             sleep 1
           done
-          cat "$RUNNER_TEMP/creator-node.log"
+          cat "$RUNNER_TEMP/creator-node-source.log"
           exit 1
 
-      - name: Publish, retrieve and verify the exact Hermit asset
+      - name: Start independent destination Creator Node
+        env:
+          CREATORNETWORK_DATA: /tmp/creatornetwork-hermit-destination
+          CREATORNETWORK_URL: http://127.0.0.1:5081
+        run: |
+          nohup dotnet run --project CreatorNetwork/src/CreatorNetwork.Node/CreatorNetwork.Node.csproj --configuration Release --no-build --no-launch-profile > "$RUNNER_TEMP/creator-node-destination.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/creator-node-destination.pid"
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:5081/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/creator-node-destination.log"
+          exit 1
+
+      - name: Publish, retrieve, and migrate the Hermit creator asset
         env:
           CREATORNETWORK_NODE_BASE_URL: http://127.0.0.1:5080/
-        run: node --test tests/creator-network-local-node.integration.test.mjs
+          CREATORNETWORK_SOURCE_BASE_URL: http://127.0.0.1:5080/
+          CREATORNETWORK_DESTINATION_BASE_URL: http://127.0.0.1:5081/
+        run: node --test tests/creator-network-local-node.integration.test.mjs tests/creator-network-local-migration.integration.test.mjs
 
-      - name: Stop the Creator Node
+      - name: Stop both Creator Nodes
         if: always()
         run: |
-          if [ -f "$RUNNER_TEMP/creator-node.pid" ]; then
-            kill "$(cat "$RUNNER_TEMP/creator-node.pid")" || true
+          if [ -f "$RUNNER_TEMP/creator-node-source.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/creator-node-source.pid")" || true
+          fi
+          if [ -f "$RUNNER_TEMP/creator-node-destination.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/creator-node-destination.pid")" || true
           fi
