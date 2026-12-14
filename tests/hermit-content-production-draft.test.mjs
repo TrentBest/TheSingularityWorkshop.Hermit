@@ -5,12 +5,13 @@ import { createHermitContentProductionJournal, createHermitContentProductionPlan
 
 const digest = "sha-256:" + "b".repeat(64);
 const sourceRevisions = { hermit: "a".repeat(40), gestures: "b".repeat(40), neuralNetworks: "c".repeat(40), visualize: "d".repeat(40), fsmApi: "e".repeat(40), microBundleDomain: "f".repeat(40) };
-function productionJournal({ narrativeAuthority = "local-outline" } = {}) {
+function productionJournal({ narrativeAuthority = "local-outline", format = "tutorial" } = {}) {
   // The StoryBuilder reference below is a synthetic shape fixture only; no live StoryBuilder plan DTO/adapter exists.
   const plan = createHermitContentProductionPlan({
     productionId: "production-draft-1",
     title: "A neural network, explained by making",
     objective: "Explain a bounded inference result without claiming training.",
+    format,
     narrativeAuthority,
     storyPlanRef: narrativeAuthority === "storybuilder" ? {
       storyId: "story-neural",
@@ -41,7 +42,7 @@ function productionJournal({ narrativeAuthority = "local-outline" } = {}) {
 test("production journal becomes an unpublished text draft with pinned story and evidence lineage", () => {
   const draft = createHermitCreatorDraftFromProduction({ journal: productionJournal(), draftId: "draft-production-1" });
   assert.equal(draft.status, "draft");
-  assert.equal(draft.format, "other");
+  assert.equal(draft.format, "tutorial");
   assert.equal(draft.publication.status, "not-published");
   assert.equal(draft.creatorReview.status, "pending");
   assert.equal(draft.rightsReview.status, "pending");
