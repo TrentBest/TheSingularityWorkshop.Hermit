@@ -15,7 +15,7 @@ test("Hermit publishes and independently retrieves an exact revision from the re
       draftId: "draft:hermit-e2e-001",
       title: "Hermit's First CreatorNetwork Dispatch",
       description: "A live local integration proof.",
-      format: "field-note"
+      format: "tutorial"
     },
     generateText: async request => request.purpose === "topic"
       ? "How a creator keeps a portable origin for their work."
@@ -96,5 +96,10 @@ test("Hermit publishes and independently retrieves an exact revision from the re
   const mediaBytes = Buffer.from(await mediaResponse.arrayBuffer());
   assert.equal(mediaBytes.length, reference.lengthBytes);
   assert.equal(createHash("sha256").update(mediaBytes).digest("hex"), reference.sha256);
-  assert.match(mediaBytes.toString("utf8"), /Hermit's First CreatorNetwork Dispatch/);
+  const publishedMarkdown = mediaBytes.toString("utf8");
+  assert.match(publishedMarkdown, /Hermit's First CreatorNetwork Dispatch/);
+  assert.match(publishedMarkdown, /  contract_version: "1.1.0"/);
+  assert.match(publishedMarkdown, /  draft_id: "draft:hermit-e2e-001"/);
+  assert.match(publishedMarkdown, /  revision_id: "revision:hermit-e2e-001:1"/);
+  assert.match(publishedMarkdown, /  format: "tutorial"/);
 });
