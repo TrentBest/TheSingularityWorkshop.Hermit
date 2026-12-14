@@ -146,6 +146,7 @@ jobs:
           test -s _site/src/hermit-creator-draft.js
           test -s _site/src/hermit-creator-workflow.js
           test -s _site/src/hermit-creator-journal.js
+          test -s _site/src/hermit-creator-journal-repository.js
           test -s _site/src/portable-bot-package.js
           test -s _site/assets/hermit-portable-build.js
           test -s _site/docs/PORTABLE_BOT_PACKAGE.md
