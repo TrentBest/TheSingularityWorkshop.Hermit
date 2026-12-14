@@ -187,6 +187,7 @@ export function createHermitCreatorNetworkLocalHostAdapter({
       publicationId,
       assetId,
       updatedAt,
+      visibility = "private",
       signal
     } = {}) {
       dataRecord(draft, "draft");
@@ -203,7 +204,9 @@ export function createHermitCreatorNetworkLocalHostAdapter({
       const rights = snapshotRightsAssertion(rightsDeclaration, draft, safeRevisionId);
       const identity = snapshotIdentity(creatorIdentity);
       const timestamp = validTimestamp(updatedAt, "updatedAt");
-      const visibility = "private";
+      if (visibility !== "private") {
+        throw new TypeError("The local Creator Node handoff supports private visibility only.");
+      }
 
       const authorizationContext = Object.freeze({
         draftId: draft.draftId,
