@@ -21,6 +21,19 @@ test("creates immutable revisions with a frozen content snapshot", () => {
   assert.equal(first.draft.rightsReview.status, "pending");
 });
 
+test("preserves legacy v1.0.0 creator drafts in immutable revision snapshots", () => {
+  const legacy = createHermitCreatorDraft({
+    draftId: "legacy:field-note", title: "Legacy Field Note",
+    format: "field-note", body: "An existing v1.0.0 draft.",
+    contractVersion: "1.0.0"
+  });
+  const snapshot = createHermitCreatorRevision({
+    revisionId: "legacy-revision-1", createdAt: "2026-12-06T10:00:00Z", draft: legacy
+  });
+  assert.equal(snapshot.draft.contractVersion, "1.0.0");
+  assert.equal(snapshot.draft.format, "field-note");
+});
+
 test("rejects malformed revision identity, timestamps, and hostile draft records", () => {
   assert.throws(() => revision("../r1", null, "x", "2026-12-06T10:00:00Z"), /unsupported characters/);
   assert.throws(() => revision("r1", null, "x", "not-a-date"), /timestamp/);
