@@ -79,13 +79,14 @@ The Hermit .NET WebAssembly embodied-reach exhibit is a separate proof of bounde
 
 ## Delivery sequence
 
-1. Receive StoryBuilder's canonical scene/beat plan.
-2. Audit BLACKOUT PROTOCOL as a renderer/input reference and inspect Renderer/Visualize contracts for supported reuse.
-3. Build an isolated true-3D Workshop scene vertical slice and automated renderer/input tests.
-4. Bring Hermit's 3D character representation and the checkers table into world space.
-5. Add cinematic beats, diegetic context, captions, mobile controls and accessibility paths.
-6. Align README, architecture, Pages and capability documentation with exact implementation evidence.
-7. Build and inspect the exact Pages artifact. Do not deploy until the artifact and manual review satisfy the gates.
+1. **Completed:** adopt StoryBuilder's canonical `storybuilder.authored-scene-beat.v1` contract through Hermit's strict, read-only, file-mediated consumer. The consumer preserves exact manifest bytes/digest, trusted source commit, workspace/scene/revision identity, beat UUIDs and authored order, text alternatives, and the distinct `storySceneRef` through production/journal validation. See [consumer contract](STORYBUILDER_SCENE_BEAT_CONSUMER.md) and its deterministic tests.
+2. **In progress upstream:** obtain a Hermit-specific first-contact scene proposal from StoryBuilder. [StoryBuilder #48](https://github.com/TrentBest/StoryBuilder/issues/48) now has a request for a six-beat proposal in the v1 manifest shape, marked `readyForReview` with proposed beats; it is not accepted canon. Hermit will pin and map the exact exported bytes only after the proposal exists and receives owner review.
+3. **Completed audit:** inspect BLACKOUT PROTOCOL as an input/accessibility reference and inspect Renderer/Visualize contracts and browser samples. No duplicate renderer is being added to Hermit.
+4. **Blocked on shared owner seam:** Visualize must provide the reusable browser WebGPU backend/host path that consumes a Renderer-adapted `VisualizerFrame`, logical resource catalog and provenance sidecar. Visualize issue [#62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62) tracks this. The current Starbase 01 and Soldier Field runners are browser 3D samples, not that generic frame path.
+5. Build the true-3D Workshop vertical slice through the approved Visualize path, while the Experience host owns FPS input/camera lifecycle, focus, collision/reachability and accessibility.
+6. Bring Hermit's character representation and the checkers table into world space; retain `src/checkers-game.js` as the authoritative rules engine.
+7. Add canonical cinematic beats, diegetic context, captions, mobile controls and accessibility paths; align all documentation to verified behavior.
+8. Build and inspect the exact Pages artifact. Do not deploy until the artifact and manual review satisfy the gates.
 
 
 ## Current cross-repository renderer audit — 2026-12-13
@@ -117,3 +118,12 @@ Hermit's Pages workflow currently pins Visualize source at `4f0ad4a7762b86045945
 - StoryBuilder issue [#48](https://github.com/TrentBest/StoryBuilder/issues/48) remains the canonical first-contact scene/beat plan dependency. The plan must be owner-reviewed before Hermit maps its beats into the Pages sequence.
 
 Until the Visualize browser frame/backend handoff and StoryBuilder plan are available, the root route remains the existing 2.5D prototype and the true-3D gate remains open. This is an explicit implementation blocker, not a claim of completed 3D integration.
+
+
+## Current delivery checkpoint — 2026-12-14
+
+- Hermit's latest Pages build [run #815](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49188740328), at source `2d3cf57d54f18c7c3f5ef7335f29db2a42bdf3cc`, completed successfully. The assembly, exact-source stamping, browser-hosted embodied-reach build, runtime/learning checks, static showcase assembly and artifact upload all passed. The separate deploy job was **skipped** by the manual gate. This is an artifact build, not a public deployment.
+- Exact-head [Verify #883](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49188739965), [Sith Policy #927](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49188740137), and the [CreatorNetwork local creator/origin proof #19](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49188740004) succeeded at the same source commit.
+- The StoryBuilder v1 consumer is implemented; the Hermit-specific authored scene is still a requested proposal. The proposal request is recorded in [StoryBuilder #48](https://github.com/TrentBest/StoryBuilder/issues/48#issuecomment-7684818281).
+- The primary Pages route remains the raycast-style 2.5D prototype. The true-3D gate is still open. No WebGPU renderer handoff, production Hermit 3D rig, Physics-backed locomotion/collision, or approved canonical first-contact plan is claimed.
+- No deployment, release, package publication, merge, branch deletion, or `master` mutation was performed.
