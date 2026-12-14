@@ -130,6 +130,18 @@ function snapshotRightsAssertion(value, draft, revisionId) {
 }
 
 function serializeDraft(draft, rightsDeclaration) {
+  // Preserve Hermit's selected content form and immutable source revision in the
+  // finalized Markdown asset without inventing a CreatorNetwork wire-schema field.
+  const frontMatter = [
+    "---",
+    "hermit_draft:",
+    "  contract_version: " + JSON.stringify(draft.contractVersion),
+    "  draft_id: " + JSON.stringify(draft.draftId),
+    "  revision_id: " + JSON.stringify(rightsDeclaration.revisionId),
+    "  format: " + JSON.stringify(draft.format),
+    "---",
+    ""
+  ];
   const sections = [
     "# " + draft.title,
     draft.description ? draft.description : "",
@@ -150,7 +162,9 @@ function serializeDraft(draft, rightsDeclaration) {
   }
   sections.push("", "---", "",
     "_Prepared with Hermit. Creator review recorded for revision " + rightsDeclaration.revisionId + "._");
-  return sections.filter((line, index) => line !== "" || (index > 0 && sections[index - 1] !== "")).join("\n") + "\n";
+  return frontMatter.concat(
+    sections.filter((line, index) => line !== "" || (index > 0 && sections[index - 1] !== ""))
+  ).join("\n") + "\n";
 }
 
 async function responseJson(response, label) {
