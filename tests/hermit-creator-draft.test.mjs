@@ -16,6 +16,17 @@ test("packages a Hermit creation as an immutable, unpublished creator draft", ()
   });
   assert.equal(draft.contractVersion, "1.1.0");
   assert.equal(draft.status, "draft");
+  const tutorial = createHermitCreatorDraft({
+    draftId: "tutorial:creator-network", title: "Publishing a Workshop tutorial",
+    format: "tutorial", body: "Step-by-step tutorial content."
+  });
+  assert.equal(tutorial.format, "tutorial");
+  assert.equal(tutorial.contractVersion, "1.1.0");
+  assert.throws(() => createHermitCreatorDraft({
+    draftId: "legacy:unsupported", title: "Legacy format",
+    format: "tutorial", body: "Not valid in v1.",
+    contractVersion: "1.0.0"
+  }), /selected.*version/);
   assert.equal(draft.publication.status, "not-published");
   assert.equal(draft.authorship.agent, "Hermit");
   assert.equal(draft.creatorReview.status, "pending");
