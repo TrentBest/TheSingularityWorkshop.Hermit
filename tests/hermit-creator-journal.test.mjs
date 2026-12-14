@@ -32,6 +32,10 @@ test("preserves legacy v1.0.0 creator drafts in immutable revision snapshots", (
   });
   assert.equal(snapshot.draft.contractVersion, "1.0.0");
   assert.equal(snapshot.draft.format, "field-note");
+  const journal = createHermitCreatorJournal({ journalId: "legacy-journal", revisions: [snapshot] });
+  const imported = parseHermitCreatorJournalJson(JSON.stringify(journal));
+  assert.equal(imported.revisions[0].draft.contractVersion, "1.0.0");
+  assert.equal(imported.revisions[0].draft.format, "field-note");
 });
 
 test("rejects malformed revision identity, timestamps, and hostile draft records", () => {
