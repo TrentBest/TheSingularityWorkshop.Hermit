@@ -47,22 +47,41 @@ Draft metadata is validated before the model is invoked; unknown, hidden, and ac
 
 Hermit's next creative direction is a tool-led, narrated production session: StoryBuilder may supply the canonical episode plan; FSM_NeuralNetworks validates/evaluates the exact model graph and returns output plus trace; Hermit chooses a focus and invokes registered creator authoring capabilities; and the commentary track explains only evidenced steps/results. The same process can produce a podcast/tutorial now and later narrate the construction of a city from domain-owned digital building blocks. See [Narrated Content Production](CONTENT_PRODUCTION.md) for the trust, artifact-lineage, and acceptance contract and [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13).
 
-This does not move media authoring into CreatorNetwork. CreatorNetwork remains publication, provenance/rights declaration, discovery and migration. Actual audio/video/image authoring and capture stay with registered authoring tools and host adapters. The current Hermit creator workflow still has no live media generation, capture, or publication integration.
+This does not move media authoring into CreatorNetwork. CreatorNetwork remains publication, provenance/rights declaration, discovery and migration. Actual audio/video/image authoring and capture stay with registered authoring tools and host adapters. A bounded local text-publication handoff now exists as a host-owned adapter; it does not add media generation, capture, remote hosting, or production identity/rights enforcement.
 
 ## Mapping to CreatorNetwork
 
-CreatorNetwork currently has one authoritative publication contract, creator-network.channel/1, based on its existing ChannelPublication DTO. Hermit must not create a competing channel/publication DTO or duplicate that contract.
+CreatorNetwork has one authoritative publication contract, `creator-network.channel/1`, based on its existing `ChannelPublication` DTO. Hermit does not define a competing channel/publication DTO.
 
-A future, separately authorized host adapter may:
-1. Present the Hermit draft for creator review and edits.
-2. Resolve the creator's approved Profiles persona/projection.
-3. Obtain explicit, resource-scoped rights/attribution declarations and record unresolved claims as unresolved.
-4. Ask the creator to choose the intended audience and origin/host.
-5. Pass finalized media to the owning media provider, if there is media.
-6. Map approved references and metadata into the existing ChannelPublication shape.
-7. Require a separate explicit publish action, then retain the provider's actual result as evidence.
+### Local text-publication host adapter — 2026-12-14
 
-The mapping is not implemented here. CreatorNetwork's local Creator Node is documented as loopback-only and unauthenticated; it must not be exposed to a network or treated as production publishing infrastructure. Its current recorded-media slice is not an editor, capture engine, transcoder, audio generator, or playback implementation.
+`src/creator-network-local-host-adapter.js` now provides a deliberately narrow host-side proof using CreatorNetwork's existing endpoints and contract. It is not called by the model or creative-session planner.
+
+The host invokes `publishReviewedDraft` only after it has:
+1. Bound an accepted Hermit review to the exact immutable draft revision and authenticated reviewer.
+2. Supplied an approved, publication-safe creator identity projection; Hermit does not infer identity from a model response or local username.
+3. Obtained a creator rights assertion for the exact draft/revision and an explicit review of every attached source ID. This is a creator assertion, not independent ownership, license, or legal verification.
+4. Authorized this exact publication through the required host-owned `authorizePublication` callback.
+
+The adapter then:
+- Accepts only the unauthenticated development Creator Node on HTTP loopback.
+- Converts the reviewed text draft and its source references to a Markdown asset.
+- Uploads finalized bytes through the existing `PUT /v1/assets/{assetId}` route and checks the returned asset ID, media type, byte length, and SHA-256 against the exact uploaded bytes.
+- Creates a first `creator-network.channel/1` publication through the existing `PUT /v1/channels/{publicationId}` route using a create-only precondition.
+- Forces the local prototype's declared visibility to `private` and returns a separate handoff result; it does not mutate the immutable Hermit draft or pretend that the draft itself has become a published revision.
+
+No CreatorNetwork endpoint, public wire schema, media authoring engine, or discovery service was added. The Markdown asset is a first article/tutorial-script proof, not a produced video, podcast recording, screen capture, or playable Experience.
+
+### Explicit limits
+
+- The local Node remains unauthenticated and loopback-only. Its visibility field is publication metadata, not an access-control enforcement mechanism; the loopback boundary is what prevents remote access in this prototype.
+- The adapter does not authenticate creators/reviewers. The host callback and identity projection must be bound to a real authenticated host session.
+- A creator rights assertion is not proof of ownership or permission. The current publication contract stores generic attribution, not a structured rights decision; no independent rights evaluator, moderation, dispute, or takedown process exists.
+- The first slice supports create-only revision 1 and private local text assets. It does not support remote hosts, updates, unpublish/delete, public discovery, or audience delivery.
+- If upload succeeds but channel creation fails, the immutable media asset remains orphaned; the current Node exposes no asset-delete operation.
+- The adapter's deterministic tests use a fake HTTP transport. A live integration test against the actual .NET Creator Node remains required before treating the round trip as verified.
+
+This is an opt-in host adapter, not Hermit's publication authority. The creator and host must separately approve the handoff; a model cannot grant itself that authority.
 
 ## Content and media are separate
 
