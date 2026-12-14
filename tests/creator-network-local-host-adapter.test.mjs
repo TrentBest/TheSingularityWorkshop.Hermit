@@ -86,7 +86,13 @@ test("publishes one reviewed text draft through existing local CreatorNetwork en
   assert.equal(calls[0].init.method, "PUT");
   assert.equal(calls[0].url.pathname, "/v1/assets/asset%3Ahermit-episode-001");
   assert.equal(calls[0].init.headers["Content-Type"], "text/markdown; charset=utf-8");
-  assert.match(Buffer.from(calls[0].init.body).toString("utf8"), /The Workshop Is the Story/);
+  const markdown = Buffer.from(calls[0].init.body).toString("utf8");
+  assert.match(markdown, /The Workshop Is the Story/);
+  assert.match(markdown, /^hermit_draft:\n/m);
+  assert.match(markdown, /  contract_version: "1\\.0\\.0"/);
+  assert.match(markdown, /  draft_id: "draft:hermit-episode-001"/);
+  assert.match(markdown, /  revision_id: "revision:hermit-episode-001:1"/);
+  assert.match(markdown, /  format: "field-note"/);
   assert.equal(calls[1].init.method, "PUT");
   assert.equal(calls[1].init.headers["If-None-Match"], "*");
 
