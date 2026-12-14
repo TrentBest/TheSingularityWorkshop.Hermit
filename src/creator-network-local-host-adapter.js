@@ -273,7 +273,35 @@ export function createHermitCreatorNetworkLocalHostAdapter({
           resourceKind: "media",
           version: null
         })]),
-        attribution: ATTRIBUTION
+        attribution: ATTRIBUTION,
+        // JsonSerializerDefaults.Web serializes enums numerically in the current channel/1 host.
+        // These are creator assertions attached to this exact finalized artifact, not verified grants.
+        rightsDeclarations: Object.freeze([Object.freeze({
+          declarationId: "rights:" + safePublicationId + ":1",
+          resourceId: descriptor.assetId,
+          rightsHolderId: identity.id,
+          grantedActions: Object.freeze([0, 1]), // Host, Display
+          status: 0, // Asserted
+          audienceScope: "private"
+        })]),
+        provenanceRecords: Object.freeze([Object.freeze({
+          recordId: "provenance:" + safePublicationId + ":1",
+          outputContentId: descriptor.assetId,
+          actorId: "agent:hermit",
+          originatorId: identity.id,
+          originatorStatus: 0, // Claimed
+          operation: "assisted-authoring",
+          occurredAt: rights.assertedAt,
+          inputs: Object.freeze(draft.provenance.sources.map(source => Object.freeze({
+            kind: 3, // ExternalEvidence
+            id: source.id
+          }))),
+          changes: Object.freeze([
+            "Hermit-assisted text draft reviewed by the host and creator for this exact immutable draft revision."
+          ]),
+          toolName: "Hermit",
+          toolVersion: draft.contractVersion
+        })])
       });
 
       if (signal?.aborted) throw signal.reason ?? new DOMException("Publication cancelled.", "AbortError");
