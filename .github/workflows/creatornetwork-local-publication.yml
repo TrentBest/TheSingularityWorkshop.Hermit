@@ -1,0 +1,66 @@
+name: Hermit × CreatorNetwork local publication proof
+
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-publication-roundtrip:
+    name: Build Creator Node and verify Hermit publication round trip
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Hermit
+        uses: actions/checkout@v4
+
+      - name: Check out CreatorNetwork development
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.CreatorNetwork
+          ref: development
+          path: CreatorNetwork
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build the existing CreatorNetwork Node
+        run: dotnet build CreatorNetwork/src/CreatorNetwork.Node/CreatorNetwork.Node.csproj --configuration Release
+
+      - name: Start the loopback-only Creator Node
+        env:
+          CREATORNETWORK_DATA: \${{ runner.temp }}/creatornetwork-hermit-proof
+        run: |
+          nohup dotnet run --project CreatorNetwork/src/CreatorNetwork.Node/CreatorNetwork.Node.csproj --configuration Release --no-build > "$RUNNER_TEMP/creator-node.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/creator-node.pid"
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:5080/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/creator-node.log"
+          exit 1
+
+      - name: Publish, retrieve and verify the exact Hermit asset
+        env:
+          CREATORNETWORK_NODE_BASE_URL: http://127.0.0.1:5080/
+        run: node --test tests/creator-network-local-node.integration.test.mjs
+
+      - name: Stop the Creator Node
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/creator-node.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/creator-node.pid")" || true
+          fi
