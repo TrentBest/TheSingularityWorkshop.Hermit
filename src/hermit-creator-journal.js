@@ -45,6 +45,7 @@ function snapshotDraft(value) {
     throw new TypeError("Imported draft authority and review states must match the unpublished creator-draft contract.");
   }
   return createHermitCreatorDraft({
+    contractVersion: draft.contractVersion,
     draftId: draft.draftId,
     title: draft.title,
     description: draft.description,
