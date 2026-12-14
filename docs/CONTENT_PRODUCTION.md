@@ -23,7 +23,7 @@ A later episode may show Hermit composing a city from Workshop digital building 
 8. **Review** — Hermit reflects and proposes a bounded revision. Creator draft and journal factories preserve immutable revisions and source provenance. The human creator reviews the content and rights separately.
 9. **Handoff** — only a trusted host may map approved, finalized asset references to CreatorNetwork's existing publication contract after explicit authorization.
 
-The loop is finite and budgeted. The production journal enforces the declared tool-call count and elapsed-duration limits, requires each invocation to use a capability named by its segment, and rejects non-chronological events. A failed or unavailable tool is reported as failed/unavailable; Hermit does not invent an output and continue as if the step succeeded. A failed or cancelled result cannot be relabelled as verified.
+The loop is finite and budgeted. The production journal enforces the declared tool-call count and elapsed-duration limits, requires each invocation to use a capability named by its segment, and rejects non-chronological events. The production-to-draft handoff preserves the plan's content intent: `tutorial` remains `tutorial`, `podcast` becomes a text `podcast-script`, `video` becomes a text `video-script`, `interactive-experience` becomes an `interactive-concept`, and `other` remains `other`. These are creator-draft content forms, not claims that the corresponding media has been rendered or recorded. A failed or unavailable tool is reported as failed/unavailable; Hermit does not invent an output and continue as if the step succeeded. A failed or cancelled result cannot be relabelled as verified.
 
 ## StoryBuilder's role
 
