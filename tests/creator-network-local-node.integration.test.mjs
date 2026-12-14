@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { createHermitCreatorDraft } from "../src/hermit-creator-draft.js";
+import { createHermitCreatorWorkflow } from "../src/hermit-creator-workflow.js";
 import { createHermitCreatorReview } from "../src/hermit-creator-journal.js";
 import { createHermitCreatorNetworkLocalHostAdapter } from "../src/creator-network-local-host-adapter.js";
 
@@ -9,13 +9,21 @@ const baseUrl = process.env.CREATORNETWORK_NODE_BASE_URL;
 test("Hermit publishes and independently retrieves an exact revision from the real Creator Node", {
   skip: !baseUrl
 }, async () => {
-  const draft = createHermitCreatorDraft({
-    draftId: "draft:hermit-e2e-001",
-    title: "Hermit's First CreatorNetwork Dispatch",
-    description: "A live local integration proof.",
-    format: "field-note",
-    body: "This text was uploaded as finalized media and bound to a CreatorNetwork channel publication."
+  const workflow = await createHermitCreatorWorkflow({
+    maxRevisions: 0,
+    draftMetadata: {
+      draftId: "draft:hermit-e2e-001",
+      title: "Hermit's First CreatorNetwork Dispatch",
+      description: "A live local integration proof.",
+      format: "field-note"
+    },
+    generateText: async request => request.purpose === "topic"
+      ? "How a creator keeps a portable origin for their work."
+      : "This tutorial draft was created by Hermit's bounded creative workflow, reviewed by the host, and uploaded as finalized media to a local CreatorNetwork Node."
   });
+  const draft = workflow.draft;
+  assert.equal(workflow.session.trace.length, 2);
+  assert.match(draft.body, /Hermit's bounded creative workflow/);
   const revisionId = "revision:hermit-e2e-001:1";
   const creatorReview = createHermitCreatorReview({
     reviewId: "review:hermit-e2e-001:1",
