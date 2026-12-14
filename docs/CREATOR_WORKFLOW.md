@@ -25,7 +25,7 @@ This document defines the Hermit-side handoff. It does not extend CreatorNetwork
 
 The module `src/hermit-creator-draft.js` exports `createHermitCreatorDraft` and `createHermitCreatorDraftFromSession`. They package a completed creative result as a bounded, immutable, data-only draft. The companion `src/hermit-creator-journal.js` exports `createHermitCreatorRevision`, `createHermitCreatorReview`, and `createHermitCreatorJournal` to create immutable revision snapshots, host-attributed review records (with authentication performed by the host before record creation), and a validated journal projection. See [Creator revisions and review journal](CREATOR_JOURNAL.md).
 
-- Creator-supplied draft ID, title, optional description and selected content form.
+- Creator-supplied draft ID, title, optional description and selected content form. Draft contract `1.1.0` adds explicit `tutorial`, `podcast-script`, and `video-script` forms while retaining the prior `1.0.0` field set for imported journals; existing `article`, `field-note`, `story`, `poem`, `diagram-brief`, `interactive-concept`, and `other` forms remain supported.
 - Complete draft body.
 - Explicit Hermit authorship contribution label.
 - Bounded HTTPS source snapshots with retrieval/preview metadata where available.
