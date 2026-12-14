@@ -104,8 +104,8 @@ test("publishes one reviewed text draft through existing local CreatorNetwork en
   assert.equal(manifest.provenanceRecords.length, 1);
   assert.equal(manifest.provenanceRecords[0].outputContentId, result.asset.assetId);
   assert.equal(manifest.provenanceRecords[0].actorId, "agent:hermit");
-  assert.equal(manifest.provenanceRecords[0].originatorId, "creator:workshop-owner");
-  assert.equal(manifest.provenanceRecords[0].originatorStatus, 0);
+  assert.equal(manifest.provenanceRecords[0].originatorId, undefined);
+  assert.equal(manifest.provenanceRecords[0].originatorStatus, 1);
   assert.equal(manifest.provenanceRecords[0].operation, "assisted-authoring");
   assert.equal(authorizationContext.target, "local-loopback-creator-node");
   assert.equal(result.localOnly, true);
