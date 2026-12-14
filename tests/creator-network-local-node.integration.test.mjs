@@ -80,7 +80,8 @@ test("Hermit publishes and independently retrieves an exact revision from the re
   assert.equal(publication.provenanceRecords.length, 1);
   assert.equal(publication.provenanceRecords[0].outputContentId, assetId);
   assert.equal(publication.provenanceRecords[0].actorId, "agent:hermit");
-  assert.equal(publication.provenanceRecords[0].originatorId, "creator:integration-test");
+  assert.equal(publication.provenanceRecords[0].originatorId, undefined);
+  assert.equal(publication.provenanceRecords[0].originatorStatus, 1);
 
   const reference = publication.content[0];
   assert.equal(reference.id, assetId);
