@@ -57,7 +57,10 @@ export function createHermitCreatorDraft({
   const safeTitle = boundedText(title, "Title", MAX_TITLE);
   const safeDescription = boundedText(description, "Description", MAX_DESCRIPTION, { optional: true });
   const safeBody = boundedText(body, "Body", MAX_BODY);
-  if (!FORMATS.has(format)) throw new TypeError("Format is not supported by the Hermit creator draft contract.");
+  const supportedFormats = contractVersion === "1.0.0" ? FORMATS_V1 :
+    contractVersion === DRAFT_CONTRACT_VERSION ? FORMATS_V1_1 : null;
+  if (!supportedFormats) throw new TypeError("Creator draft contract version is unsupported.");
+  if (!supportedFormats.has(format)) throw new TypeError("Format is not supported by the selected Hermit creator draft contract version.");
   if (!Array.isArray(sources) || sources.length > MAX_SOURCES) throw new RangeError("Sources must contain at most " + MAX_SOURCES + " records.");
   const sourceSnapshots = sources.map(snapshotSource);
   if (new Set(sourceSnapshots.map(source => source.id)).size !== sourceSnapshots.length) {
