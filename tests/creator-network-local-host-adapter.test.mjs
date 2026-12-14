@@ -89,7 +89,7 @@ test("publishes one reviewed text draft through existing local CreatorNetwork en
   const markdown = Buffer.from(calls[0].init.body).toString("utf8");
   assert.match(markdown, /The Workshop Is the Story/);
   assert.match(markdown, /^hermit_draft:\n/m);
-  assert.ok(markdown.includes('  contract_version: "1.0.0"'));
+  assert.ok(markdown.includes('  contract_version: "1.1.0"'));
   assert.match(markdown, /  draft_id: "draft:hermit-episode-001"/);
   assert.match(markdown, /  revision_id: "revision:hermit-episode-001:1"/);
   assert.match(markdown, /  format: "field-note"/);
