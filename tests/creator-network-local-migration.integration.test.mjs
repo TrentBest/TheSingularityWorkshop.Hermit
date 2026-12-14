@@ -93,4 +93,8 @@ test("Hermit migrates a private publication between two independent local Creato
   assert.equal(sourcePublication.content[0].sha256, destinationPublication.content[0].sha256);
   assert.notEqual(sourcePublication.content[0].sourceUri, destinationPublication.content[0].sourceUri);
   assert.equal(destinationPublication.content[0].sourceUri.startsWith(new URL(destinationBaseUrl).origin), true);
+  assert.deepEqual(destinationPublication.rightsDeclarations, sourcePublication.rightsDeclarations);
+  assert.deepEqual(destinationPublication.provenanceRecords, sourcePublication.provenanceRecords);
+  assert.equal(destinationPublication.rightsDeclarations[0].resourceId, assetId);
+  assert.equal(destinationPublication.provenanceRecords[0].outputContentId, assetId);
 });
