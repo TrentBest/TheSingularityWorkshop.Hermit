@@ -38,7 +38,7 @@ function snapshotDraft(value) {
   const creatorReview = ownDataRecord(draft.creatorReview, "Creator review state");
   const rightsReview = ownDataRecord(draft.rightsReview, "Rights review state");
   const publication = ownDataRecord(draft.publication, "Publication state");
-  if (draft.contractVersion !== "1.0.0" || draft.status !== "draft" ||
+  if (!["1.0.0", "1.1.0"].includes(draft.contractVersion) || draft.status !== "draft" ||
       authorship.agent !== "Hermit" || authorship.contribution !== "AI-generated draft; creator review pending" ||
       provenance.sourceClaimsVerified !== false || creatorReview.status !== "pending" ||
       rightsReview.status !== "pending" || publication.status !== "not-published") {
