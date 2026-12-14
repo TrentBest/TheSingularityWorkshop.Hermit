@@ -126,11 +126,19 @@ export function createHermitCreatorDraftFromProduction({ journal, draftId, descr
     "- Creator review and rights review remain pending; publication remains disabled."
   ].join("\n");
 
+  const draftFormat = ({
+    tutorial: "tutorial",
+    podcast: "podcast-script",
+    video: "video-script",
+    "interactive-experience": "interactive-concept",
+    other: "other"
+  })[plan.format];
+
   return createHermitCreatorDraft({
     draftId,
     title: "Production notes: " + plan.title,
     description: description || "Evidence-linked text draft from Hermit's content-production journal.",
-    format: "other",
+    format: draftFormat,
     body,
     sources: [],
     audienceIntent: null
