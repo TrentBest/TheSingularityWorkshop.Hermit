@@ -54,6 +54,24 @@ test("production journal becomes an unpublished text draft with pinned story and
   assert.match(draft.body, /contains no generated media bytes/);
 });
 
+test("production-to-draft handoff preserves each declared production content format", () => {
+  const cases = [
+    ["tutorial", "tutorial"],
+    ["podcast", "podcast-script"],
+    ["video", "video-script"],
+    ["interactive-experience", "interactive-concept"],
+    ["other", "other"]
+  ];
+  for (const [productionFormat, draftFormat] of cases) {
+    const draft = createHermitCreatorDraftFromProduction({
+      journal: productionJournal({ format: productionFormat }),
+      draftId: "draft-format-" + productionFormat
+    });
+    assert.equal(draft.format, draftFormat, productionFormat);
+    assert.equal(draft.contractVersion, "1.1.0");
+  }
+});
+
 test("production-to-draft handoff preserves a host-supplied StoryBuilder reference fixture", () => {
   const draft = createHermitCreatorDraftFromProduction({
     journal: productionJournal({ narrativeAuthority: "storybuilder" }),
