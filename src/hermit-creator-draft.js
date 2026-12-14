@@ -70,7 +70,7 @@ export function createHermitCreatorDraft({
     throw new TypeError("Audience intent must be private, unlisted, public, or null.");
   }
   return Object.freeze({
-    contractVersion: "1.0.0",
+    contractVersion,
     draftId: id,
     status: "draft",
     title: safeTitle,
