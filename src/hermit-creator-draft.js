@@ -49,7 +49,8 @@ function snapshotSource(source, index) {
 
 /** Package a creative session as a bounded, immutable, unpublished work draft. */
 export function createHermitCreatorDraft({
-  draftId, title, description = "", format = "article", body, sources = [], audienceIntent = null
+  draftId, title, description = "", format = "article", body, sources = [], audienceIntent = null,
+  contractVersion = DRAFT_CONTRACT_VERSION
 } = {}) {
   const id = boundedText(draftId, "Draft id", 120);
   if (!/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(id)) throw new TypeError("Draft id contains unsupported characters.");
