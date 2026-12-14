@@ -1,4 +1,4 @@
-name: Hermit × CreatorNetwork local publication proof
+name: Hermit × CreatorNetwork local creator and origin proof
 
 on:
   push:
@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  local-publication-roundtrip:
-    name: Build Creator Node and verify Hermit publication round trip
+  local-creator-origin-proof:
+    name: Build two Creator Nodes and verify publication migration
     runs-on: ubuntu-latest
     steps:
       - name: Check out Hermit
