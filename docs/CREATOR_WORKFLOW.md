@@ -79,7 +79,7 @@ No CreatorNetwork endpoint, public wire schema, media authoring engine, or disco
 - A creator rights assertion is not proof of ownership or permission. The current publication contract stores generic attribution, not a structured rights decision; no independent rights evaluator, moderation, dispute, or takedown process exists.
 - The first slice supports create-only revision 1 and private local text assets. It does not support remote hosts, updates, unpublish/delete, public discovery, or audience delivery.
 - If upload succeeds but channel creation fails, the immutable media asset remains orphaned; the current Node exposes no asset-delete operation.
-- The adapter's deterministic tests use a fake HTTP transport. A live integration test against the actual .NET Creator Node remains required before treating the round trip as verified.
+- The adapter has deterministic fake-transport unit tests and a separate cross-repository integration workflow. [Run 49187537817](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49187537817) built the actual CreatorNetwork .NET Node, started it on loopback, published the Hermit test draft, independently retrieved the channel and media bytes, and verified the exact length and SHA-256. This proves the local loopback path only; it does not establish production hosting, identity, rights enforcement, or discovery.
 
 This is an opt-in host adapter, not Hermit's publication authority. The creator and host must separately approve the handoff; a model cannot grant itself that authority.
 
