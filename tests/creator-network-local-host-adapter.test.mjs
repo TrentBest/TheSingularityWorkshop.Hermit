@@ -84,7 +84,7 @@ test("publishes one reviewed text draft through existing local CreatorNetwork en
 
   assert.equal(calls.length, 2);
   assert.equal(calls[0].init.method, "PUT");
-  assert.equal(calls[0].url.pathname, "/v1/assets/asset:hermit-episode-001");
+  assert.equal(calls[0].url.pathname, "/v1/assets/asset%3Ahermit-episode-001");
   assert.equal(calls[0].init.headers["Content-Type"], "text/markdown; charset=utf-8");
   assert.match(Buffer.from(calls[0].init.body).toString("utf8"), /The Workshop Is the Story/);
   assert.equal(calls[1].init.method, "PUT");
