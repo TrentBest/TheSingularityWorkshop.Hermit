@@ -2,7 +2,9 @@ const MAX_TITLE = 180;
 const MAX_DESCRIPTION = 700;
 const MAX_BODY = 12_000;
 const MAX_SOURCES = 8;
-const FORMATS = new Set(["article", "field-note", "story", "poem", "diagram-brief", "interactive-concept", "other"]);
+const FORMATS_V1 = new Set(["article", "field-note", "story", "poem", "diagram-brief", "interactive-concept", "other"]);
+const FORMATS_V1_1 = new Set([...FORMATS_V1, "tutorial", "podcast-script", "video-script"]);
+const DRAFT_CONTRACT_VERSION = "1.1.0";
 const AUDIENCES = new Set(["private", "unlisted", "public"]);
 
 function boundedText(value, label, max, { optional = false } = {}) {
