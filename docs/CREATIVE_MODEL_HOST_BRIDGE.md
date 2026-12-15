@@ -82,6 +82,18 @@ I inspected the current `TheSingularityWorkshop.ServerApp` `development` source 
 
 AnyApp is a distinct desktop/local-compute host direction. It should not be treated as the web/API host for this flow without inspecting and agreeing its actual hosting and identity boundary. The bridge owner must be chosen explicitly; do not silently place a new public endpoint in ServerApp or expose local GPU/model services.
 
+
+### AnyApp local-host candidate audit
+
+A follow-up inspection of AnyApp `development` at source tree `c00ba177f970194c295b684e9440c67f9d8e01d8` provides a more concrete local-host candidate than the earlier high-level assessment:
+
+- AnyApp is a .NET 10 Windows/WPF desktop host and explicitly owns native host lifecycle and local composition.
+- Its existing `AnyAppWebBridge` binds to an HTTP loopback address, requires a per-launch token and allowed browser Origin, bounds command bodies, and exposes presentation state/commands over HTTP/WebSocket.
+- The bridge is a **presentation command/state channel only**. It does not call HeadlessAi, own a creative provider profile, expose an authenticated model-generation operation, or provide the creator authorization/review workflow required by this design.
+- AnyApp's source tree contains StoryBuilder native authoring/persistence integration, but that does not make StoryBuilder's authoring store a model provider or publication authority.
+
+This makes AnyApp a plausible owner for a **local desktop creative host** if the intended experience is explicitly launched/authorized through AnyApp. It is not evidence of an existing secure creative endpoint, and it does not establish that browser-only Pages visitors can use it. ServerApp remains a separate ASP.NET Core candidate for a remote/service-hosted flow, with its own purpose and authentication constraints. Neither host is selected by this audit.
+
 ## Current blockers and non-claims
 
 - A trusted .NET host endpoint for this creative request contract has not yet been selected or implemented.
