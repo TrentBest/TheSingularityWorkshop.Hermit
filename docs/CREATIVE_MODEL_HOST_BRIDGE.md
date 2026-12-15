@@ -76,9 +76,15 @@ The current creator workflow already supports host-supplied research and optiona
 6. Require creator review, exact-revision rights assertion and explicit host authorization; publish privately through the existing CreatorNetwork local adapter and independently read back the publication and bytes.
 7. Only after this works, connect a registered Visualize capability to create a separate original SVG artifact. Visualize owns SVG authoring; CreatorNetwork receives finalized bytes and references, not rendering logic.
 
+## Trusted-host candidate audit
+
+I inspected the current `TheSingularityWorkshop.ServerApp` `development` source as a possible host. It has a .NET 10 ASP.NET Core host, OIDC authentication composition, and a loopback listener. However, its current `ServerApp.Host/Program.cs` maps only local liveness and the CiAi artifact-notice receiver; its host project does not currently reference HeadlessAi or Hermit. It is therefore a **candidate to evaluate**, not an already suitable creative host or a completed bridge. Its current identity/configuration requirements and narrow operations-host purpose must be respected before adding a creator endpoint.
+
+AnyApp is a distinct desktop/local-compute host direction. It should not be treated as the web/API host for this flow without inspecting and agreeing its actual hosting and identity boundary. The bridge owner must be chosen explicitly; do not silently place a new public endpoint in ServerApp or expose local GPU/model services.
+
 ## Current blockers and non-claims
 
-- No trusted .NET host endpoint for this creative request contract has been identified in Hermit's current JavaScript repository.
+- A trusted .NET host endpoint for this creative request contract has not yet been selected or implemented.
 - No provider or model has been selected for the first live profile. No credential is requested in chat; credentials must remain in host-side secret storage.
 - No live provider call, provider-backed draft, or live-provider-to-CreatorNetwork publication has been verified.
 - The local CreatorNetwork publication proof remains deterministic-input, loopback-only, private text. Its private visibility metadata is not production audience enforcement.
