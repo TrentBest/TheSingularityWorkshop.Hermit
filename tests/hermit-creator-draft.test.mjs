@@ -86,3 +86,58 @@ test("converts an existing creative-session result into a reviewable creator dra
   assert.equal(draft.provenance.sources[0].id, "source-1");
   assert.equal(draft.publication.status, "not-published");
 });
+
+
+test("preserves immutable per-stage provider provenance in the creator draft", () => {
+  const modelProvenance = {
+    profileId: "local-creative", adapterId: "openai-responses", modelId: "configured-model",
+    modelRevision: "provider-revision", providerRequestId: "request-123",
+    responseStatus: "succeeded", completedAt: "2026-12-15T05:00:00.000Z"
+  };
+  const draft = createHermitCreatorDraftFromSession({
+    session: {
+      creation: "A finished field note.", sources: [],
+      trace: [
+        { stage: "environment-observation", sourceKind: "fixture", environmentId: "workshop", revision: 1, visibleObjects: 0 },
+        { stage: "topic", characters: 24, modelProvenance },
+        { stage: "research", sources: 0 },
+        { stage: "creation", characters: 24, modelProvenance: null }
+      ]
+    },
+    draftId: "session-provenance-1", title: "A Field Note"
+  });
+  assert.deepEqual(draft.provenance.modelTrace, [
+    { stage: "topic", characters: 24, modelProvenance: {
+      ...modelProvenance, completedAt: new Date(modelProvenance.completedAt).toISOString()
+    }},
+    { stage: "creation", characters: 24, modelProvenance: null }
+  ]);
+  assert.ok(Object.isFrozen(draft.provenance.modelTrace));
+  assert.ok(Object.isFrozen(draft.provenance.modelTrace[0]));
+  assert.ok(Object.isFrozen(draft.provenance.modelTrace[0].modelProvenance));
+});
+
+test("rejects malformed, unordered, accessor-backed, or secret-bearing model trace entries", () => {
+  const valid = {
+    stage: "topic", characters: 12, modelProvenance: {
+      profileId: "profile", adapterId: "adapter", modelId: "model",
+      modelRevision: null, providerRequestId: null,
+      responseStatus: "succeeded", completedAt: "2026-12-15T05:00:00.000Z"
+    }
+  };
+  assert.throws(() => createHermitCreatorDraft({
+    draftId: "bad-trace", title: "Bad trace", body: "Text",
+    modelTrace: [valid, { stage: "creation", characters: 12, modelProvenance: null }, { stage: "reflection", characters: 12, modelProvenance: null }]
+  }), /complete reflection\/revision pairs/);
+  const secret = { ...valid.modelProvenance, apiKey: "never" };
+  assert.throws(() => createHermitCreatorDraft({
+    draftId: "secret-trace", title: "Secret trace", body: "Text",
+    modelTrace: [{ ...valid }, { stage: "creation", characters: 12, modelProvenance: secret }]
+  }), /unsupported/);
+  const accessor = { stage: "topic", characters: 12, modelProvenance: null };
+  Object.defineProperty(accessor, "characters", { enumerable: true, get() { throw new Error("must not run"); } });
+  assert.throws(() => createHermitCreatorDraft({
+    draftId: "accessor-trace", title: "Accessor trace", body: "Text",
+    modelTrace: [accessor, { stage: "creation", characters: 12, modelProvenance: null }]
+  }), /accessor-backed/);
+});
