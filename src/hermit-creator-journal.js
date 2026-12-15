@@ -34,6 +34,13 @@ function ownDataRecord(value, label) {
 function snapshotDraft(value) {
   const draft = ownDataRecord(value, "Creator draft");
   const provenance = ownDataRecord(draft.provenance, "Draft provenance");
+  const provenanceKeys = new Set(["sources", "sourceClaimsVerified", "modelTrace"]);
+  const provenanceDescriptors = Object.getOwnPropertyDescriptors(provenance);
+  if (Reflect.ownKeys(provenanceDescriptors).some(key =>
+    typeof key !== "string" || !provenanceKeys.has(key) ||
+    !provenanceDescriptors[key].enumerable || !Object.hasOwn(provenanceDescriptors[key], "value"))) {
+    throw new TypeError("Draft provenance contains unsupported, hidden, or accessor-backed fields.");
+  }
   const authorship = ownDataRecord(draft.authorship, "Draft authorship");
   const creatorReview = ownDataRecord(draft.creatorReview, "Creator review state");
   const rightsReview = ownDataRecord(draft.rightsReview, "Rights review state");
