@@ -1,3 +1,5 @@
+import { selectHermitModelTrace, snapshotHermitModelTrace } from "./hermit-model-provenance.js";
+
 const MAX_TITLE = 180;
 const MAX_DESCRIPTION = 700;
 const MAX_BODY = 12_000;
@@ -50,7 +52,7 @@ function snapshotSource(source, index) {
 /** Package a creative session as a bounded, immutable, unpublished work draft. */
 export function createHermitCreatorDraft({
   draftId, title, description = "", format = "article", body, sources = [], audienceIntent = null,
-  contractVersion = DRAFT_CONTRACT_VERSION
+  modelTrace = [], contractVersion = DRAFT_CONTRACT_VERSION
 } = {}) {
   const id = boundedText(draftId, "Draft id", 120);
   if (!/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(id)) throw new TypeError("Draft id contains unsupported characters.");
@@ -63,6 +65,7 @@ export function createHermitCreatorDraft({
   if (!supportedFormats.has(format)) throw new TypeError("Format is not supported by the selected Hermit creator draft contract version.");
   if (!Array.isArray(sources) || sources.length > MAX_SOURCES) throw new RangeError("Sources must contain at most " + MAX_SOURCES + " records.");
   const sourceSnapshots = sources.map(snapshotSource);
+  const modelTraceSnapshot = snapshotHermitModelTrace(modelTrace);
   if (new Set(sourceSnapshots.map(source => source.id)).size !== sourceSnapshots.length) {
     throw new TypeError("Source IDs must be unique within a creator draft.");
   }
@@ -78,7 +81,7 @@ export function createHermitCreatorDraft({
     format,
     body: safeBody,
     authorship: Object.freeze({ agent: "Hermit", contribution: "AI-generated draft; creator review pending" }),
-    provenance: Object.freeze({ sources: Object.freeze(sourceSnapshots), sourceClaimsVerified: false }),
+    provenance: Object.freeze({ sources: Object.freeze(sourceSnapshots), sourceClaimsVerified: false, modelTrace: modelTraceSnapshot }),
     creatorReview: Object.freeze({ status: "pending" }),
     rightsReview: Object.freeze({ status: "pending" }),
     audienceIntent,
@@ -94,6 +97,7 @@ export function createHermitCreatorDraftFromSession({ session, ...draftMetadata 
   return createHermitCreatorDraft({
     ...draftMetadata,
     body: session.creation,
-    sources: session.sources ?? []
+    sources: session.sources ?? [],
+    modelTrace: selectHermitModelTrace(session.trace ?? [])
   });
 }
