@@ -103,3 +103,113 @@ test("Hermit publishes and independently retrieves an exact revision from the re
   assert.match(publishedMarkdown, /  revision_id: "revision:hermit-e2e-001:1"/);
   assert.match(publishedMarkdown, /  format: "tutorial"/);
 });
+
+
+test("Hermit authors a SURPS campaign and publishes the reviewed exact revision through the real Creator Node", {
+  skip: !baseUrl
+}, async () => {
+  const { createHermitSurpsAdventureWorkflow } = await import("../src/surps-adventure.js");
+  const campaign = {
+    schemaVersion: 1,
+    title: "The Bell Beneath the Mire",
+    pitch: "A village hears a bell from a drowned monastery.",
+    premise: "Rival seekers enter a wetland where memory and testimony disagree.",
+    intendedAudience: "A small group and a human GM.",
+    toneAndSafety: "Eerie folklore, peril without graphic detail; pause or veil claustrophobia.",
+    themes: ["memory", "trust", "obligation"],
+    playerHooks: ["A missing relative left a map.", "A patron wants the bell recovered."],
+    locations: [{ name: "Reedcross", purpose: "Home base", description: "A village on stilts." }],
+    npcs: [{ name: "Mara Venn", role: "Ferrymaster", motivation: "Protect her family",
+      whatTheyKnow: "She heard the bell twice.", portrayal: "Practical, guarded, dry humor." }],
+    sessions: [{ title: "The First Toll", objective: "Find the source without deciding whose testimony is true.",
+      opening: "A bell sounds beneath a cloudless sky.",
+      scenes: [{ title: "The Ferry", situation: "Two witnesses disagree about the route.",
+        choices: ["Trust the ferrymaster.", "Follow the old map."] }],
+      gmQuestions: ["Who benefits if the monastery is found?"],
+      closingHook: "A second bell answers from inland." }],
+    unresolvedRuleQuestions: [{ question: "How should a hazardous crossing be adjudicated?",
+      owner: "Selected SURPS rulebook / human GM" }],
+    continuityNotes: ["The bell's origin remains unresolved."]
+  };
+  const workflow = await createHermitSurpsAdventureWorkflow({
+    draftMetadata: {
+      draftId: "campaign:drowned-bell-e2e",
+      title: campaign.title,
+      description: campaign.pitch
+    },
+    generateText: async request => request.purpose === "topic"
+      ? "Create an eerie, player-driven wetland mystery."
+      : JSON.stringify(campaign)
+  });
+  const draft = workflow.creatorDraft;
+  assert.equal(workflow.campaign.title, campaign.title);
+  assert.equal(draft.publication.status, "not-published");
+  assert.equal(draft.creatorReview.status, "pending");
+
+  const revisionId = "revision:drowned-bell-e2e:1";
+  const creatorReview = createHermitCreatorReview({
+    reviewId: "review:drowned-bell-e2e:1",
+    revisionId,
+    reviewerRef: "host-actor:campaign-creator",
+    decision: "accepted",
+    reviewedAt: "2026-12-15T00:00:00Z",
+    note: "Reviewed this exact SURPS campaign revision."
+  });
+  const rightsDeclaration = {
+    draftId: draft.draftId,
+    revisionId,
+    attestorRef: "host-actor:campaign-creator",
+    assertedAt: "2026-12-15T00:01:00Z",
+    statement: "Integration fixture: the creator reviewed and authorizes this exact campaign for private publication.",
+    reviewedSourceIds: []
+  };
+  const publicationId = "publication:drowned-bell-e2e";
+  const assetId = "asset:drowned-bell-e2e";
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl,
+    authorizePublication: async context =>
+      context.publicationId === publicationId &&
+      context.revisionId === revisionId &&
+      context.visibility === "private"
+  });
+
+  const result = await adapter.publishReviewedDraft({
+    draft,
+    revisionId,
+    creatorReview,
+    rightsDeclaration,
+    creatorIdentity: { id: "creator:campaign-test", displayName: "Campaign Integration Test" },
+    publicationId,
+    assetId,
+    updatedAt: "2026-12-15T00:02:00Z"
+  });
+  assert.equal(result.localOnly, true);
+  assert.equal(result.asset.assetId, assetId);
+
+  const publicationResponse = await fetch(new URL(
+    "v1/channels/" + encodeURIComponent(publicationId), baseUrl
+  ));
+  assert.equal(publicationResponse.status, 200);
+  const publication = await publicationResponse.json();
+  assert.equal(publication.schema, "creator-network.channel/1");
+  assert.equal(publication.visibility, "private");
+  assert.equal(publication.content[0].id, assetId);
+  assert.equal(publication.content[0].mediaType, "text/markdown; charset=utf-8");
+  assert.equal(publication.rightsDeclarations[0].resourceId, assetId);
+  assert.equal(publication.provenanceRecords[0].actorId, "agent:hermit");
+  assert.equal(publication.provenanceRecords[0].originatorId, undefined);
+
+  const mediaResponse = await fetch(new URL(
+    "v1/assets/" + encodeURIComponent(assetId), baseUrl
+  ));
+  assert.equal(mediaResponse.status, 200);
+  const mediaBytes = Buffer.from(await mediaResponse.arrayBuffer());
+  const reference = publication.content[0];
+  assert.equal(mediaBytes.length, reference.lengthBytes);
+  assert.equal(createHash("sha256").update(mediaBytes).digest("hex"), reference.sha256);
+  const markdown = mediaBytes.toString("utf8");
+  assert.match(markdown, /The Bell Beneath the Mire/);
+  assert.match(markdown, /## Creator declaration/);
+  assert.match(markdown, /campaign:drowned-bell-e2e/);
+  assert.match(markdown, /Selected SURPS rulebook \/ human GM/);
+});
