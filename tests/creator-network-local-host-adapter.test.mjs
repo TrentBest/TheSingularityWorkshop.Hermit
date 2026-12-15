@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createHermitCreatorDraft } from "../src/hermit-creator-draft.js";
+import { createHermitSurpsAdventureWorkflow } from "../src/surps-adventure.js";
 import { createHermitCreatorReview } from "../src/hermit-creator-journal.js";
 import {
   createHermitCreatorNetworkLocalHostAdapter,
@@ -304,4 +305,92 @@ test("does not allow non-private visibility for the local prototype", async () =
   const input = fixture();
   input.visibility = "public";
   await assert.rejects(adapter.publishReviewedDraft(input), /unexpected|private|visibility/i);
+});
+
+
+test("publishes a reviewed Hermit SURPS campaign proposal through the existing private CreatorNetwork handoff", async () => {
+  const campaign = {
+    schemaVersion: 1,
+    title: "The Bell Beneath the Mire",
+    pitch: "A village hears a bell from a drowned monastery.",
+    premise: "Rival seekers enter a wetland where memory and testimony disagree.",
+    intendedAudience: "A small group and a human GM.",
+    toneAndSafety: "Eerie folklore; pause or veil claustrophobia.",
+    themes: ["memory", "trust"],
+    playerHooks: ["A missing relative left a map."],
+    locations: [{ name: "Reedcross", purpose: "Home base", description: "A village on stilts." }],
+    npcs: [{ name: "Mara Venn", role: "Ferrymaster", motivation: "Protect her family",
+      whatTheyKnow: "She heard the bell twice.", portrayal: "Practical and guarded." }],
+    sessions: [{ title: "The First Toll", objective: "Find the source of the bell.",
+      opening: "A bell sounds beneath a cloudless sky.",
+      scenes: [{ title: "The Ferry", situation: "Two witnesses disagree about the route.",
+        choices: ["Trust the ferrymaster.", "Follow the old map."] }],
+      gmQuestions: ["Who benefits if the monastery is found?"],
+      closingHook: "A second bell answers from inland." }],
+    unresolvedRuleQuestions: [{ question: "How is a hazardous crossing adjudicated?",
+      owner: "Selected SURPS rulebook / human GM" }],
+    continuityNotes: ["The bell's origin remains unresolved."]
+  };
+  const workflow = await createHermitSurpsAdventureWorkflow({
+    draftMetadata: {
+      draftId: "campaign:drowned-bell",
+      title: campaign.title,
+      description: campaign.pitch
+    },
+    generateText: async request => request.purpose === "topic"
+      ? "Create an eerie, player-driven wetland mystery."
+      : JSON.stringify(campaign)
+  });
+  assert.equal(workflow.campaign.title, campaign.title);
+  assert.equal(workflow.creatorDraft.publication.status, "not-published");
+  assert.equal(workflow.creatorDraft.creatorReview.status, "pending");
+
+  const revisionId = "revision:drowned-bell:1";
+  const creatorReview = createHermitCreatorReview({
+    reviewId: "review:drowned-bell:1",
+    revisionId,
+    reviewerRef: "host-actor:campaign-creator",
+    decision: "accepted",
+    reviewedAt: "2026-12-15T00:00:00Z",
+    note: "Reviewed this exact campaign draft."
+  });
+  const rightsDeclaration = {
+    draftId: workflow.creatorDraft.draftId,
+    revisionId,
+    attestorRef: "host-actor:campaign-creator",
+    assertedAt: "2026-12-15T00:01:00Z",
+    statement: "I reviewed and authorize this exact campaign draft for private publication.",
+    reviewedSourceIds: []
+  };
+  const calls = [];
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: successfulFetch(calls),
+    authorizePublication: async context =>
+      context.draftId === workflow.creatorDraft.draftId &&
+      context.revisionId === revisionId &&
+      context.visibility === "private"
+  });
+  const published = await adapter.publishReviewedDraft({
+    draft: workflow.creatorDraft,
+    revisionId,
+    creatorReview,
+    rightsDeclaration,
+    creatorIdentity: { id: "creator:campaign-author", displayName: "Campaign Creator" },
+    publicationId: "publication:drowned-bell",
+    assetId: "asset:drowned-bell",
+    updatedAt: "2026-12-15T00:02:00Z"
+  });
+
+  assert.equal(published.readbackVerified, true);
+  assert.equal(published.localOnly, true);
+  assert.equal(published.rightsStatus, "creator-assertion-not-independently-verified");
+  const markdown = Buffer.from(calls[0].init.body).toString("utf8");
+  assert.match(markdown, /The Bell Beneath the Mire/);
+  assert.match(markdown, /unresolvedRuleQuestions/);
+  assert.match(markdown, /The First Toll/);
+  const manifest = JSON.parse(calls[1].init.body);
+  assert.equal(manifest.visibility, "private");
+  assert.equal(manifest.rightsDeclarations[0].resourceId, "asset:drowned-bell");
+  assert.equal(manifest.provenanceRecords[0].operation, "assisted-authoring");
 });
