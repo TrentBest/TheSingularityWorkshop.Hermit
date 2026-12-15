@@ -42,10 +42,9 @@ The contract deliberately has no creator identity, license grant, rights verdict
 
 Draft metadata is validated before the model is invoked; unknown, hidden, and accessor-backed fields are rejected. The wrapper returns both the full creative-session trace and the creator draft. If the provider fails or the session is cancelled, no draft is returned. The wrapper does not infer creator identity, persist a journal, capture/render media, upload assets, grant rights, or publish. A successful return means only that an unpublished text draft was constructed; creator and rights review remain pending. The separate `createHermitCreatorJournalFromWorkflow` handoff accepts that result plus host-supplied journal/revision IDs and a timestamp, then rebuilds the draft through the canonical revision/journal factories. It creates an in-memory initial journal projection only; durable storage remains a separate host adapter responsibility described in [Host-owned creator journal persistence](CREATOR_JOURNAL_REPOSITORY.md).
 
-
 ## Narrated production with creator tools
 
-Hermit's next creative direction is a tool-led, narrated production session: StoryBuilder may supply the canonical episode plan; FSM_NeuralNetworks validates/evaluates the exact model graph and returns output plus trace; Hermit chooses a focus and invokes registered creator authoring capabilities; and the commentary track explains only evidenced steps/results. The same process can produce a podcast/tutorial now and later narrate the construction of a city from domain-owned digital building blocks. See [Narrated Content Production](CONTENT_PRODUCTION.md) for the trust, artifact-lineage, and acceptance contract and [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13).
+Hermit's creative direction is a tool-led, narrated production session: StoryBuilder may supply the canonical episode plan; FSM_NeuralNetworks validates/evaluates the exact model graph and returns output plus trace; Hermit chooses a focus and invokes registered creator authoring capabilities; and the commentary track explains only evidenced steps/results. The same process can produce a podcast/tutorial now and later narrate the construction of a city from domain-owned digital building blocks. See [Narrated Content Production](CONTENT_PRODUCTION.md) for the trust, artifact-lineage, and acceptance contract.
 
 This does not move media authoring into CreatorNetwork. CreatorNetwork remains publication, provenance/rights declaration, discovery and migration. Actual audio/video/image authoring and capture stay with registered authoring tools and host adapters. A bounded local text-publication handoff now exists as a host-owned adapter; it does not add media generation, capture, remote hosting, or production identity/rights enforcement.
 
@@ -55,7 +54,7 @@ CreatorNetwork has one authoritative publication contract, `creator-network.chan
 
 ### Local text-publication host adapter — 2026-12-14
 
-`src/creator-network-local-host-adapter.js` now provides a deliberately narrow host-side proof using CreatorNetwork's existing endpoints and contract. It is not called by the model or creative-session planner.
+`src/creator-network-local-host-adapter.js` provides a deliberately narrow host-side proof using CreatorNetwork's existing endpoints and contract. It is not called by the model or creative-session planner.
 
 The host invokes `publishReviewedDraft` only after it has:
 1. Bound an accepted Hermit review to the exact immutable draft revision and authenticated reviewer.
@@ -80,8 +79,8 @@ No CreatorNetwork endpoint, public wire schema, media authoring engine, or disco
 - A creator rights assertion is not proof of ownership or permission. The current publication contract stores generic attribution, not a structured rights decision; no independent rights evaluator, moderation, dispute, or takedown process exists.
 - The first slice supports create-only revision 1 and private local text assets. It does not support remote hosts, updates, unpublish/delete, public discovery, audience delivery, or migration to a different provider implementation.
 - If upload succeeds but channel creation fails, the immutable media asset remains orphaned; the current Node exposes no asset-delete operation.
-- A separate host-owned migration adapter copies one private revision-1 Markdown publication between two independent loopback Node origins, verifies source and destination bytes by length/SHA-256, preserves the publication ID/revision, and rewrites only the destination location hint. [Two-origin workflow 49188610461](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49188610461) passed against two actual Creator Nodes with separate data directories. Both origins use the same CreatorNetwork implementation; this is not a second-provider interoperability proof or revision-history migration.
-- The adapter has deterministic fake-transport unit tests and a separate cross-repository integration workflow. [Run 49188006261](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49188006261) built the actual CreatorNetwork .NET Node, started it on loopback, ran Hermit's bounded creative workflow with a deterministic test model adapter, published the resulting draft, independently retrieved the channel and media bytes, and verified the exact length and SHA-256. This proves the local loopback path only; it does not establish a live model provider, production hosting, identity, rights enforcement, or discovery.
+- A separate host-owned migration adapter copies one private revision-1 Markdown publication between two independent loopback Node origins, verifies source and destination bytes by length/SHA-256, preserves the publication ID/revision, and rewrites only the destination location hint. The two origins use the same CreatorNetwork implementation; this is not a second-provider interoperability proof or revision-history migration.
+- The adapter has deterministic fake-transport unit tests and a separate cross-repository integration workflow. This proves the local loopback path only; it does not establish a live model provider, production hosting, identity, rights enforcement, or discovery.
 
 This is an opt-in host adapter, not Hermit's publication authority. The creator and host must separately approve the handoff; a model cannot grant itself that authority.
 
@@ -101,8 +100,15 @@ Implemented in Hermit:
 - Bounded creative topic → research → creation → reflection → revision sequence using a host-injected model adapter.
 - Bounded research normalization using a host-injected search adapter.
 - Immutable creator-draft packaging with pending human/rights review and no publication authority.
+- Bounded narrated production plans/events/journals and a text-only production-to-draft handoff.
+- A browser-hosted, file-mediated NeuralNetworks → Gestures → Visualize → Hermit evidence export path; this is not a live shell/provider bridge.
 
-Not implemented:
+Implemented in HeadlessAi `development` (separate repository):
+- A .NET one-shot `HeadlessAiAgent.SendAsync(HeadlessAiInput)` API with explicit provider protocol adapters, host-owned `HttpClient`, bounded request/response handling, and optional request-time header provider.
+- This API is a viable invocation primitive for a trusted .NET host; it is not itself a browser endpoint, durable agent loop, or Hermit integration.
+
+Not implemented in the Hermit creative path:
+- A trusted authenticated .NET host endpoint that invokes HeadlessAi and maps its normalized response into Hermit's `generateText` contract.
 - A live model or search provider for the creative workflow; the verified publication workflow uses deterministic model input in CI.
 - Durable authenticated creator-journal/project storage and a browser editor connected to that storage.
 - Production identity resolution, reviewer authentication, owner-scoped authorization, remote Creator Node hosting, audience enforcement, public discovery, moderation, disputes, takedown, and payments.
@@ -116,14 +122,15 @@ Already implemented and separately tested:
 - The cross-repository integration workflow builds and starts the real .NET Creator Node, runs the bounded Hermit creative workflow with deterministic test model input, publishes through the host adapter, and independently retrieves the publication and exact asset bytes. The two-origin migration proof also passes against two isolated instances of the same Node implementation. See [Hermit First Creator Proof](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/HERMIT_FIRST_CREATOR_PROOF.md).
 
 Next proofs, in order:
-1. Connect a host-approved live model/search provider without giving model output network, shell, identity, or publication authority; provider credentials must remain in the host's secret environment.
-2. Add durable host-owned journal/project storage and a review UI whose reviewer identity is authenticated and whose review is bound to the exact immutable revision.
-3. Connect additional real authoring capabilities only against owner-published contracts, preserving exact input/output lineage and tool-version evidence.
-4. Build a second independent CreatorNetwork provider and test portable export/import; two instances of the same Node implementation are not provider interoperability.
-5. Complete the production identity, audience, rights, moderation, dispute/takedown, retention, and threat-model gates before remote multi-creator hosting.
+1. Implement the [creative HeadlessAi host bridge](CREATIVE_MODEL_HOST_BRIDGE.md) in the trusted .NET host, then preserve per-stage provider provenance in Hermit's immutable creator journal. Provider credentials remain host-side.
+2. Run one creator-requested live generation using an explicitly selected host profile; create an immutable field-note draft and retain the provider-call trace.
+3. Require creator review, exact-revision rights assertion and explicit host authorization; publish privately through the existing CreatorNetwork local adapter and independently read back the publication and bytes.
+4. Connect a registered Visualize capability to create a separate original SVG artifact; Visualize owns SVG authoring, while CreatorNetwork receives finalized bytes and references.
+5. Add durable host-owned project/journal storage and authenticated review before treating the Workbench as a persistent multi-creator studio.
+6. Complete the production identity, audience, rights, moderation, dispute/takedown, retention, and threat-model gates before remote multi-creator hosting.
 
 ## Browser-session Creator Workbench
 
-The root Pages showcase now includes `creator-workbench.html`, a browser-session authoring surface built directly on the draft and journal factories. It lets a creator shape a bounded draft, attach up to eight HTTPS source snapshots, annotate each source, record a change summary for each revision, inspect earlier snapshots, export the resulting journal as JSON, and import a previously exported journal after bounded validation and canonical revalidation. The preview exposes the authorship contribution and explicitly reports that source claims remain unverified. It is intentionally volatile: refreshing clears in-memory work unless the creator exports it. Import restores a validated journal into the current browser session only; it does not create durable storage.
+The root Pages showcase includes `creator-workbench.html`, a browser-session authoring surface built directly on the draft and journal factories. It lets a creator shape a bounded draft, attach up to eight HTTPS source snapshots, annotate each source, record a change summary for each revision, inspect earlier snapshots, export the resulting journal as JSON, and import a previously exported journal after bounded validation and canonical revalidation. The preview exposes the authorship contribution and explicitly reports that source claims remain unverified. It is intentionally volatile: refreshing clears in-memory work unless the creator exports it. Import restores a validated journal into the current browser session only; it does not create durable storage.
 
-The Workbench also accepts an exported content-production journal. It revalidates the production trace, requires evidence-linked commentary, and appends the resulting text-only script/production-notes draft as a new immutable creator revision. This does not render media, mark the episode complete, authenticate a reviewer, clear rights, or publish.\n\nThe Workbench does not create review records because the public static page has no authenticated host identity. Creator and rights review remain pending. The page does not persist, upload, publish, authenticate, or claim a rights verdict. This is an authoring and data-handoff proof, not the durable host editor described in the roadmap.
+The Workbench also accepts an exported content-production journal. It revalidates the production trace, requires evidence-linked commentary, and appends the resulting text-only script/production-notes draft as a new immutable creator revision. This does not render media, mark the episode complete, authenticate a reviewer, clear rights, or publish. The Workbench does not create review records because the public static page has no authenticated host identity. Creator and rights review remain pending. The page does not persist, upload, publish, authenticate, or claim a rights verdict. This is an authoring and data-handoff proof, not the durable host editor described in the roadmap.
