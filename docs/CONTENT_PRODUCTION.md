@@ -1,7 +1,8 @@
 # Hermit narrated content production
 
-**Status: immutable production-plan/event/journal contracts, text-only creator-draft handoff, and a source-pinned browser inference-to-journal export implemented; live shell/provider integration and media authoring remain open.**  
-**Coordination:** [Hermit #13 — observable content creator](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) · [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) · [StoryBuilder #32 — canonical scene/beat contract](https://github.com/TrentBest/StoryBuilder/issues/32)
+**Status:** immutable production-plan/event/journal contracts, evidence-linked text-only creator-draft handoff, source-pinned browser inference-to-journal export, bounded SURPS campaign authoring, and a private CreatorNetwork publication adapter are implemented. The AnyApp/HeadlessAi creative-model host bridge and Hermit transport adapter are implemented and tested against the wire contract. Secure desktop-to-browser handoff, live provider invocation, durable provider-backed journal persistence, general media authoring, and public distribution remain open.
+**Coordination:** [Hermit #13 — observable content creator](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) · [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) · [StoryBuilder #32 — canonical scene/beat contract](https://github.com/TrentBest/StoryBuilder/issues/32) · [StoryBuilder #48 — Hermit first-contact scene](https://github.com/TrentBest/StoryBuilder/issues/48)
+
 
 ## Purpose
 
