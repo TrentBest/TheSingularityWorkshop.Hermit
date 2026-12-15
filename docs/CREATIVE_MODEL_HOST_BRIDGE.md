@@ -78,9 +78,28 @@ The current creator workflow already supports host-supplied research and optiona
 
 ## Trusted-host candidate audit
 
-I inspected the current `TheSingularityWorkshop.ServerApp` `development` source as a possible host. It has a .NET 10 ASP.NET Core host, OIDC authentication composition, and a loopback listener. However, its current `ServerApp.Host/Program.cs` maps only local liveness and the CiAi artifact-notice receiver; its host project does not currently reference HeadlessAi or Hermit. It is therefore a **candidate to evaluate**, not an already suitable creative host or a completed bridge. Its current identity/configuration requirements and narrow operations-host purpose must be respected before adding a creator endpoint.
+**Audit refresh — 2026-12-15 (development source).** No host has been selected. This is a source-backed comparison, not an approval to add an endpoint.
 
-AnyApp is a distinct desktop/local-compute host direction. It should not be treated as the web/API host for this flow without inspecting and agreeing its actual hosting and identity boundary. The bridge owner must be chosen explicitly; do not silently place a new public endpoint in ServerApp or expose local GPU/model services.
+### ServerApp
+
+ServerApp has a real .NET 10 ASP.NET Core host at `src/ServerApp.Host/Program.cs`. It validates separate human and CiAi-producer OIDC settings before binding, installs authentication and authorization middleware, and binds only to a numeric loopback address. Its application routes are limited to `/health/live` and the producer-only `/api/serverapp/ciai/artifact-notices` receipt endpoint. The current host project references `ServerApp.Authentication` and `ServerApp.CiAi`; it does not reference HeadlessAi or Hermit. The host configuration explicitly requires owner-supplied OIDC authorities/audiences/scopes/allowlists and durable journal paths, and explicitly excludes public ingress, creative generation, human approval, provider observation, artifact retrieval, and Execution task transitions.
+
+This is a useful existing security and host-configuration pattern, but it is **not yet a Hermit creative-model host**. Its CiAi producer notice route is a separate domain and must not be repurposed as a generic creative endpoint. ServerApp also currently has more than the two permitted repository refs; its own Sith Policy remains fail-closed until the owner resolves the documented branch inventory. Do not create another feature branch or delete any branch as part of this integration.
+
+Evidence inspected:
+- [ServerApp host configuration](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/blob/development/docs/SERVERAPP_HOST_CONFIGURATION.md)
+- [ServerApp CiAi host boundary](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/blob/development/docs/CIAI_HOST_INTEGRATION.md)
+- [ServerApp host composition](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/blob/development/src/ServerApp.Host/Program.cs)
+- [ServerApp host project references](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/blob/development/src/ServerApp.Host/ServerApp.Host.csproj)
+
+### AnyApp
+
+AnyApp's current `development` README defines it as the native Windows host for Workshop Experiences and distinguishes guest exploration from authoring and durable creation, which require trusted host identity and authorization. It does not document an already-implemented authenticated HeadlessAi creative endpoint or durable Hermit journal/review integration. Its native/local-compute role makes it a plausible local host, but that is not proof that its identity, authorization, or service boundary already satisfies this bridge.
+
+Evidence inspected:
+- [AnyApp development architecture](https://github.com/TrentBest/AnyApp/blob/development/README.md)
+
+The AnyApp local-host audit below provides additional source evidence about its loopback browser bridge.
 
 
 ### AnyApp local-host candidate audit
