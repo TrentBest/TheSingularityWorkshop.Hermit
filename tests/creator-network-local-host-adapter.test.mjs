@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createHermitCreatorDraft } from "../src/hermit-creator-draft.js";
 import { createHermitSurpsAdventureWorkflow } from "../src/surps-adventure.js";
+import { createHermitCreatorDraftFromProduction } from "../src/hermit-content-production-draft.js";
+import { createHermitContentProductionJournal, createHermitContentProductionPlan } from "../src/hermit-content-production.js";
 import { createHermitCreatorReview } from "../src/hermit-creator-journal.js";
 import {
   createHermitCreatorNetworkLocalHostAdapter,
@@ -307,6 +309,97 @@ test("does not allow non-private visibility for the local prototype", async () =
   await assert.rejects(adapter.publishReviewedDraft(input), /unexpected|private|visibility/i);
 });
 
+
+test("publishes an evidence-linked Hermit tutorial draft through the private CreatorNetwork handoff", async () => {
+  const digest = "sha-256:" + "b".repeat(64);
+  const sourceRevisions = {
+    hermit: "a".repeat(40), gestures: "b".repeat(40),
+    neuralNetworks: "c".repeat(40), visualize: "d".repeat(40),
+    fsmApi: "e".repeat(40), microBundleDomain: "f".repeat(40)
+  };
+  const plan = createHermitContentProductionPlan({
+    productionId: "production:neural-inference-tutorial",
+    title: "A neural network, explained by making",
+    objective: "Explain one measured inference result without claiming training.",
+    format: "tutorial",
+    narrativeAuthority: "local-outline",
+    segments: [{ segmentId: "experiment", title: "The experiment", purpose: "Explain the measured output." }],
+    budgets: { maxToolCalls: 1, maxDurationMs: 30_000 }
+  });
+  const journal = createHermitContentProductionJournal({
+    plan,
+    events: [
+      {
+        eventId: "inference:tutorial:1", sequence: 1, kind: "inference-result",
+        segmentId: "experiment", occurredAt: "2026-12-15T00:00:00.000Z",
+        summary: "The reference graph evaluated one bounded input.",
+        evidence: {
+          modelId: "dense-demo", modelRevision: "2", inputDigest: digest,
+          outputDigest: digest, traceDigest: digest, executionKind: "inference",
+          sourceRevisions
+        }
+      },
+      {
+        eventId: "commentary:tutorial:1", sequence: 2, kind: "commentary",
+        segmentId: "experiment", occurredAt: "2026-12-15T00:00:01.000Z",
+        summary: "Explain the observed inference result.",
+        narration: "The graph produced this output during inference; this does not demonstrate training.",
+        evidenceEventIds: ["inference:tutorial:1"]
+      }
+    ]
+  });
+  const draft = createHermitCreatorDraftFromProduction({
+    journal, draftId: "tutorial:neural-inference",
+    description: "Evidence-linked tutorial draft from a bounded Workshop experiment."
+  });
+  assert.equal(draft.format, "tutorial");
+  assert.equal(draft.publication.status, "not-published");
+  assert.match(draft.body, /inference:tutorial:1/);
+  assert.match(draft.body, /does not demonstrate training/);
+
+  const revisionId = "revision:neural-inference:1";
+  const creatorReview = createHermitCreatorReview({
+    reviewId: "review:neural-inference:1", revisionId,
+    reviewerRef: "host-actor:tutorial-creator", decision: "accepted",
+    reviewedAt: "2026-12-15T00:02:00Z",
+    note: "Reviewed this exact evidence-linked tutorial revision."
+  });
+  const rightsDeclaration = {
+    draftId: draft.draftId, revisionId,
+    attestorRef: "host-actor:tutorial-creator",
+    assertedAt: "2026-12-15T00:03:00Z",
+    statement: "I reviewed and authorize this exact tutorial draft for private publication.",
+    reviewedSourceIds: []
+  };
+  const calls = [];
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: successfulFetch(calls),
+    authorizePublication: async context =>
+      context.draftId === draft.draftId &&
+      context.revisionId === revisionId &&
+      context.visibility === "private"
+  });
+  const published = await adapter.publishReviewedDraft({
+    draft, revisionId, creatorReview, rightsDeclaration,
+    creatorIdentity: { id: "creator:tutorial-author", displayName: "Tutorial Creator" },
+    publicationId: "publication:neural-inference",
+    assetId: "asset:neural-inference",
+    updatedAt: "2026-12-15T00:04:00Z"
+  });
+
+  assert.equal(published.readbackVerified, true);
+  assert.equal(published.localOnly, true);
+  assert.equal(published.rightsStatus, "creator-assertion-not-independently-verified");
+  const markdown = Buffer.from(calls[0].init.body).toString("utf8");
+  assert.match(markdown, /A neural network, explained by making/);
+  assert.match(markdown, /Production event ledger/);
+  assert.match(markdown, /inference:tutorial:1/);
+  const manifest = JSON.parse(calls[1].init.body);
+  assert.equal(manifest.visibility, "private");
+  assert.equal(manifest.rightsDeclarations[0].resourceId, "asset:neural-inference");
+  assert.equal(manifest.provenanceRecords[0].operation, "assisted-authoring");
+});
 
 test("publishes a reviewed Hermit SURPS campaign proposal through the existing private CreatorNetwork handoff", async () => {
   const campaign = {
