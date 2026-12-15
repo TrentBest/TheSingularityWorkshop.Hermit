@@ -17,7 +17,7 @@ This document defines the Hermit-side handoff. It does not extend CreatorNetwork
 | Experience composition and finalization | Experiences | Build and validate executable/playable Experience artifacts |
 | Media editing, encoding, stems, SFX and playback | Authoring/media tools and host | Hermit may coordinate registered tools; it does not pretend to be a DAW or player |
 | Creator identity and disclosure | Profiles plus trusted host | Supply only an approved creator/persona projection |
-| Publication contract, attribution, provenance/rights declarations, discovery and migration | CreatorNetwork | Receive an explicitly approved publication request through a future host adapter |
+| Publication contract, attribution, provenance/rights declarations, discovery and migration | CreatorNetwork | Receive an explicitly approved publication request through the implemented host-owned local adapter; remote hosting and discovery remain separate gates |
 | Media bytes and delivery | Media provider | Receive finalized assets through a host-owned adapter |
 | Workflow sequencing and durable run lifecycle | FSM_Execution where integrated | Hermit proposes/coordinates; it does not create a competing workflow control plane |
 
@@ -102,17 +102,24 @@ Implemented in Hermit:
 - Immutable creator-draft packaging with pending human/rights review and no publication authority.
 
 Not implemented:
-- Live model or search provider for this workflow.
-- Integrated CreatorNetwork adapter or ChannelPublication mapping.
-- Durable creator journal/editor, media composition, capture, encoding, upload, publication, public hosting or discovery.
-- Automated rights evaluation or source-claim verification.
-- Playback or media generation.
+- A live model or search provider for the creative workflow; the verified publication workflow uses deterministic model input in CI.
+- Durable authenticated creator-journal/project storage and a browser editor connected to that storage.
+- Production identity resolution, reviewer authentication, owner-scoped authorization, remote Creator Node hosting, audience enforcement, public discovery, moderation, disputes, takedown, and payments.
+- General audio/video/image authoring, microphone/screen capture, encoding, playback, and a synchronized media timeline. The narrow Visualize static-SVG authoring capability is a real exception, not a general media pipeline.
+- Independent legal verification of rights or source claims.
+
+Already implemented and separately tested:
+- `src/creator-network-local-host-adapter.js` maps an exact reviewed Hermit text draft to the existing `creator-network.channel/1` contract.
+- The adapter requires an accepted review bound to the exact immutable revision, a creator rights assertion covering the exact draft and every attached source, a host-supplied creator identity projection, and a mandatory host authorization callback before it uploads anything.
+- It uploads finalized Markdown to the existing local Creator Node asset route, checks the returned asset ID/media type/byte length/SHA-256 against the exact bytes, then creates a private, create-only revision-1 channel publication carrying resource-scoped rights and provenance assertions.
+- The cross-repository integration workflow builds and starts the real .NET Creator Node, runs the bounded Hermit creative workflow with deterministic test model input, publishes through the host adapter, and independently retrieves the publication and exact asset bytes. The two-origin migration proof also passes against two isolated instances of the same Node implementation. See [Hermit First Creator Proof](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/HERMIT_FIRST_CREATOR_PROOF.md).
 
 Next proofs, in order:
-1. Connect one real host-approved model/search provider without giving model output network or shell authority.
-2. Add a host-owned editor and persistence adapter around the implemented immutable revision/review records; bind review records to authenticated actors and exact revision IDs.
-3. Connect one registered authoring capability that returns a finalized asset descriptor; keep source and derivative provenance distinct.
-4. Demonstrate a host-owned, approval-bound mapping to the existing CreatorNetwork publication contract only after the CreatorNetwork domain/trust review authorizes that vertical slice.
+1. Connect a host-approved live model/search provider without giving model output network, shell, identity, or publication authority; provider credentials must remain in the host's secret environment.
+2. Add durable host-owned journal/project storage and a review UI whose reviewer identity is authenticated and whose review is bound to the exact immutable revision.
+3. Connect additional real authoring capabilities only against owner-published contracts, preserving exact input/output lineage and tool-version evidence.
+4. Build a second independent CreatorNetwork provider and test portable export/import; two instances of the same Node implementation are not provider interoperability.
+5. Complete the production identity, audience, rights, moderation, dispute/takedown, retention, and threat-model gates before remote multi-creator hosting.
 
 ## Browser-session Creator Workbench
 
