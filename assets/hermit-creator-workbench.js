@@ -104,8 +104,11 @@ function render() {
   $("preview-description").textContent = draft.description || "No description supplied.";
   $("preview-body").textContent = draft.body;
   $("preview-meta").textContent = draft.format.toUpperCase() + " · " + current.revisionId;
+  const modelTrace = draft.provenance.modelTrace ?? [];
+  const providerStages = modelTrace.filter(item => item.modelProvenance !== null).length;
   $("preview-provenance").textContent = draft.authorship.contribution + " · " +
-    draft.provenance.sources.length + " source(s) · source claims unverified";
+    draft.provenance.sources.length + " source(s) · " + modelTrace.length +
+    " model stage(s), " + providerStages + " host-provenanced · source claims unverified";
   $("source-list").replaceChildren();
   if (!draft.provenance.sources.length) $("source-list").textContent = "No sources attached.";
   for (const source of draft.provenance.sources) {
