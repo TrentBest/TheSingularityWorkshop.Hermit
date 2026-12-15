@@ -271,6 +271,30 @@ test("reports an orphaned immutable asset if channel creation fails after upload
   assert.equal(calls.length, 2);
 });
 
+
+test("marks a lost channel-write response as unknown rather than claiming publication failed", async () => {
+  const calls = [];
+  const successful = successfulFetch(calls);
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: async (url, init) => {
+      const response = await successful(url, init);
+      if (init.method === "PUT" && new URL(url).pathname.includes("/v1/channels/")) {
+        throw new Error("simulated connection loss after server commit");
+      }
+      return response;
+    },
+    authorizePublication: async () => true
+  });
+
+  await assert.rejects(adapter.publishReviewedDraft(fixture()), error =>
+    error instanceof HermitCreatorNetworkHandoffError &&
+    error.code === "PUBLICATION_FAILED_AFTER_ASSET_UPLOAD" &&
+    error.assetUploaded &&
+    error.publicationCreated === null &&
+    error.publicationState === "unknown");
+});
+
 test("does not allow non-private visibility for the local prototype", async () => {
   const adapter = createHermitCreatorNetworkLocalHostAdapter({
     baseUrl: "http://127.0.0.1:5080",
