@@ -7,11 +7,12 @@ const ATTRIBUTION =
   "The assertion is not independent ownership, permission, or legal verification.";
 
 export class HermitCreatorNetworkHandoffError extends Error {
-  constructor(code, message, { assetUploaded = false } = {}) {
+  constructor(code, message, { assetUploaded = false, publicationCreated = false } = {}) {
     super(message);
     this.name = "HermitCreatorNetworkHandoffError";
     this.code = code;
     this.assetUploaded = assetUploaded;
+    this.publicationCreated = publicationCreated;
   }
 }
 
@@ -345,6 +346,70 @@ export function createHermitCreatorNetworkLocalHostAdapter({
           { assetUploaded: true });
       }
 
+      // A successful conditional write is not yet proof that a consumer can retrieve
+      // the publication and the exact finalized bytes. Verify both through read routes.
+      let publicationReadbackResponse;
+      try {
+        publicationReadbackResponse = await fetchImpl(publicationUrl, { method: "GET", signal });
+      } catch (error) {
+        if (signal?.aborted) throw signal.reason ?? error;
+        throw new HermitCreatorNetworkHandoffError(
+          "PUBLICATION_READBACK_FAILED",
+          "The channel was created, but publication read-back failed: " + error.message,
+          { assetUploaded: true, publicationCreated: true }
+        );
+      }
+      if (publicationReadbackResponse.status !== 200) {
+        fail("PUBLICATION_READBACK_FAILED",
+          "The channel was created, but Creator Node could not return it (HTTP " + publicationReadbackResponse.status + ").",
+          { assetUploaded: true, publicationCreated: true });
+      }
+
+      const storedPublication = await responseJson(publicationReadbackResponse, "publication read-back");
+      const storedContent = Array.isArray(storedPublication.content) ? storedPublication.content[0] : null;
+      const hasRightsAssertion = Array.isArray(storedPublication.rightsDeclarations) &&
+        storedPublication.rightsDeclarations.some(item => item.resourceId === descriptor.assetId);
+      const hasProvenance = Array.isArray(storedPublication.provenanceRecords) &&
+        storedPublication.provenanceRecords.some(item => item.outputContentId === descriptor.assetId);
+      if (storedPublication.schema !== CHANNEL_SCHEMA ||
+          storedPublication.publicationId !== safePublicationId ||
+          storedPublication.revision !== 1 ||
+          storedPublication.visibility !== "private" ||
+          !storedContent ||
+          storedContent.id !== descriptor.assetId ||
+          storedContent.sha256 !== sha256 ||
+          storedContent.lengthBytes !== bytes.byteLength ||
+          !hasRightsAssertion || !hasProvenance) {
+        fail("PUBLICATION_READBACK_MISMATCH",
+          "The stored channel does not preserve the exact publication, asset, rights, and provenance references.",
+          { assetUploaded: true, publicationCreated: true });
+      }
+
+      let assetReadbackResponse;
+      try {
+        assetReadbackResponse = await fetchImpl(assetUrl, { method: "GET", signal });
+      } catch (error) {
+        if (signal?.aborted) throw signal.reason ?? error;
+        throw new HermitCreatorNetworkHandoffError(
+          "ASSET_READBACK_FAILED",
+          "The channel was created, but finalized asset read-back failed: " + error.message,
+          { assetUploaded: true, publicationCreated: true }
+        );
+      }
+      if (assetReadbackResponse.status !== 200) {
+        fail("ASSET_READBACK_FAILED",
+          "The channel was created, but Creator Node could not return the finalized asset (HTTP " + assetReadbackResponse.status + ").",
+          { assetUploaded: true, publicationCreated: true });
+      }
+      const storedBytes = new Uint8Array(await assetReadbackResponse.arrayBuffer());
+      const storedSha256 = createHash("sha256").update(storedBytes).digest("hex");
+      if (storedBytes.byteLength !== bytes.byteLength || storedSha256 !== sha256 ||
+          assetReadbackResponse.headers.get("content-type") !== MEDIA_TYPE) {
+        fail("ASSET_READBACK_MISMATCH",
+          "The independently retrieved asset bytes do not match the exact finalized Markdown uploaded by Hermit.",
+          { assetUploaded: true, publicationCreated: true });
+      }
+
       return Object.freeze({
         publicationId: safePublicationId,
         revision: 1,
@@ -357,6 +422,7 @@ export function createHermitCreatorNetworkLocalHostAdapter({
         }),
         publication,
         localOnly: true,
+        readbackVerified: true,
         rightsStatus: "creator-assertion-not-independently-verified"
       });
     }
