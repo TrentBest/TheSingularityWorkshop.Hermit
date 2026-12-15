@@ -125,3 +125,19 @@ This makes AnyApp a plausible owner for a **local desktop creative host** if the
 ## Acceptance evidence
 
 The bridge is complete only when an exact host build/test run demonstrates the request/response contract and a real provider invocation, the resulting provenance is retained in a Hermit creator journal, and a reviewed exact revision is published and read back from CreatorNetwork. A Pages artifact or deterministic fake-provider test alone is not that proof.
+
+
+## Host decision and first implementation slice — 2026-12-15
+
+The owner has authorized AnyApp as well as Hermit for direct implementation. AnyApp is therefore selected as the **first trusted local creative host**; this is not a claim that the live provider path is complete.
+
+AnyApp development now contains `AnyAppCreativeModelHost`, a bounded host service contract and the narrow `IAnyAppCreativeModelInvoker` composition seam. It validates the request schema, correlation ID, supported creative purpose, and prompt/output bounds; applies a host timeout; propagates caller cancellation; and constructs provenance from host-configured profile/adapter/model identity plus provider-observed optional metadata. Deterministic tests cover success/provenance, host-owned identity, invalid purpose, oversized input/output, and cancellation.
+
+Source and test links:
+- [AnyApp creative host service](https://github.com/TrentBest/AnyApp/blob/development/AnyAppCreativeModelHost.cs)
+- [AnyApp creative host tests](https://github.com/TrentBest/AnyApp/blob/development/tests/TheSingularityWorkshop.AnyApp.Tests/AnyAppCreativeModelHostTests.cs)
+- [AnyApp host contract and status](https://github.com/TrentBest/AnyApp/blob/development/docs/HERMIT_CREATIVE_MODEL_HOST.md)
+
+**Important boundary:** this is a service contract, not yet an authenticated HTTP route or a production HeadlessAi adapter. No provider/profile/model/credential is selected, no live model invocation has occurred, and no durable Hermit provider-backed journal or CreatorNetwork publication is claimed. The existing AnyAppWebBridge remains presentation-only; generation must use a separately authenticated and bounded route, not the generic command parser. Pages visitors must never silently reach a developer's local host.
+
+Next: implement and test the production HeadlessAi invoker and dedicated host route, add the Hermit adapter plus durable provenance persistence, then run the creator-reviewed/private CreatorNetwork read-back proof. StoryBuilder canonical scene and Creator Exchange identities remain StoryBuilder-owned.
