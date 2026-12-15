@@ -51,19 +51,34 @@ function jsonResponse(status, value) {
 }
 
 function successfulFetch(calls) {
+  let storedBytes;
+  let storedPublication;
   return async (url, init) => {
     const parsed = new URL(url);
     calls.push({ url: parsed, init });
     if (parsed.pathname.includes("/v1/assets/")) {
-      const bytes = Buffer.from(init.body);
+      if (init.method === "GET") {
+        return storedBytes
+          ? new Response(storedBytes, { status: 200, headers: { "Content-Type": "text/markdown; charset=utf-8" } })
+          : new Response(null, { status: 404 });
+      }
+      storedBytes = Buffer.from(init.body);
       return jsonResponse(201, {
         assetId: decodeURIComponent(parsed.pathname.split("/").at(-1)),
         mediaType: init.headers["Content-Type"],
-        lengthBytes: bytes.length,
-        sha256: createHash("sha256").update(bytes).digest("hex")
+        lengthBytes: storedBytes.length,
+        sha256: createHash("sha256").update(storedBytes).digest("hex")
       });
     }
-    if (parsed.pathname.includes("/v1/channels/")) return new Response(null, { status: 204 });
+    if (parsed.pathname.includes("/v1/channels/")) {
+      if (init.method === "GET") {
+        return storedPublication
+          ? jsonResponse(200, storedPublication)
+          : new Response(null, { status: 404 });
+      }
+      storedPublication = JSON.parse(init.body);
+      return new Response(null, { status: 204 });
+    }
     throw new Error("Unexpected route: " + parsed.pathname);
   };
 }
@@ -82,7 +97,7 @@ test("publishes one reviewed text draft through existing local CreatorNetwork en
 
   const result = await adapter.publishReviewedDraft(fixture());
 
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 4);
   assert.equal(calls[0].init.method, "PUT");
   assert.equal(calls[0].url.pathname, "/v1/assets/asset%3Ahermit-episode-001");
   assert.equal(calls[0].init.headers["Content-Type"], "text/markdown; charset=utf-8");
@@ -95,6 +110,10 @@ test("publishes one reviewed text draft through existing local CreatorNetwork en
   assert.match(markdown, /  format: "field-note"/);
   assert.equal(calls[1].init.method, "PUT");
   assert.equal(calls[1].init.headers["If-None-Match"], "*");
+  assert.equal(calls[2].init.method, "GET");
+  assert.equal(calls[2].url.pathname, "/v1/channels/publication%3Ahermit-episode-001");
+  assert.equal(calls[3].init.method, "GET");
+  assert.equal(calls[3].url.pathname, "/v1/assets/asset%3Ahermit-episode-001");
 
   const manifest = JSON.parse(calls[1].init.body);
   assert.equal(manifest.schema, "creator-network.channel/1");
@@ -115,8 +134,35 @@ test("publishes one reviewed text draft through existing local CreatorNetwork en
   assert.equal(manifest.provenanceRecords[0].operation, "assisted-authoring");
   assert.equal(authorizationContext.target, "local-loopback-creator-node");
   assert.equal(result.localOnly, true);
+  assert.equal(result.readbackVerified, true);
   assert.equal(result.rightsStatus, "creator-assertion-not-independently-verified");
   assert.equal(result.publicationId, "publication:hermit-episode-001");
+});
+
+
+test("fails closed when independent asset read-back differs from the finalized bytes", async () => {
+  const calls = [];
+  const fetchImpl = successfulFetch(calls);
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl: "http://127.0.0.1:5080",
+    fetchImpl: async (url, init) => {
+      const response = await fetchImpl(url, init);
+      if (init.method === "GET" && new URL(url).pathname.includes("/v1/assets/")) {
+        return new Response("tampered", {
+          status: 200,
+          headers: { "Content-Type": "text/markdown; charset=utf-8" }
+        });
+      }
+      return response;
+    },
+    authorizePublication: async () => true
+  });
+
+  await assert.rejects(adapter.publishReviewedDraft(fixture()), error =>
+    error instanceof HermitCreatorNetworkHandoffError &&
+    error.code === "ASSET_READBACK_MISMATCH" &&
+    error.assetUploaded &&
+    error.publicationCreated);
 });
 
 test("requires an accepted review for the exact revision before any network request", async () => {
