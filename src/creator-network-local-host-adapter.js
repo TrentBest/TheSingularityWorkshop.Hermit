@@ -7,12 +7,13 @@ const ATTRIBUTION =
   "The assertion is not independent ownership, permission, or legal verification.";
 
 export class HermitCreatorNetworkHandoffError extends Error {
-  constructor(code, message, { assetUploaded = false, publicationCreated = false } = {}) {
+  constructor(code, message, { assetUploaded = false, publicationCreated = null } = {}) {
     super(message);
     this.name = "HermitCreatorNetworkHandoffError";
     this.code = code;
     this.assetUploaded = assetUploaded;
     this.publicationCreated = publicationCreated;
+    this.publicationState = publicationCreated === true ? "created" : publicationCreated === false ? "not-created" : "unknown";
   }
 }
 
@@ -336,14 +337,14 @@ export function createHermitCreatorNetworkLocalHostAdapter({
         if (signal?.aborted) throw signal.reason ?? error;
         throw new HermitCreatorNetworkHandoffError(
           "PUBLICATION_FAILED_AFTER_ASSET_UPLOAD",
-          "The asset was stored, but channel publication failed: " + error.message,
-          { assetUploaded: true }
+          "The asset was stored, but the channel write outcome is unknown: " + error.message,
+          { assetUploaded: true, publicationCreated: null }
         );
       }
       if (publicationResponse.status !== 204) {
         fail("PUBLICATION_FAILED_AFTER_ASSET_UPLOAD",
           "The asset was stored, but Creator Node did not create the channel (HTTP " + publicationResponse.status + ").",
-          { assetUploaded: true });
+          { assetUploaded: true, publicationCreated: false });
       }
 
       // A successful conditional write is not yet proof that a consumer can retrieve
