@@ -1,6 +1,6 @@
 # Hermit creative model host bridge
 
-**Status — 2026-12-15:** AnyApp is the owner-approved trusted local host for the first Hermit desktop creative slice. The host service, HeadlessAi adapter, environment-based provider composition, dedicated authenticated route, and Hermit-side transport adapter are implemented on their respective `development` branches. The transport adapter is tested against the actual AnyApp wire contract. The end-to-end browser handoff, live provider invocation, durable provider-backed journal, and CreatorNetwork publication remain unverified.
+**Status — 2026-12-15:** AnyApp is the owner-approved trusted local host for the first Hermit desktop creative slice. The bounded host service, HeadlessAi invoker, host-selected environment-based provider composition, dedicated authenticated `POST /creative/generate` route, and Hermit-side loopback transport adapter are implemented on their respective `development` branches. Deterministic tests cover the service/adapter wire contract and provider-provenance handling. The private CreatorNetwork publication/read-back path is separately proven with deterministic model fixture content. The secure desktop-to-browser handoff, a creator-requested live provider invocation, durable provider-backed journal persistence, and publication of a live-provider-generated draft remain unverified. Public publication is not implemented.
 
 ## Ownership
 
