@@ -112,12 +112,30 @@ export async function createHermitSurpsAdventureWorkflow({ generateText, signal,
         system: request.system + "\n\n" + CAMPAIGN_INSTRUCTIONS,
         prompt: request.prompt + "\n\nProduce the complete campaign JSON now."
       });
-      const sourceText = typeof response === "string" ? response : response?.text;
+      let sourceText = response;
+      let provenance;
+      if (typeof response !== "string") {
+        if (!response || typeof response !== "object" || Array.isArray(response) ||
+            ![Object.prototype, null].includes(Object.getPrototypeOf(response))) {
+          throw new TypeError("Campaign model adapter must return text or a plain response record.");
+        }
+        const descriptors = Object.getOwnPropertyDescriptors(response);
+        if (Reflect.ownKeys(descriptors).some(key =>
+          typeof key !== "string" || !["text", "provenance"].includes(key) ||
+          !descriptors[key].enumerable || !Object.hasOwn(descriptors[key], "value")) ||
+            !Object.hasOwn(descriptors, "text")) {
+          throw new TypeError("Campaign model response contains unsupported or accessor-backed fields.");
+        }
+        sourceText = descriptors.text.value;
+        provenance = descriptors.provenance?.value;
+      }
       let parsed;
       try { parsed = JSON.parse(sourceText); }
       catch { throw new TypeError("Hermit campaign output was not valid JSON; no campaign draft was created."); }
       const campaign = createSurpsAdventureDraft(parsed);
-      return typeof response === "string" ? JSON.stringify(campaign) : { ...response, text: JSON.stringify(campaign) };
+      return typeof response === "string"
+        ? JSON.stringify(campaign)
+        : { text: JSON.stringify(campaign), ...(Object.hasOwn(Object.getOwnPropertyDescriptors(response), "provenance") ? { provenance } : {}) };
     },
     maxRevisions: 0, signal, onStage, research, environment
   });
