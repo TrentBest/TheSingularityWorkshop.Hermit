@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createHermitCreatorWorkflow } from "../src/hermit-creator-workflow.js";
+import { createHermitCreatorDraftFromProduction } from "../src/hermit-content-production-draft.js";
+import { createHermitContentProductionJournal, createHermitContentProductionPlan } from "../src/hermit-content-production.js";
 import { createHermitCreatorReview } from "../src/hermit-creator-journal.js";
 import { createHermitCreatorNetworkLocalHostAdapter } from "../src/creator-network-local-host-adapter.js";
 
@@ -104,6 +106,110 @@ test("Hermit publishes and independently retrieves an exact revision from the re
   assert.match(publishedMarkdown, /  format: "tutorial"/);
 });
 
+
+test("Hermit turns an evidence-linked tutorial journal into a reviewed publication on the real Creator Node", {
+  skip: !baseUrl
+}, async () => {
+  const digest = "sha-256:" + "b".repeat(64);
+  const sourceRevisions = {
+    hermit: "a".repeat(40), gestures: "b".repeat(40),
+    neuralNetworks: "c".repeat(40), visualize: "d".repeat(40),
+    fsmApi: "e".repeat(40), microBundleDomain: "f".repeat(40)
+  };
+  const plan = createHermitContentProductionPlan({
+    productionId: "production:neural-inference-e2e",
+    title: "A neural network, explained by making",
+    objective: "Explain one measured inference result without claiming training.",
+    format: "tutorial",
+    narrativeAuthority: "local-outline",
+    segments: [{ segmentId: "experiment", title: "The experiment", purpose: "Explain the measured output." }],
+    budgets: { maxToolCalls: 1, maxDurationMs: 30_000 }
+  });
+  const journal = createHermitContentProductionJournal({
+    plan,
+    events: [
+      {
+        eventId: "inference:tutorial-e2e:1", sequence: 1, kind: "inference-result",
+        segmentId: "experiment", occurredAt: "2026-12-15T00:00:00.000Z",
+        summary: "The reference graph evaluated one bounded input.",
+        evidence: {
+          modelId: "dense-demo", modelRevision: "2", inputDigest: digest,
+          outputDigest: digest, traceDigest: digest, executionKind: "inference",
+          sourceRevisions
+        }
+      },
+      {
+        eventId: "commentary:tutorial-e2e:1", sequence: 2, kind: "commentary",
+        segmentId: "experiment", occurredAt: "2026-12-15T00:00:01.000Z",
+        summary: "Explain the observed inference result.",
+        narration: "The graph produced this output during inference; this does not demonstrate training.",
+        evidenceEventIds: ["inference:tutorial-e2e:1"]
+      }
+    ]
+  });
+  const draft = createHermitCreatorDraftFromProduction({
+    journal, draftId: "tutorial:neural-inference-e2e",
+    description: "Evidence-linked tutorial draft from a bounded Workshop experiment."
+  });
+  assert.equal(draft.format, "tutorial");
+  assert.equal(draft.publication.status, "not-published");
+
+  const revisionId = "revision:neural-inference-e2e:1";
+  const creatorReview = createHermitCreatorReview({
+    reviewId: "review:neural-inference-e2e:1", revisionId,
+    reviewerRef: "host-actor:tutorial-creator", decision: "accepted",
+    reviewedAt: "2026-12-15T00:02:00Z",
+    note: "Reviewed this exact evidence-linked tutorial revision."
+  });
+  const rightsDeclaration = {
+    draftId: draft.draftId, revisionId,
+    attestorRef: "host-actor:tutorial-creator",
+    assertedAt: "2026-12-15T00:03:00Z",
+    statement: "Integration fixture: the creator reviewed and authorizes this exact tutorial for private publication.",
+    reviewedSourceIds: []
+  };
+  const publicationId = "publication:neural-inference-e2e";
+  const assetId = "asset:neural-inference-e2e";
+  const adapter = createHermitCreatorNetworkLocalHostAdapter({
+    baseUrl,
+    authorizePublication: async context =>
+      context.publicationId === publicationId &&
+      context.revisionId === revisionId &&
+      context.visibility === "private"
+  });
+  const result = await adapter.publishReviewedDraft({
+    draft, revisionId, creatorReview, rightsDeclaration,
+    creatorIdentity: { id: "creator:tutorial-integration", displayName: "Tutorial Integration Creator" },
+    publicationId, assetId, updatedAt: "2026-12-15T00:04:00Z"
+  });
+  assert.equal(result.localOnly, true);
+  assert.equal(result.asset.assetId, assetId);
+
+  const publicationResponse = await fetch(new URL(
+    "v1/channels/" + encodeURIComponent(publicationId), baseUrl
+  ));
+  assert.equal(publicationResponse.status, 200);
+  const publication = await publicationResponse.json();
+  assert.equal(publication.schema, "creator-network.channel/1");
+  assert.equal(publication.visibility, "private");
+  assert.equal(publication.content[0].id, assetId);
+  assert.equal(publication.rightsDeclarations[0].resourceId, assetId);
+  assert.equal(publication.provenanceRecords[0].actorId, "agent:hermit");
+
+  const mediaResponse = await fetch(new URL(
+    "v1/assets/" + encodeURIComponent(assetId), baseUrl
+  ));
+  assert.equal(mediaResponse.status, 200);
+  const mediaBytes = Buffer.from(await mediaResponse.arrayBuffer());
+  const reference = publication.content[0];
+  assert.equal(mediaBytes.length, reference.lengthBytes);
+  assert.equal(createHash("sha256").update(mediaBytes).digest("hex"), reference.sha256);
+  const markdown = mediaBytes.toString("utf8");
+  assert.match(markdown, /A neural network, explained by making/);
+  assert.match(markdown, /Production event ledger/);
+  assert.match(markdown, /inference:tutorial-e2e:1/);
+  assert.match(markdown, /does not demonstrate training/);
+});
 
 test("Hermit authors a SURPS campaign and publishes the reviewed exact revision through the real Creator Node", {
   skip: !baseUrl
