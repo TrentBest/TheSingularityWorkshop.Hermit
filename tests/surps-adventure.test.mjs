@@ -86,3 +86,27 @@ test("rejects accessor-backed campaign adapter responses without invoking getter
   }), /accessor-backed/);
   assert.equal(invoked, false);
 });
+
+
+test("rejects sparse or accessor-backed array entries without invoking getters", () => {
+  const value = campaign();
+  let invoked = false;
+  Object.defineProperty(value.themes, "0", {
+    enumerable: true, configurable: true,
+    get() { invoked = true; throw new Error("must not run"); }
+  });
+  assert.throws(() => createSurpsAdventureDraft(value), /dense data-only array/);
+  assert.equal(invoked, false);
+});
+
+test("rejects accessor-backed host metadata before invoking the model", async () => {
+  let invoked = false;
+  const metadata = {};
+  Object.defineProperty(metadata, "draftId", {
+    enumerable: true, get() { invoked = true; throw new Error("must not run"); }
+  });
+  await assert.rejects(createHermitSurpsAdventureWorkflow({
+    draftMetadata: metadata, generateText: async () => "unused"
+  }), /accessor-backed/);
+  assert.equal(invoked, false);
+});
