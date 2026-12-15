@@ -150,7 +150,7 @@ This is a deliberate first handoff between the production trace and Hermit's exi
 ## Current maturity
 
 Already implemented:
-- bounded model-injected topic → creation → reflection → revision sequence;
+- bounded model-injected topic → creation → reflection → revision sequence, with optional per-stage host-observed provider provenance retained in the creative-session trace (text-only deterministic fixtures are explicitly unprovenanced);
 - host-injected bounded research adapter and immutable source references;
 - immutable unpublished creator draft and revision/review journal factories;
 - immutable content-production plan/event/journal records with evidence-linked focus, tool result, verification and commentary semantics;
