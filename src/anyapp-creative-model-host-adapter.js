@@ -3,7 +3,7 @@ const RESPONSE_SCHEMA = "hermit.model-generation-response/1";
 const MAX_SYSTEM_PROMPT_CHARACTERS = 8_000;
 const MAX_PROMPT_CHARACTERS = 32_000;
 const MAX_OUTPUT_CHARACTERS = 48_000;
-const MAX_RESPONSE_BYTES_AS_TEXT = 64 * 1024;
+const MAX_RESPONSE_BYTES = 64 * 1024;
 const DEFAULT_TIMEOUT_MS = 95_000;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -184,9 +184,14 @@ export function createAnyAppCreativeModelHostAdapter({
           throw new AnyAppCreativeModelHostError(code, "AnyApp creative generation failed (" + (status ?? "unknown") + ").", status);
         }
 
-        const serialized = await response.text();
-        if (typeof serialized !== "string" || serialized.length > MAX_RESPONSE_BYTES_AS_TEXT) {
+        const declaredLength = Number(response.headers?.get?.("Content-Length"));
+        if (Number.isFinite(declaredLength) && declaredLength > MAX_RESPONSE_BYTES) {
           throw new AnyAppCreativeModelHostError("RESPONSE_TOO_LARGE", "AnyApp creative response exceeded the client bound.");
+        }
+        const serialized = await response.text();
+        if (typeof serialized !== "string" ||
+            new TextEncoder().encode(serialized).byteLength > MAX_RESPONSE_BYTES) {
+          throw new AnyAppCreativeModelHostError("RESPONSE_TOO_LARGE", "AnyApp creative response exceeded the client byte bound.");
         }
 
         let parsed;
