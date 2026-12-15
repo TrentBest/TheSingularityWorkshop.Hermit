@@ -11,8 +11,65 @@ function requireText(value, label) {
   return text;
 }
 
-function modelText(response, label) {
-  return requireText(typeof response === "string" ? response : response?.text, label);
+function snapshotModelProvenance(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value) ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(value))) {
+    throw new TypeError("Model provenance must be a plain data record.");
+  }
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  const allowed = new Set([
+    "profileId", "adapterId", "modelId", "modelRevision",
+    "providerRequestId", "responseStatus", "completedAt"
+  ]);
+  if (Reflect.ownKeys(descriptors).some(key =>
+    typeof key !== "string" || !allowed.has(key) ||
+    !descriptors[key].enumerable || !Object.hasOwn(descriptors[key], "value"))) {
+    throw new TypeError("Model provenance contains unsupported, hidden, or accessor-backed fields.");
+  }
+  const bounded = (field, maximum, optional = false) => {
+    const raw = value[field];
+    if (optional && (raw === undefined || raw === null || raw === "")) return null;
+    if (typeof raw !== "string" || !raw.trim() || raw.trim().length > maximum) {
+      throw new TypeError("Model provenance " + field + " must be bounded non-empty text.");
+    }
+    return raw.trim();
+  };
+  const completedAt = bounded("completedAt", 80);
+  if (!Number.isFinite(Date.parse(completedAt))) {
+    throw new TypeError("Model provenance completedAt must be a valid timestamp.");
+  }
+  return Object.freeze({
+    profileId: bounded("profileId", 160),
+    adapterId: bounded("adapterId", 160),
+    modelId: bounded("modelId", 200),
+    modelRevision: bounded("modelRevision", 200, true),
+    providerRequestId: bounded("providerRequestId", 200, true),
+    responseStatus: bounded("responseStatus", 80),
+    completedAt: new Date(completedAt).toISOString()
+  });
+}
+
+function modelResponse(response, label) {
+  if (typeof response === "string") {
+    return Object.freeze({ text: requireText(response, label), provenance: null });
+  }
+  if (!response || typeof response !== "object" || Array.isArray(response) ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(response))) {
+    throw new TypeError("Creative model adapter must return text or a plain { text, provenance } record.");
+  }
+  const descriptors = Object.getOwnPropertyDescriptors(response);
+  const allowed = new Set(["text", "provenance"]);
+  if (Reflect.ownKeys(descriptors).some(key =>
+    typeof key !== "string" || !allowed.has(key) ||
+    !descriptors[key].enumerable || !Object.hasOwn(descriptors[key], "value"))) {
+    throw new TypeError("Creative model response contains unsupported, hidden, or accessor-backed fields.");
+  }
+  return Object.freeze({
+    text: requireText(response.text, label),
+    provenance: Object.hasOwn(response, "provenance")
+      ? snapshotModelProvenance(response.provenance)
+      : null
+  });
 }
 
 function throwIfAborted(signal) {
@@ -51,9 +108,13 @@ export async function createHermitCreativeSession({
       signal
     });
     throwIfAborted(signal);
-    const text = modelText(response, stage);
-    trace.push(Object.freeze({ stage, characters: text.length }));
-    return text;
+    const result = modelResponse(response, stage);
+    trace.push(Object.freeze({
+      stage,
+      characters: result.text.length,
+      modelProvenance: result.provenance
+    }));
+    return result.text;
   };
 
   if (research !== undefined && typeof research?.research !== "function") {
