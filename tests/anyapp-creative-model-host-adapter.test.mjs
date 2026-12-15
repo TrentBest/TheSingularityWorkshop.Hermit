@@ -127,3 +127,16 @@ test("propagates caller cancellation to the local host transport", async () => {
   await assert.rejects(pending, /Creator cancelled/);
   assert.equal(capturedSignal.aborted, true);
 });
+
+
+test("enforces the response limit in UTF-8 bytes rather than JavaScript characters", async () => {
+  const oversizedUnicode = { ...responsePayload, text: "🪐".repeat(17_000) };
+  assert.ok(oversizedUnicode.text.length < 64 * 1024);
+  assert.ok(new TextEncoder().encode(JSON.stringify(oversizedUnicode)).byteLength > 64 * 1024);
+  const host = adapter(async () => response(oversizedUnicode));
+  await assert.rejects(host.generateText(request), error => {
+    assert.ok(error instanceof AnyAppCreativeModelHostError);
+    assert.equal(error.code, "RESPONSE_TOO_LARGE");
+    return true;
+  });
+});
