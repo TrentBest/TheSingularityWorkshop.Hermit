@@ -71,3 +71,18 @@ test("requires host draft identity before model invocation", async () => {
   }), /draftMetadata/);
   assert.equal(calls, 0);
 });
+
+
+test("rejects accessor-backed campaign adapter responses without invoking getters", async () => {
+  let invoked = false;
+  const response = {};
+  Object.defineProperty(response, "text", {
+    enumerable: true,
+    get() { invoked = true; throw new Error("must not run"); }
+  });
+  await assert.rejects(createHermitSurpsAdventureWorkflow({
+    draftMetadata: { draftId: "campaign:accessor", title: "Accessor Campaign" },
+    generateText: async request => request.purpose === "topic" ? "A spark." : response
+  }), /accessor-backed/);
+  assert.equal(invoked, false);
+});
