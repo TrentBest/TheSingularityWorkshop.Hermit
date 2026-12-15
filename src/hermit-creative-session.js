@@ -1,3 +1,5 @@
+import { snapshotHermitModelProvenance as snapshotModelProvenance } from "./hermit-model-provenance.js";
+
 import { validateWorldStateSnapshot } from "./world-state.js";
 
 const MAX_OUTPUT_CHARS = 12_000;
@@ -9,44 +11,6 @@ function requireText(value, label) {
     throw new Error(`Creative session returned an empty or oversized ${label}.`);
   }
   return text;
-}
-
-function snapshotModelProvenance(value) {
-  if (!value || typeof value !== "object" || Array.isArray(value) ||
-      ![Object.prototype, null].includes(Object.getPrototypeOf(value))) {
-    throw new TypeError("Model provenance must be a plain data record.");
-  }
-  const descriptors = Object.getOwnPropertyDescriptors(value);
-  const allowed = new Set([
-    "profileId", "adapterId", "modelId", "modelRevision",
-    "providerRequestId", "responseStatus", "completedAt"
-  ]);
-  if (Reflect.ownKeys(descriptors).some(key =>
-    typeof key !== "string" || !allowed.has(key) ||
-    !descriptors[key].enumerable || !Object.hasOwn(descriptors[key], "value"))) {
-    throw new TypeError("Model provenance contains unsupported, hidden, or accessor-backed fields.");
-  }
-  const bounded = (field, maximum, optional = false) => {
-    const raw = value[field];
-    if (optional && (raw === undefined || raw === null || raw === "")) return null;
-    if (typeof raw !== "string" || !raw.trim() || raw.trim().length > maximum) {
-      throw new TypeError("Model provenance " + field + " must be bounded non-empty text.");
-    }
-    return raw.trim();
-  };
-  const completedAt = bounded("completedAt", 80);
-  if (!Number.isFinite(Date.parse(completedAt))) {
-    throw new TypeError("Model provenance completedAt must be a valid timestamp.");
-  }
-  return Object.freeze({
-    profileId: bounded("profileId", 160),
-    adapterId: bounded("adapterId", 160),
-    modelId: bounded("modelId", 200),
-    modelRevision: bounded("modelRevision", 200, true),
-    providerRequestId: bounded("providerRequestId", 200, true),
-    responseStatus: bounded("responseStatus", 80),
-    completedAt: new Date(completedAt).toISOString()
-  });
 }
 
 function modelResponse(response, label) {
