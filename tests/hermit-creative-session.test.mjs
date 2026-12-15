@@ -249,7 +249,10 @@ test("preserves bounded host-observed provider provenance for every creative mod
   });
 
   assert.deepEqual(stages, ["topic", "creation"]);
-  assert.deepEqual(result.trace.map(item => item.modelProvenance), [provenance, provenance]);
+  assert.deepEqual(result.trace.map(item => item.modelProvenance), [
+    { ...provenance, completedAt: "2026-12-15T04:00:00.000Z" },
+    { ...provenance, completedAt: "2026-12-15T04:00:00.000Z" }
+  ]);
   assert.equal(result.trace[0].modelProvenance.completedAt, "2026-12-15T04:00:00.000Z");
   assert.ok(Object.isFrozen(result.trace[0].modelProvenance));
   assert.equal(result.creation, "A bounded creative response.");
