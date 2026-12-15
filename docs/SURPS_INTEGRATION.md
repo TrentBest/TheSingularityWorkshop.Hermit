@@ -26,6 +26,12 @@ SURPS is a third rail for the Workshop's digital content: it adds a reusable rol
 
 The current SURPS development branch confirms the important boundary: its C# `ISurpsRulebook : IMicroBundle` is still a minimal marker, and `SurpsRulebookDungeonsAndUnderground` is a composition wrapper rather than a general character/session runtime. SURPS has a real JSON MicroBundle/view resolver for CORE Spying, but its own sourcebook explicitly labels the 2d6 procedure as a provisional tabletop playtest and does not claim an automated digital spying evaluator. Its player and GM views select the same canonical records for different audiences. General NPC/person ontology ownership has moved to SingularityCity; SURPS provides the roleplaying presentation and procedures that consume that domain. FSM_COS owns runtime MicroBundle composition. Therefore the Hermit observation adapter is deliberately a host-projected read model: a trusted host combines selected SURPS MicroBundle provenance with canonical participant/world state from their owning domains. It is not a fabricated SURPS CLR API. Do not invent parallel character-sheet, skill, encounter, or adjudication schemas in Hermit.
 
+## Adventure and campaign creation
+
+Hermit also serves as a creative campaign workshop. Its consumer-side v1 proposal contract is documented in SURPS_ADVENTURE_AUTHORING.md. Hermit can propose a premise, themes, player hooks, locations, NPC portrayal briefs, session/scene outlines, meaningful choices, GM questions, and unresolved rule questions. The output is a reviewable creator draft, not a SURPS rules artifact or a canonical StoryBuilder story.
+
+SURPS remains authoritative for roleplaying semantics and selected rulebook procedures; StoryBuilder authors canonical scenes, beats, identities and continuity; character/world owners supply canonical participant and location records; the host and human GM retain persistence, access, adjudication where no evaluator exists, and consequential state changes. Hermit coordinates creative work and may narrate registered tools' actual outputs, but cannot claim to have rendered media or changed the world when it has not.
+
 ## Hermit's SURPS roles
 
 Hermit is one persistent companion identity with context-dependent roles. These are modes of participation, not separate unrelated agents.
