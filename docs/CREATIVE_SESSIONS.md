@@ -65,3 +65,10 @@ This is a planned integration, not a claim that StoryBuilder episode planning, l
 - Next integration: render the returned source references in a host-owned reference panel and connect the creative draft to one small, host-authorized Workshop making action. The current research integration still requires a host-provided search implementation; it does not browse the web itself. Do not give the creative loop provider credentials, arbitrary browser access, or publication authority.
 
 The fake adapter tests prove the text sequence and its limits; they do not prove that Hermit has made a live model call or built anything.
+
+
+## Per-stage model provenance in creator drafts
+
+The model-stage trace is carried into the immutable creator draft as `provenance.modelTrace`. It is separate from research-source provenance: each entry contains only the creative stage, output character count, and a strict host-observed model provenance snapshot (or null for a deterministic fixture). The trace is ordered as topic, creation, and zero to two reflection/revision pairs. Credentials, endpoint configuration, and arbitrary provider metadata are rejected.
+
+Revision snapshotting and journal import revalidate the model trace, so it survives journal JSON export/import without becoming a creator identity, rights decision, source verification, or publication grant. The host-neutral compare-and-swap repository can persist the resulting journal, but production authenticated storage remains a host responsibility.
