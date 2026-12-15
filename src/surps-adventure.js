@@ -20,7 +20,7 @@ function arrayItems(value, label, min, max) {
   if (!Array.isArray(value) || value.length < min || value.length > max) throw new TypeError(label + " must contain " + min + " to " + max + " entries.");
   const descriptors = Object.getOwnPropertyDescriptors(value);
   const keys = Reflect.ownKeys(descriptors);
-  if (keys.some(key => key !== "length" && (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key))) ||
+  if (keys.some(key => key !== "length" && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key))) ||
       !descriptors.length || !Object.hasOwn(descriptors.length, "value") ||
       Array.from({ length: value.length }, (_, index) => String(index)).some(key =>
         !Object.hasOwn(descriptors, key) || !descriptors[key].enumerable || !Object.hasOwn(descriptors[key], "value"))) {
