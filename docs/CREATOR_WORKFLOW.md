@@ -107,9 +107,15 @@ Implemented in HeadlessAi `development` (separate repository):
 - A .NET one-shot `HeadlessAiAgent.SendAsync(HeadlessAiInput)` API with explicit provider protocol adapters, host-owned `HttpClient`, bounded request/response handling, and optional request-time header provider.
 - This API is a viable invocation primitive for a trusted .NET host; it is not itself a browser endpoint, durable agent loop, or Hermit integration.
 
-Not implemented in the Hermit creative path:
-- A trusted authenticated .NET host endpoint that invokes HeadlessAi and maps its normalized response into Hermit's `generateText` contract.
-- A live model or search provider for the creative workflow; the verified publication workflow uses deterministic model input in CI.
+Implemented in the Hermit/AnyApp creative path (with the remaining live-use gates below):
+- AnyApp's trusted local host service and authenticated `POST /creative/generate` endpoint invoke HeadlessAi through host-selected provider configuration.
+- Hermit's `src/anyapp-creative-model-host-adapter.js` implements the strict loopback transport and maps the host response into the existing `generateText` seam.
+- Per-stage host-observed provider provenance is preserved in the creative-session trace and immutable draft/journal revision projection.
+- Deterministic adapter/service tests prove the wire contract and provenance handling; they do not prove that a real provider was called.
+
+Still not implemented or not yet verified in the Hermit creative path:
+- Secure desktop-to-browser handoff of the AnyApp endpoint and per-launch token. The adapter must not be wired into the public Pages visitor path or given a shared token.
+- A creator-requested live provider invocation using an explicitly configured local AnyApp profile, followed by a real provider-backed draft.
 - Durable authenticated creator-journal/project storage and a browser editor connected to that storage.
 - Production identity resolution, reviewer authentication, owner-scoped authorization, remote Creator Node hosting, audience enforcement, public discovery, moderation, disputes, takedown, and payments.
 - General audio/video/image authoring, microphone/screen capture, encoding, playback, and a synchronized media timeline. The narrow Visualize static-SVG authoring capability is a real exception, not a general media pipeline.
@@ -122,12 +128,12 @@ Already implemented and separately tested:
 - The cross-repository integration workflow builds and starts the real .NET Creator Node, runs the bounded Hermit creative workflow with deterministic test model input, publishes through the host adapter, and independently retrieves the publication and exact asset bytes. The two-origin migration proof also passes against two isolated instances of the same Node implementation. See [Hermit First Creator Proof](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/HERMIT_FIRST_CREATOR_PROOF.md).
 
 Next proofs, in order:
-1. Implement the [creative HeadlessAi host bridge](CREATIVE_MODEL_HOST_BRIDGE.md) in the trusted .NET host, then preserve per-stage provider provenance in Hermit's immutable creator journal. Provider credentials remain host-side.
-2. Run one creator-requested live generation using an explicitly selected host profile; create an immutable field-note draft and retain the provider-call trace.
-3. Require creator review, exact-revision rights assertion and explicit host authorization; publish privately through the existing CreatorNetwork local adapter and independently read back the publication and bytes.
-4. Connect a registered Visualize capability to create a separate original SVG artifact; Visualize owns SVG authoring, while CreatorNetwork receives finalized bytes and references.
-5. Add durable host-owned project/journal storage and authenticated review before treating the Workbench as a persistent multi-creator studio.
-6. Complete the production identity, audience, rights, moderation, dispute/takedown, retention, and threat-model gates before remote multi-creator hosting.
+1. Complete the secure, explicit AnyApp-to-Hermit browser handoff for the endpoint and per-launch token, with the exact Hermit Origin allowlisted; keep the token out of Pages assets, URLs, storage and model input.
+2. Run one creator-requested live generation using a creator-configured AnyApp provider profile and request-time local secret; retain the actual provider-call trace and per-stage provenance.
+3. Persist the exact draft, production journal, model trace and revision lineage transactionally in a durable host-owned repository.
+4. Require authenticated creator review, an exact-revision rights assertion and explicit host authorization; then publish the live-provider-generated draft privately through CreatorNetwork and independently read back its revision and exact bytes.
+5. Connect additional registered authoring capabilities for original media only through their owner-defined contracts; Visualize owns SVG authoring, while CreatorNetwork receives finalized bytes and references.
+6. Complete production identity, audience enforcement, rights verification, moderation, dispute/takedown, retention and threat-model gates before remote multi-creator hosting.
 
 ## Browser-session Creator Workbench
 
