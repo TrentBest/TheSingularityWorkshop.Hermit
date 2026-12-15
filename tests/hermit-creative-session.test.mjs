@@ -227,3 +227,81 @@ test("environment observation is cancellable before the model is asked to choose
   }), /Host stopped observation/);
   assert.equal(modelCalls, 0);
 });
+
+
+test("preserves bounded host-observed provider provenance for every creative model stage", async () => {
+  const stages = [];
+  const provenance = {
+    profileId: "creator-default",
+    adapterId: "openai.responses",
+    modelId: "configured-model",
+    modelRevision: null,
+    providerRequestId: "provider-request-17",
+    responseStatus: "succeeded",
+    completedAt: "2026-12-15T04:00:00Z"
+  };
+  const result = await createHermitCreativeSession({
+    maxRevisions: 0,
+    generateText: async request => {
+      stages.push(request.purpose);
+      return { text: "A bounded creative response.", provenance };
+    }
+  });
+
+  assert.deepEqual(stages, ["topic", "creation"]);
+  assert.deepEqual(result.trace.map(item => item.modelProvenance), [provenance, provenance]);
+  assert.equal(result.trace[0].modelProvenance.completedAt, "2026-12-15T04:00:00.000Z");
+  assert.ok(Object.isFrozen(result.trace[0].modelProvenance));
+  assert.equal(result.creation, "A bounded creative response.");
+});
+
+test("marks fixture text responses as having no provider provenance", async () => {
+  const result = await createHermitCreativeSession({
+    maxRevisions: 0,
+    generateText: async () => "Deterministic fixture text."
+  });
+  assert.deepEqual(result.trace.map(item => item.modelProvenance), [null, null]);
+});
+
+test("rejects model provenance fields that could smuggle secrets or unsupported host configuration", async () => {
+  let calls = 0;
+  await assert.rejects(createHermitCreativeSession({
+    maxRevisions: 0,
+    generateText: async () => {
+      calls += 1;
+      return {
+        text: "A creative response.",
+        provenance: {
+          profileId: "creator-default",
+          adapterId: "openai.responses",
+          modelId: "configured-model",
+          responseStatus: "succeeded",
+          completedAt: "2026-12-15T04:00:00Z",
+          apiKey: "must-not-enter-the-journal"
+        }
+      };
+    }
+  }), /unsupported, hidden, or accessor-backed fields/);
+  assert.equal(calls, 1);
+});
+
+test("rejects accessor-backed provider provenance without invoking getters", async () => {
+  let invoked = false;
+  const provenance = {
+    profileId: "creator-default",
+    adapterId: "openai.responses",
+    modelId: "configured-model",
+    responseStatus: "succeeded",
+    completedAt: "2026-12-15T04:00:00Z"
+  };
+  Object.defineProperty(provenance, "providerRequestId", {
+    enumerable: true,
+    get() { invoked = true; throw new Error("must not run"); }
+  });
+
+  await assert.rejects(createHermitCreativeSession({
+    maxRevisions: 0,
+    generateText: async () => ({ text: "A creative response.", provenance })
+  }), /unsupported, hidden, or accessor-backed fields/);
+  assert.equal(invoked, false);
+});
