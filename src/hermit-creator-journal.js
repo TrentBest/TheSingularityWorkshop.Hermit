@@ -52,7 +52,8 @@ function snapshotDraft(value) {
     format: draft.format,
     body: draft.body,
     sources: provenance.sources,
-    audienceIntent: draft.audienceIntent
+    audienceIntent: draft.audienceIntent,
+    modelTrace: provenance.modelTrace ?? []
   });
 }
 
