@@ -131,3 +131,31 @@ test("rejects malformed, unsupported, oversized, and authority-escalating import
   stalePointer.currentRevisionId = "other";
   assert.throws(() => parseHermitCreatorJournalJson(JSON.stringify(stalePointer)), /current revision pointer/);
 });
+
+
+test("retains exact per-stage model provenance through immutable journal export and import", () => {
+  const modelProvenance = {
+    profileId: "local-creative", adapterId: "openai-responses", modelId: "configured-model",
+    modelRevision: "provider-revision", providerRequestId: "request-456",
+    responseStatus: "succeeded", completedAt: "2026-12-15T05:00:00.000Z"
+  };
+  const evidencedDraft = createHermitCreatorDraft({
+    draftId: "evidenced:note", title: "An Evidenced Field Note", format: "field-note",
+    body: "A creator-reviewed-later field note.",
+    modelTrace: [
+      { stage: "topic", characters: 18, modelProvenance },
+      { stage: "creation", characters: 34, modelProvenance: null }
+    ]
+  });
+  const first = createHermitCreatorRevision({
+    revisionId: "evidenced-r1", createdAt: "2026-12-15T05:01:00.000Z", draft: evidencedDraft
+  });
+  const original = createHermitCreatorJournal({ journalId: "evidenced-journal", revisions: [first] });
+  const imported = parseHermitCreatorJournalJson(JSON.stringify(original));
+  assert.deepEqual(imported, original);
+  assert.equal(imported.revisions[0].draft.provenance.modelTrace[0].modelProvenance.providerRequestId, "request-456");
+  assert.ok(Object.isFrozen(imported.revisions[0].draft.provenance.modelTrace));
+  const tampered = JSON.parse(JSON.stringify(original));
+  tampered.revisions[0].draft.provenance.modelTrace[0].modelProvenance.apiKey = "secret";
+  assert.throws(() => parseHermitCreatorJournalJson(JSON.stringify(tampered)), /unsupported/);
+});
