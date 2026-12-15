@@ -87,3 +87,8 @@ The current Hermit Pages build can verify/assemble its showcase while the deploy
 - [Hermit AnyApp transport adapter](../src/anyapp-creative-model-host-adapter.js)
 - [Hermit adapter tests](../tests/anyapp-creative-model-host-adapter.test.mjs)
 - [StoryBuilder first-contact scene coordination](https://github.com/TrentBest/StoryBuilder/issues/48)
+
+
+## Immutable draft trace preservation
+
+The session's model-stage records are now copied into `draft.provenance.modelTrace`. Journal revision snapshots and journal JSON import reconstruct the draft through the same strict validator, preserving the exact ordered stage and host-observed provenance while rejecting unsupported metadata. Deterministic fixture stages remain explicitly null-provenance. This makes the trace exportable with the draft revision; it does not itself create a durable host database or authenticated owner-scoped storage.
