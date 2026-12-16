@@ -182,3 +182,13 @@ StoryBuilder #48 still awaits the Hermit-specific authored six-beat proposal. Th
 
 The Pages-blocking SURPS workflow regression was corrected in [commit 124c9a9](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/124c9a9fcb97680b9028a04ab572fe6ac33f5592). Exact-head Verify, Pages artifact, CreatorNetwork integration and Sith Policy workflows are queued for that change. Do not treat the previous failed run as current proof, and do not claim the new run set passed until completed. Deployment remains behind the explicit manual gate.
 
+## Exact-head recovery verification — 2026-12-16 04:15 UTC
+
+The SURPS snapshot fix and the documentation commits are now reflected in a successful Pages artifact assembly at exact development source `eb0d1a9bd626e00bca4d7af8753fb18c29ab9650`:
+
+- [Pages build #922](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49716325369) — assembly and artifact upload passed; deploy job was skipped by the manual gate.
+- Artifact: `github-pages`, 11,530,410 bytes, SHA-256 `f2c060ee0ed3246b2b5012c0213f215a6a637d92b3c7bf6c6c54f9dc6e8fdeca`.
+- [CreatorNetwork local creator/origin proof #126](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49716324886) — passed.
+- [Verify #990](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49716324857) and [Sith Policy #1036](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49716324851) were still queued at this checkpoint; do not claim either passed.
+
+This confirms the earlier Pages assembly blocker is cleared for this source and that the private/local CreatorNetwork proof passed. It does not prove the public deployment, live provider generation, remote publishing, or the true-3D Pages target. The primary route remains the 2.5D prototype. StoryBuilder #48 still has no Hermit-authored six-beat proposal handoff, and Visualize #62 still lacks the verified browser WebGPU consumer/backend path. No deploy, release, package publication, merge, branch deletion or `master` mutation occurred.
