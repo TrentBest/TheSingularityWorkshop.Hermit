@@ -126,6 +126,7 @@ export async function createHermitSurpsAdventureWorkflow({ generateText, signal,
       typeof metadata.title !== "string" || !metadata.title.trim()) {
     throw new TypeError("Host-supplied draftMetadata.draftId and draftMetadata.title are required.");
   }
+  let validatedCampaign = null;
   const session = await createHermitCreativeSession({
     generateText: async request => {
       if (request.purpose !== "creation") return generateText(request);
@@ -155,13 +156,17 @@ export async function createHermitSurpsAdventureWorkflow({ generateText, signal,
       try { parsed = JSON.parse(sourceText); }
       catch { throw new TypeError("Hermit campaign output was not valid JSON; no campaign draft was created."); }
       const campaign = createSurpsAdventureDraft(parsed);
+      validatedCampaign = campaign;
       return typeof response === "string"
         ? JSON.stringify(campaign)
         : { text: JSON.stringify(campaign), ...(Object.hasOwn(Object.getOwnPropertyDescriptors(response), "provenance") ? { provenance } : {}) };
     },
     maxRevisions: 0, signal, onStage, research, environment
   });
-  const campaign = createSurpsAdventureDraft(JSON.parse(session.creation));
+  if (!validatedCampaign || JSON.stringify(validatedCampaign) !== session.creation) {
+    throw new Error("Hermit campaign session did not preserve its validated proposal snapshot.");
+  }
+  const campaign = validatedCampaign;
   const creatorDraft = createHermitCreatorDraftFromSession({
     session, draftId: metadata.draftId, title: metadata.title,
     description: metadata.description ?? campaign.pitch,
