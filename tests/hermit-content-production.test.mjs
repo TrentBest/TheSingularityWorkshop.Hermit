@@ -115,8 +115,8 @@ test("inference result must carry digests and identify inference rather than imp
 
 test("inference execution details use a bounded versioned reach-evidence shape", () => {
   const executionDetails = {
-    adapterSchemaVersion: "reach-adapter/1",
-    observationContractVersion: "reach-observation/1",
+    adapterSchemaVersion: 1,
+    observationContractVersion: 1,
     scenarioId: "scenario-1",
     episodeId: "episode-1",
     seed: 7,
