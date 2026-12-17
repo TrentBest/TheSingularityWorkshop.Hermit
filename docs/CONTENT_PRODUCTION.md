@@ -200,3 +200,10 @@ These are separate gates. The existence of a creator draft, a neural lesson, or 
 A production `tool-invocation` event now accepts exactly three evidence fields: `capabilityId`, `capabilityVersion`, and `inputDigest`. Extra fields are rejected rather than silently preserved. This keeps the invocation record a narrow statement of the capability and canonical input identity; credentials, provider configuration, hidden host context, and uncontracted claims cannot be smuggled through the invocation evidence envelope. The matching `tool-result` remains separately validated against that exact preceding invocation and must identify bounded artifact references on success. The regression test includes an extra-field rejection case.
 
 This hardening does not execute or authorize a tool. The trusted host still owns capability registration, input construction, permission checks, invocation, cancellation, and artifact storage; the journal records and validates evidence supplied by that host.
+
+
+## Inference evidence boundary hardening — 2026-12-17
+
+A production `inference-result` event now rejects evidence fields outside the declared contract: `modelId`, `modelRevision`, `inputDigest`, `outputDigest`, `traceDigest`, `executionKind`, and optional `sourceRevisions`. The source-revision object, when supplied, remains an exact six-repository revision set. A regression test proves an uncontracted extra field is rejected. This complements the exact-field `tool-invocation` boundary and the separately constrained `tool-result` artifact envelope.
+
+This is validation of evidence supplied by the trusted host; it does not perform inference, attest that a model actually ran, or grant provider access. The host remains responsible for authenticating the inference execution and correlating its real input, output, trace, and source revisions.
