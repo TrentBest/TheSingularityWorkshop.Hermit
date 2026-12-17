@@ -162,6 +162,10 @@ test("tool results must match an exact prior invocation and successful results n
     plan: plan(), events: [invocation, { ...result, causationId: "wrong" }]
   }), /earlier event/);
   assert.throws(() => createHermitContentProductionEvent({
+    ...invocation,
+    evidence: { ...invocation.evidence, untrustedExtra: "must not cross the invocation contract" }
+  }), /must contain only capability ID, version, and input digest/);
+  assert.throws(() => createHermitContentProductionEvent({
     ...result, evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", inputDigest: digest, artifactRefs: [] }
   }), /at least one artifact/);
   const journal = createHermitContentProductionJournal({ plan: plan(), events: [invocation, result] });
