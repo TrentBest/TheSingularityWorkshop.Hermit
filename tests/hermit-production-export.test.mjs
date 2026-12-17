@@ -90,13 +90,13 @@ test("projects one actual reach step and Visualize artifact into a validated pro
   assert.equal(inference.evidence.executionKind, "inference");
   assert.equal(inference.evidence.modelRevision, "planar-reach-proposal-v1");
   assert.deepEqual(inference.evidence.sourceRevisions, sourceRevisions);
-  assert.deepEqual(inference.evidence.targetJointAngles, [0.8, -0.4]);
-  assert.deepEqual(inference.evidence.observedJointState, [0, 0]);
+  assert.deepEqual(inference.evidence.executionDetails.targetJointAngles, [0.8, -0.4]);
+  assert.deepEqual(inference.evidence.executionDetails.observedJointState, [0, 0]);
   assert.equal(inference.evidence.inputDigest, await sha256([0.8, -0.4]));
   assert.equal(inference.evidence.outputDigest, await sha256([0.4, -0.2]));
   assert.equal(inference.evidence.traceDigest, await sha256(evidence().traceRecords));
-  assert.deepEqual(inference.evidence.gesturesAcceptedTargets, [0.05, -0.05]);
-  assert.deepEqual(inference.evidence.achievedJointState, [0.05, -0.05]);
+  assert.deepEqual(inference.evidence.executionDetails.gesturesAcceptedTargets, [0.05, -0.05]);
+  assert.deepEqual(inference.evidence.executionDetails.achievedJointState, [0.05, -0.05]);
   assert.equal(journal.events[1].evidenceEventIds[0], inference.eventId);
   const invocation = journal.events[2];
   const result = journal.events[3];
