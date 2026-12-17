@@ -254,3 +254,18 @@ Hermit's current documentation head `ff7219f2e5e680a9990fb147c6386037a9a8fc48` c
 - [Pages artifact build #932](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572677) — assembly and artifact upload passed; deploy was skipped by the manual gate.
 
 The exact-source `github-pages` artifact is 11,533,189 bytes with SHA-256 `97e337a766e7828da9144f39da6e4e6057db86824b3d5cf5a8eb410fcfe35595`. This is verified artifact evidence, not a public deployment. The root Pages route remains the 2.5D prototype; the true-3D gate remains open pending the canonical StoryBuilder first-contact scene, Visualize-owned Renderer-to-WebGPU path, and host-owned embodiment/navigation/collision/accessibility work. No deploy, release, package publication, merge, branch deletion, or `master` mutation occurred.
+
+
+## Current repository-head recheck — 2026-12-16
+
+The current `development` head is `ab6953f2441e3efad94d048714c77a167e63e1c9`. This head changes only the generated Sith-policy evidence file (`assets/sith-policy.json`); it is not a new product implementation commit. The immediately preceding evidence refresh is `928e81010dc1fcdffc417d3f7dd9cea15cf9353e`, whose recorded policy workflow is [run #49831245422](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49831245422). No push-triggered workflow runs are associated with the current head, so do not attribute the prior run to `ab6953f` or describe this head as freshly verified.
+
+The branch inventory remains exactly `development` and `master`. Continue source work only on `development`; no release, deployment, merge, branch deletion, or `master` mutation is authorized by this status update.
+
+Cross-repository gates were rechecked:
+
+- [StoryBuilder #48](https://github.com/TrentBest/StoryBuilder/issues/48) remains open. The strict authored-scene-beat v1 consumer exists in Hermit, but there is still no delivered Hermit-specific canonical first-contact manifest/revision, stable beat UUID set, continuity decision, or asset request. The latest Hermit request asks StoryBuilder to deliver the owner-authored six-beat sequence or explicitly defer the destination. Hermit must not create substitute canon.
+- [Visualize #62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62) remains open. Its CPU-only browser-submission decoder validates the v1 envelope, but a reusable Renderer-adapted browser WebGPU backend, actual draw submission, browser pixel proof, and device/resize/disposal lifecycle are still not established. Hermit must not implement a competing renderer.
+- [Hermit #14](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/14) remains the release-blocking implementation gate for true-3D scene depth, embodied Hermit, world-space table/checkers interaction, host-owned navigation/collision, accessibility, and exact-artifact review.
+
+The previously recorded green exact-source checkpoint at `1f0385b1d80b727a7490bd14fa10b601d12db424` remains valid for that commit only. It does not validate the later generated evidence refresh at the current head. The primary Pages route remains the 2.5D prototype; no public deployment is claimed.
