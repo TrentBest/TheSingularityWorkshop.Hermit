@@ -158,7 +158,7 @@ test("inference execution details use a bounded versioned reach-evidence shape",
       outputDigest: digest, traceDigest: digest, executionKind: "inference",
       executionDetails: { ...executionDetails, rawOutputValues: [0.1, Number.NaN] }
     }
-  })), /bounded finite numeric vector/);
+  })), /bounded JSON data without cycles/);
 });
 
 test("inference evidence optionally validates an exact source-revision set", () => {
