@@ -231,3 +231,14 @@ The SURPS snapshot fix and the documentation commits are now reflected in a succ
 - [Verify #990](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49716324857) and [Sith Policy #1036](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49716324851) were still queued at this checkpoint; do not claim either passed.
 
 This confirms the earlier Pages assembly blocker is cleared for this source and that the private/local CreatorNetwork proof passed. It does not prove the public deployment, live provider generation, remote publishing, or the true-3D Pages target. The primary route remains the 2.5D prototype. StoryBuilder #48 still has no Hermit-authored six-beat proposal handoff, and Visualize #62 still lacks the verified browser WebGPU consumer/backend path. No deploy, release, package publication, merge, branch deletion or `master` mutation occurred.
+
+
+## Current Pages and 3D integration evidence — 2026-12-16
+
+The .NET 10 browser-hosted embodied-reach application is now included in a fully successful Pages artifact build at exact source `80c598b42446c80bca4d7af8753fb18c29ab9650`: [Pages #925](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49717176196). The same source passed [Verify #993](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49717175690), [CreatorNetwork local proof #129](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49717175684), and [Sith Policy #1039](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49717175714). The artifact uploaded as `github-pages` (11,533,558 bytes; SHA-256 `6ff65d55466cda6de238492110a70be795724c8e74000974c54c18f60f8198b2`); deployment was skipped.
+
+The lab is a source-pinned .NET WebAssembly demonstration of bounded NeuralNetworks proposals and Gestures planar kinematics, plus CPU/static-SVG authoring through Visualize. It is separate from the main JavaScript shell and is not a 3D Hermit rig, Physics simulation, or live runtime bridge.
+
+Visualize's latest inspected development head `e1a54cbda1c3dbc4f4c180baab94f82afb8bf2b3` now includes a CPU-only `visualize.browser-submission.v1` decoder with regression tests. This is a useful validated transport-consumer step, but it does not create WebGPU resources, submit draws, or prove browser pixels; Visualize #62 remains open. StoryBuilder #48 still awaits the canonical Hermit first-contact plan. The primary route remains 2.5D until those owner-owned dependencies and Hermit's host/character gates are complete.
+
+Hermit's current development head is now `943c3ff46e87c483d4eeb7ad220d2f89aeb2b78a`, a generated Sith-policy-evidence refresh after the four green workflows above. Those runs are for parent source `80c598b...`, not a new exact-head run set. No deployment, release, package publication, merge, branch deletion, or `master` mutation occurred.
