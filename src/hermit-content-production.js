@@ -254,8 +254,15 @@ export function createHermitContentProductionEvent({
         }
       }
       if (typeof details.traceCaptured !== "boolean" || typeof details.traceTruncated !== "boolean" ||
-          !Array.isArray(details.traceRecords) || !Array.isArray(details.diagnostics)) {
-        throw new TypeError("Inference execution trace and diagnostics metadata are invalid.");
+          !Array.isArray(details.traceRecords)) {
+        throw new TypeError("Inference execution trace metadata is invalid.");
+      }
+      record(details.diagnostics, "Inference execution diagnostics");
+      const diagnosticFields = ["validationTicks", "inferenceTicks", "commandMappingTicks", "gesturesAdvanceTicks"];
+      if (Object.keys(details.diagnostics).length !== diagnosticFields.length ||
+          diagnosticFields.some(key => !Object.hasOwn(details.diagnostics, key)) ||
+          diagnosticFields.some(key => !Number.isSafeInteger(details.diagnostics[key]) || details.diagnostics[key] < 0)) {
+        throw new TypeError("Inference execution diagnostics must match the declared non-negative timing shape.");
       }
     }
     for (const field of ["inputDigest", "outputDigest", "traceDigest"]) digest(clonedEvidence[field], "Inference " + field);
