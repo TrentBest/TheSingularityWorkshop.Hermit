@@ -136,7 +136,7 @@ test("inference execution details use a bounded versioned reach-evidence shape",
     traceCaptured: true,
     traceTruncated: false,
     traceRecords: [],
-    diagnostics: []
+    diagnostics: { validationTicks: 1, inferenceTicks: 2, commandMappingTicks: 3, gesturesAdvanceTicks: 4 }
   };
   assert.doesNotThrow(() => createHermitContentProductionEvent(event({
     evidence: {
