@@ -242,3 +242,15 @@ The lab is a source-pinned .NET WebAssembly demonstration of bounded NeuralNetwo
 Visualize's latest inspected development head `e1a54cbda1c3dbc4f4c180baab94f82afb8bf2b3` now includes a CPU-only `visualize.browser-submission.v1` decoder with regression tests. This is a useful validated transport-consumer step, but it does not create WebGPU resources, submit draws, or prove browser pixels; Visualize #62 remains open. StoryBuilder #48 still awaits the canonical Hermit first-contact plan. The primary route remains 2.5D until those owner-owned dependencies and Hermit's host/character gates are complete.
 
 Hermit's current development head is now `943c3ff46e87c483d4eeb7ad220d2f89aeb2b78a`, a generated Sith-policy-evidence refresh after the four green workflows above. Those runs are for parent source `80c598b...`, not a new exact-head run set. No deployment, release, package publication, merge, branch deletion, or `master` mutation occurred.
+
+
+## Latest exact-head verification — 2026-12-17
+
+Hermit's current documentation head `ff7219f2e5e680a9990fb147c6386037a9a8fc48` completed all four exact-source checks successfully:
+
+- [Verify Hermit #1000](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572342) — passed.
+- [CreatorNetwork local creator/origin proof #136](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572516) — passed.
+- [Sith Policy #1047](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572376) — passed.
+- [Pages artifact build #932](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572677) — assembly and artifact upload passed; deploy was skipped by the manual gate.
+
+The exact-source `github-pages` artifact is 11,533,189 bytes with SHA-256 `97e337a766e7828da9144f39da6e4e6057db86824b3d5cf5a8eb410fcfe35595`. This is verified artifact evidence, not a public deployment. The root Pages route remains the 2.5D prototype; the true-3D gate remains open pending the canonical StoryBuilder first-contact scene, Visualize-owned Renderer-to-WebGPU path, and host-owned embodiment/navigation/collision/accessibility work. No deploy, release, package publication, merge, branch deletion, or `master` mutation occurred.
