@@ -214,3 +214,15 @@ The documentation checkpoint `355159a9de9f68028007c25cbb41345e3c789a19` has now 
 The `github-pages` artifact is 11,530,495 bytes with SHA-256 `25e90033f905559728110a8700cf4754a4f8c249d321c14057b077fb8ab8467a`. This proves that the exact source assembled successfully; it does not mean the public Pages site was deployed or that the primary encounter meets the true-3D acceptance gates. The primary route remains the 2.5D prototype pending the canonical StoryBuilder scene, verified shared Renderer/Visualize browser backend, and the host-owned spatial navigation, collision, character, interaction and accessibility work.
 
 The subsequent `ab6953f2441e3efad94d048714c77a167e63e1c9` commit changes only generated `assets/sith-policy.json` evidence. The four workflow results above are for `355159a`, not that later evidence-refresh commit.
+
+
+## Latest exact-head verification — 2026-12-17
+
+Hermit's current documentation head `ff7219f2e5e680a9990fb147c6386037a9a8fc48` completed all four exact-source checks successfully:
+
+- [Verify Hermit #1000](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572342) — passed.
+- [CreatorNetwork local creator/origin proof #136](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572516) — passed.
+- [Sith Policy #1047](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572376) — passed.
+- [Pages artifact build #932](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572677) — assembly and artifact upload passed; deploy was skipped by the manual gate.
+
+The exact-source `github-pages` artifact is 11,533,189 bytes with SHA-256 `97e337a766e7828da9144f39da6e4e6057db86824b3d5cf5a8eb410fcfe35595`. This is verified artifact evidence, not a public deployment. The root Pages route remains the 2.5D prototype; the true-3D gate remains open pending the canonical StoryBuilder first-contact scene, Visualize-owned Renderer-to-WebGPU path, and host-owned embodiment/navigation/collision/accessibility work. No deploy, release, package publication, merge, branch deletion, or `master` mutation occurred.
