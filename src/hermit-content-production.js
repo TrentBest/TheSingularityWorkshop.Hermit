@@ -234,10 +234,10 @@ export function createHermitContentProductionEvent({
       if (Object.keys(details).length !== detailKeys.length || detailKeys.some(key => !Object.hasOwn(details, key))) {
         throw new TypeError("Inference execution details must match the declared reach-evaluation evidence shape.");
       }
-      for (const field of ["adapterSchemaVersion", "observationContractVersion", "scenarioId", "episodeId"]) {
+      for (const field of ["scenarioId", "episodeId"]) {
         text(details[field], "Inference execution " + field, 160);
       }
-      for (const field of ["seed", "inputStepIndex", "outputStepIndex"]) {
+      for (const field of ["adapterSchemaVersion", "observationContractVersion", "seed", "inputStepIndex", "outputStepIndex"]) {
         if (!Number.isSafeInteger(details[field])) throw new TypeError("Inference execution " + field + " must be a safe integer.");
       }
       for (const field of ["inputValues", "targetJointAngles", "observedJointState", "rawOutputValues",
