@@ -220,6 +220,10 @@ export function createHermitContentProductionEvent({
   if (safeKind === "focus-selected" && event.evidenceEventIds.length === 0) throw new TypeError("Focus selection must cite the evidence that informed it.");
   if (safeKind === "tool-invocation") {
     record(clonedEvidence, "Tool invocation evidence");
+    if (Object.keys(clonedEvidence).length !== 3 ||
+        ["capabilityId", "capabilityVersion", "inputDigest"].some(key => !Object.hasOwn(clonedEvidence, key))) {
+      throw new TypeError("Tool invocation evidence must contain only capability ID, version, and input digest.");
+    }
     text(clonedEvidence.capabilityId, "Tool capability id", 160);
     text(clonedEvidence.capabilityVersion, "Tool capability version", 64);
     digest(clonedEvidence.inputDigest, "Tool input digest");
