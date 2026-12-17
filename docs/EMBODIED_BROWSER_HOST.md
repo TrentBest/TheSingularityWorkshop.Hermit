@@ -69,3 +69,14 @@ The plan allows exactly one tool call and remains `local-outline`. It does not c
 The dedicated embodied-reach workflow restores and runs the .NET 10 consumer tests, then builds the browser-hosted WebAssembly project against the pinned Gestures, NeuralNetworks, and Visualize dependency sources. The Pages workflow repeats the browser publish, stamps all six source revisions, runs the Hermit/export/draft tests, assembles the static site, and uploads a `github-pages` artifact.
 
 A successful Pages artifact is build evidence only. The deployment job remains behind the manual `workflow_dispatch` boolean gate; no public deployment is claimed until the owner enables Pages and authorizes the CiAi deployment path. No package is published and no server secret is required at runtime.
+
+
+## Exact-source Pages verification — 2026-12-16
+
+The latest complete verification set for the browser-hosted lab and assembled showcase is source commit `80c598b42446c80bca4d7af8753fb18c29ab9650`:
+
+- [Pages build #925](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49717176196) passed, including the .NET 10 browser-hosted embodied-reach publish, exact-source stamping, runtime/playground/learning checks, static showcase assembly, and artifact upload. The deploy job was skipped by the manual gate.
+- Artifact: `github-pages`, 11,533,558 bytes, SHA-256 `6ff65d55466cda6de238492110a70be795724c8e74000974c54c18f60f8198b2`.
+- [Verify #993](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49717175690), [CreatorNetwork proof #129](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49717175684), and [Sith Policy #1039](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49717175714) all passed at the same exact source.
+
+The current `development` head subsequently advanced to `943c3ff46e87c483d4eeb7ad220d2f89aeb2b78a` through a generated Sith-policy-evidence refresh. The above four workflow results are for its parent source `80c598b...`, not a new exact-head validation of `943c3ff...`. The artifact remains build evidence only; no public deployment occurred.
