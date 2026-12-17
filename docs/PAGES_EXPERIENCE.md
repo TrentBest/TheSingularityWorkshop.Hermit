@@ -201,3 +201,16 @@ The latest assembled Pages artifact is from Hermit `development` source `80c598b
 The reach lab is an isolated planar kinematics/inference and Visualize static-SVG authoring proof. It is not the primary 3D Workshop, not Physics simulation, and not a live bridge into the JavaScript shell. Visualize's latest inspected development head `e1a54cbda1c3dbc4f4c180baab94f82afb8bf2b3` adds a CPU-only decoder and validation tests for the browser submission envelope; the generic WebGPU resource/backend/submission/pixel path remains open. Its exact-head workflows were queued at inspection. StoryBuilder #48 still awaits the Hermit-specific canonical six-beat plan. The root experience therefore remains 2.5D, with the true-3D acceptance gate open in [Hermit #14](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/14).
 
 Hermit's current development ref subsequently moved to `943c3ff46e87c483d4eeb7ad220d2f89aeb2b78a` for a generated Sith-policy-evidence refresh. The four green runs above are tied to parent source `80c598b...`, not the later policy-only head. No deployment, release, package publication, merge, branch deletion or `master` mutation occurred.
+
+## Exact-source verification checkpoint — 2026-12-17
+
+The documentation checkpoint `355159a9de9f68028007c25cbb41345e3c789a19` has now completed all four exact-source workflows successfully:
+
+- [Verify Hermit](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49965818723) — passed.
+- [Hermit × CreatorNetwork local creator and origin proof](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49965818632) — passed.
+- [Sith Policy](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49965818656) — passed.
+- [Pages artifact build](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49965819015) — artifact assembly and upload passed; the deploy job was skipped by the manual gate.
+
+The `github-pages` artifact is 11,530,495 bytes with SHA-256 `25e90033f905559728110a8700cf4754a4f8c249d321c14057b077fb8ab8467a`. This proves that the exact source assembled successfully; it does not mean the public Pages site was deployed or that the primary encounter meets the true-3D acceptance gates. The primary route remains the 2.5D prototype pending the canonical StoryBuilder scene, verified shared Renderer/Visualize browser backend, and the host-owned spatial navigation, collision, character, interaction and accessibility work.
+
+The subsequent `ab6953f2441e3efad94d048714c77a167e63e1c9` commit changes only generated `assets/sith-policy.json` evidence. The four workflow results above are for `355159a`, not that later evidence-refresh commit.
