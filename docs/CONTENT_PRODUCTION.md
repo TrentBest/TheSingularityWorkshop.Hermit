@@ -207,3 +207,8 @@ This hardening does not execute or authorize a tool. The trusted host still owns
 A production `inference-result` event now rejects evidence fields outside the declared contract: `modelId`, `modelRevision`, `inputDigest`, `outputDigest`, `traceDigest`, `executionKind`, and optional `sourceRevisions`. The source-revision object, when supplied, remains an exact six-repository revision set. A regression test proves an uncontracted extra field is rejected. This complements the exact-field `tool-invocation` boundary and the separately constrained `tool-result` artifact envelope.
 
 This is validation of evidence supplied by the trusted host; it does not perform inference, attest that a model actually ran, or grant provider access. The host remains responsible for authenticating the inference execution and correlating its real input, output, trace, and source revisions.
+
+
+## Production event timestamp contract
+
+Production event `occurredAt` values must be ISO 8601 date-times with an explicit timezone (`Z` or a numeric UTC offset). Date-only values and timezone-less local date-times are rejected; invalid calendar dates, out-of-range clock fields, and malformed offsets are rejected before journal ordering or elapsed-duration checks. This keeps chronology and duration-budget evaluation independent of the host machine's local timezone. The deterministic production-journal tests cover valid offset timestamps and malformed/ambiguous values.
