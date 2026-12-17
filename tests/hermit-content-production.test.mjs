@@ -86,6 +86,21 @@ test("production plan rejects duplicate segment IDs and invalid budgets", () => 
   }), /maxToolCalls/);
 });
 
+test("production event timestamps require an unambiguous ISO 8601 instant", () => {
+  assert.doesNotThrow(() => createHermitContentProductionEvent(event({
+    occurredAt: "2026-12-08T01:30:00+01:30"
+  })));
+  for (const occurredAt of [
+    "2026-12-08",
+    "2026-12-08T00:00:00",
+    "2026-02-30T00:00:00Z",
+    "2026-12-08T24:00:00Z",
+    "2026-12-08T00:00:00+25:00"
+  ]) {
+    assert.throws(() => createHermitContentProductionEvent(event({ occurredAt })), /ISO 8601 timestamp/);
+  }
+});
+
 test("inference result must carry digests and identify inference rather than implied training", () => {
   assert.throws(() => createHermitContentProductionEvent(event({
     evidence: { modelId: "m", modelRevision: "1", inputDigest: "bad", outputDigest: digest, traceDigest: digest, executionKind: "inference" }
