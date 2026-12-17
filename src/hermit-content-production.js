@@ -216,11 +216,48 @@ export function createHermitContentProductionEvent({
   if (new Set(event.evidenceEventIds).size !== event.evidenceEventIds.length) throw new TypeError("Evidence event IDs must be unique.");
   if (safeKind === "inference-result") {
     record(clonedEvidence, "Inference evidence");
-    const inferenceFields = ["modelId", "modelRevision", "inputDigest", "outputDigest", "traceDigest", "executionKind", "sourceRevisions"];
+    const inferenceFields = ["modelId", "modelRevision", "inputDigest", "outputDigest", "traceDigest", "executionKind", "sourceRevisions", "executionDetails"];
     if (Object.keys(clonedEvidence).some(key => !inferenceFields.includes(key))) {
       throw new TypeError("Inference evidence contains unsupported fields.");
     }
     for (const field of ["modelId", "modelRevision"]) text(clonedEvidence[field], "Inference " + field, 160);
+    if (clonedEvidence.executionDetails !== undefined) {
+      record(clonedEvidence.executionDetails, "Inference execution details");
+      const detailKeys = [
+        "adapterSchemaVersion", "observationContractVersion", "scenarioId", "episodeId", "seed",
+        "inputStepIndex", "outputStepIndex", "inputValues", "targetJointAngles", "observedJointState",
+        "rawOutputValues", "boundedOutputValues", "maximumCorrectionRadiansPerStep", "requestedTargets",
+        "gesturesAcceptedTargets", "achievedJointState", "achievedEndEffectorPosition", "deltaTimeSeconds",
+        "traceCaptured", "traceTruncated", "traceRecords", "diagnostics"
+      ];
+      const details = clonedEvidence.executionDetails;
+      if (Object.keys(details).length !== detailKeys.length || detailKeys.some(key => !Object.hasOwn(details, key))) {
+        throw new TypeError("Inference execution details must match the declared reach-evaluation evidence shape.");
+      }
+      for (const field of ["adapterSchemaVersion", "observationContractVersion", "scenarioId", "episodeId"]) {
+        text(details[field], "Inference execution " + field, 160);
+      }
+      for (const field of ["seed", "inputStepIndex", "outputStepIndex"]) {
+        if (!Number.isSafeInteger(details[field])) throw new TypeError("Inference execution " + field + " must be a safe integer.");
+      }
+      for (const field of ["inputValues", "targetJointAngles", "observedJointState", "rawOutputValues",
+        "boundedOutputValues", "requestedTargets", "gesturesAcceptedTargets", "achievedJointState",
+        "achievedEndEffectorPosition"]) {
+        if (!Array.isArray(details[field]) || details[field].length < 1 || details[field].length > 16 ||
+            details[field].some(value => typeof value !== "number" || !Number.isFinite(value))) {
+          throw new TypeError("Inference execution " + field + " must be a bounded finite numeric vector.");
+        }
+      }
+      for (const field of ["maximumCorrectionRadiansPerStep", "deltaTimeSeconds"]) {
+        if (typeof details[field] !== "number" || !Number.isFinite(details[field]) || details[field] <= 0) {
+          throw new TypeError("Inference execution " + field + " must be a positive finite number.");
+        }
+      }
+      if (typeof details.traceCaptured !== "boolean" || typeof details.traceTruncated !== "boolean" ||
+          !Array.isArray(details.traceRecords) || !Array.isArray(details.diagnostics)) {
+        throw new TypeError("Inference execution trace and diagnostics metadata are invalid.");
+      }
+    }
     for (const field of ["inputDigest", "outputDigest", "traceDigest"]) digest(clonedEvidence[field], "Inference " + field);
     if (clonedEvidence.executionKind !== "inference") throw new TypeError("This event contract records inference, not unverified training claims.");
     if (clonedEvidence.sourceRevisions !== undefined) {
