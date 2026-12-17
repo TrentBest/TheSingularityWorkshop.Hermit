@@ -279,28 +279,30 @@ export async function createReachProductionJournal(
     outputDigest,
     traceDigest,
     executionKind: "inference",
-    adapterSchemaVersion,
-    observationContractVersion,
-    scenarioId,
-    episodeId,
-    seed,
-    inputStepIndex,
-    outputStepIndex,
-    inputValues,
-    targetJointAngles,
-    observedJointState,
-    rawOutputValues,
-    boundedOutputValues,
-    maximumCorrectionRadiansPerStep,
-    requestedTargets,
-    gesturesAcceptedTargets: acceptedTargets,
-    achievedJointState,
-    achievedEndEffectorPosition,
-    deltaTimeSeconds,
-    traceCaptured: true,
-    traceTruncated: evidence.traceTruncated,
-    traceRecords,
-    diagnostics
+    executionDetails: {
+      adapterSchemaVersion,
+      observationContractVersion,
+      scenarioId,
+      episodeId,
+      seed,
+      inputStepIndex,
+      outputStepIndex,
+      inputValues,
+      targetJointAngles,
+      observedJointState,
+      rawOutputValues,
+      boundedOutputValues,
+      maximumCorrectionRadiansPerStep,
+      requestedTargets,
+      gesturesAcceptedTargets: acceptedTargets
+      achievedJointState: achievedJointState
+      achievedEndEffectorPosition: achievedEndEffectorPosition
+      deltaTimeSeconds,
+      traceCaptured,
+      traceTruncated: evidence.traceTruncated
+      traceRecords,
+      diagnostics,
+    }
   };
 
   const formatPair = values => values.map(value => value.toFixed(3)).join(" / ");
