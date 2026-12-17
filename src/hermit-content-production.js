@@ -33,7 +33,7 @@ function id(value, label) {
 
 function timestamp(value, label) {
   const match = typeof value === "string"
-    ? /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.(\\d{1,3}))?(Z|[+-](\\d{2}):(\\d{2}))$/.exec(value)
+    ? /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?(Z|[+-](\d{2}):(\d{2}))$/.exec(value)
     : null;
   if (!match) throw new TypeError(label + " must be an ISO 8601 timestamp with an explicit timezone.");
   const [, yearText, monthText, dayText, hourText, minuteText, secondText, fraction = "", zone, offsetHour, offsetMinute] = match;
