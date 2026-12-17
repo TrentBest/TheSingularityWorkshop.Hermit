@@ -212,3 +212,8 @@ This is validation of evidence supplied by the trusted host; it does not perform
 ## Production event timestamp contract
 
 Production event `occurredAt` values must be ISO 8601 date-times with an explicit timezone (`Z` or a numeric UTC offset). Date-only values and timezone-less local date-times are rejected; invalid calendar dates, out-of-range clock fields, and malformed offsets are rejected before journal ordering or elapsed-duration checks. This keeps chronology and duration-budget evaluation independent of the host machine's local timezone. The deterministic production-journal tests cover valid offset timestamps and malformed/ambiguous values.
+
+
+### Bounded inference execution details
+
+The core inference evidence envelope has a strict allowlist: model identity/revision, input/output/trace SHA-256 digests, the explicit `inference` execution kind, optional exact six-repository source revisions, and optional `executionDetails`. The latter is a separate, exact-shape reach-evaluation record: adapter/observation versions, scenario and episode IDs, seed and step indices, finite numeric vectors for inputs/proposals/accepted/achieved state, positive finite correction/time bounds, and explicit trace/diagnostics metadata. Unknown nested fields, non-finite vector values, and malformed execution metadata are rejected. This preserves the browser reach lab's inspectable measurements without making the general inference envelope an unrestricted evidence bag.
