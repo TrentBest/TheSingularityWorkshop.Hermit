@@ -193,3 +193,10 @@ These are separate gates. The existence of a creator draft, a neural lesson, or 
 - Capture requires visible creator control and host permission.
 - Draft revisions remain private/unpublished with creator and rights review pending.
 - Mutating, publishing and deployment actions remain separately approved by the host and human creator.
+
+
+## Invocation evidence boundary hardening — 2026-12-17
+
+A production `tool-invocation` event now accepts exactly three evidence fields: `capabilityId`, `capabilityVersion`, and `inputDigest`. Extra fields are rejected rather than silently preserved. This keeps the invocation record a narrow statement of the capability and canonical input identity; credentials, provider configuration, hidden host context, and uncontracted claims cannot be smuggled through the invocation evidence envelope. The matching `tool-result` remains separately validated against that exact preceding invocation and must identify bounded artifact references on success. The regression test includes an extra-field rejection case.
+
+This hardening does not execute or authorize a tool. The trusted host still owns capability registration, input construction, permission checks, invocation, cancellation, and artifact storage; the journal records and validates evidence supplied by that host.
