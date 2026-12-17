@@ -294,12 +294,12 @@ export async function createReachProductionJournal(
       boundedOutputValues,
       maximumCorrectionRadiansPerStep,
       requestedTargets,
-      gesturesAcceptedTargets: acceptedTargets
-      achievedJointState: achievedJointState
-      achievedEndEffectorPosition: achievedEndEffectorPosition
+      gesturesAcceptedTargets: acceptedTargets,
+      achievedJointState,
+      achievedEndEffectorPosition
       deltaTimeSeconds,
-      traceCaptured,
-      traceTruncated: evidence.traceTruncated
+      traceCaptured: true,
+      traceTruncated: evidence.traceTruncated,
       traceRecords,
       diagnostics,
     }
