@@ -269,3 +269,16 @@ Cross-repository gates were rechecked:
 - [Hermit #14](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/14) remains the release-blocking implementation gate for true-3D scene depth, embodied Hermit, world-space table/checkers interaction, host-owned navigation/collision, accessibility, and exact-artifact review.
 
 The previously recorded green exact-source checkpoint at `1f0385b1d80b727a7490bd14fa10b601d12db424` remains valid for that commit only. It does not validate the later generated evidence refresh at the current head. The primary Pages route remains the 2.5D prototype; no public deployment is claimed.
+
+
+## Browser 3D reference and dependency recheck — 2026-12-17
+
+The technical reference audit is now recorded in the [Hermit 3D brief](HERMIT_3D_PAGES_BRIEF.md) and [Pages experience guide](PAGES_EXPERIENCE.md):
+
+- FSM_UserIO BLACKOUT PROTOCOL is a native WebGL perspective 3D scene with depth-tested geometry, a staged camera sequence, keyboard/pointer-lock desktop controls, separate mobile movement/look controls, captions, reduced-motion behavior and a no-WebGL fallback. It is a technical reference only; its renderer, runtime and narrative are not imported.
+- Visualize Starbase 01 and Soldier Field are real browser WebGPU 3D samples with host observer seams. Soldier Field's Renderer policy input is a generated snapshot, not live browser execution of Renderer bucket scheduling. Neither sample is the generic browser-submission frame backend.
+- Visualize's browser-submission decoder now enforces finite float32 representability at the declared upload boundary. Exact source [435c540](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/commit/435c5408efe51883c34d7f9c53b0ad44cba2e909) passed [Build/Test #49978097830](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978097830), [Renderer presentation #49978097760](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978097760), [Capsule Clinic #49978097806](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978097806), [Sith #49978097886](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978097886), and [Pages artifact #49978098085](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978098085). The Visualize Pages artifact build succeeded; its deploy was skipped by the manual gate. These results apply to 435c540 only.
+- Still outstanding in Visualize #62: generic browser WebGPU consumption of the Renderer-adapted submission envelope, GPU resource/revision upload, indexed draw submission, browser pixel proof, and explicit surface/device resize, device-loss and disposal lifecycle.
+- StoryBuilder #48 still has no Hermit-specific canonical first-contact manifest/revision and beat identities. Hermit will consume the exact owner-authored export and will not invent substitute canon.
+
+Hermit's primary route remains the 2.5D prototype. The new evidence narrows the technical path but does not satisfy Hermit's true-3D acceptance gates. No Hermit Pages deployment, release, package publication, merge, branch deletion, or master mutation occurred.
