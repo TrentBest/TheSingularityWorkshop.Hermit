@@ -93,6 +93,9 @@ test("inference result must carry digests and identify inference rather than imp
   assert.throws(() => createHermitContentProductionEvent(event({
     evidence: { modelId: "m", modelRevision: "1", inputDigest: digest, outputDigest: digest, traceDigest: digest, executionKind: "training" }
   })), /records inference/);
+  assert.throws(() => createHermitContentProductionEvent(event({
+    evidence: { modelId: "m", modelRevision: "1", inputDigest: digest, outputDigest: digest, traceDigest: digest, executionKind: "inference", untrustedExtra: "not part of the contract" }
+  })), /unsupported fields/);
 });
 
 test("inference evidence optionally validates an exact source-revision set", () => {
