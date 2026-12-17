@@ -32,8 +32,25 @@ function id(value, label) {
 }
 
 function timestamp(value, label) {
-  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) {
-    throw new TypeError(label + " must be a valid timestamp.");
+  const match = typeof value === "string"
+    ? /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.(\\d{1,3}))?(Z|[+-](\\d{2}):(\\d{2}))$/.exec(value)
+    : null;
+  if (!match) throw new TypeError(label + " must be an ISO 8601 timestamp with an explicit timezone.");
+  const [, yearText, monthText, dayText, hourText, minuteText, secondText, fraction = "", zone, offsetHour, offsetMinute] = match;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const hour = Number(hourText);
+  const minute = Number(minuteText);
+  const second = Number(secondText);
+  const daysInMonth = month >= 1 && month <= 12
+    ? new Date(Date.UTC(year, month, 0)).getUTCDate()
+    : 0;
+  const offsetValid = zone === "Z" ||
+    (Number(offsetHour) <= 23 && Number(offsetMinute) <= 59);
+  if (day < 1 || day > daysInMonth || hour > 23 || minute > 59 || second > 59 ||
+      !offsetValid || !Number.isFinite(Date.parse(value))) {
+    throw new TypeError(label + " must be a valid ISO 8601 timestamp.");
   }
   return value;
 }
