@@ -199,6 +199,10 @@ export function createHermitContentProductionEvent({
   if (new Set(event.evidenceEventIds).size !== event.evidenceEventIds.length) throw new TypeError("Evidence event IDs must be unique.");
   if (safeKind === "inference-result") {
     record(clonedEvidence, "Inference evidence");
+    const inferenceFields = ["modelId", "modelRevision", "inputDigest", "outputDigest", "traceDigest", "executionKind", "sourceRevisions"];
+    if (Object.keys(clonedEvidence).some(key => !inferenceFields.includes(key))) {
+      throw new TypeError("Inference evidence contains unsupported fields.");
+    }
     for (const field of ["modelId", "modelRevision"]) text(clonedEvidence[field], "Inference " + field, 160);
     for (const field of ["inputDigest", "outputDigest", "traceDigest"]) digest(clonedEvidence[field], "Inference " + field);
     if (clonedEvidence.executionKind !== "inference") throw new TypeError("This event contract records inference, not unverified training claims.");
