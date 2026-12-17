@@ -113,6 +113,54 @@ test("inference result must carry digests and identify inference rather than imp
   })), /unsupported fields/);
 });
 
+test("inference execution details use a bounded versioned reach-evidence shape", () => {
+  const executionDetails = {
+    adapterSchemaVersion: "reach-adapter/1",
+    observationContractVersion: "reach-observation/1",
+    scenarioId: "scenario-1",
+    episodeId: "episode-1",
+    seed: 7,
+    inputStepIndex: 1,
+    outputStepIndex: 2,
+    inputValues: [0.1, 0.2],
+    targetJointAngles: [0.8, -0.4],
+    observedJointState: [0, 0],
+    rawOutputValues: [0.4, -0.2],
+    boundedOutputValues: [0.05, -0.05],
+    maximumCorrectionRadiansPerStep: 0.05,
+    requestedTargets: [0.8, -0.4],
+    gesturesAcceptedTargets: [0.05, -0.05],
+    achievedJointState: [0.05, -0.05],
+    achievedEndEffectorPosition: [0.9, 0.1],
+    deltaTimeSeconds: 0.016,
+    traceCaptured: true,
+    traceTruncated: false,
+    traceRecords: [],
+    diagnostics: []
+  };
+  assert.doesNotThrow(() => createHermitContentProductionEvent(event({
+    evidence: {
+      modelId: "m", modelRevision: "1", inputDigest: digest,
+      outputDigest: digest, traceDigest: digest, executionKind: "inference",
+      executionDetails
+    }
+  })));
+  assert.throws(() => createHermitContentProductionEvent(event({
+    evidence: {
+      modelId: "m", modelRevision: "1", inputDigest: digest,
+      outputDigest: digest, traceDigest: digest, executionKind: "inference",
+      executionDetails: { ...executionDetails, untrustedExtra: true }
+    }
+  })), /declared reach-evaluation evidence shape/);
+  assert.throws(() => createHermitContentProductionEvent(event({
+    evidence: {
+      modelId: "m", modelRevision: "1", inputDigest: digest,
+      outputDigest: digest, traceDigest: digest, executionKind: "inference",
+      executionDetails: { ...executionDetails, rawOutputValues: [0.1, Number.NaN] }
+    }
+  })), /bounded finite numeric vector/);
+});
+
 test("inference evidence optionally validates an exact source-revision set", () => {
   const sourceRevisions = {
     hermit: "a".repeat(40),
