@@ -177,3 +177,28 @@ Hermit's current documentation head `ff7219f2e5e680a9990fb147c6386037a9a8fc48` c
 - [Pages artifact build #932](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49970572677) — assembly and artifact upload passed; deploy was skipped by the manual gate.
 
 The exact-source `github-pages` artifact is 11,533,189 bytes with SHA-256 `97e337a766e7828da9144f39da6e4e6057db86824b3d5cf5a8eb410fcfe35595`. This is verified artifact evidence, not a public deployment. The root Pages route remains the 2.5D prototype; the true-3D gate remains open pending the canonical StoryBuilder first-contact scene, Visualize-owned Renderer-to-WebGPU path, and host-owned embodiment/navigation/collision/accessibility work. No deploy, release, package publication, merge, branch deletion, or `master` mutation occurred.
+
+
+## Technical reference refresh — 2026-12-17
+
+### BLACKOUT PROTOCOL: source-verified 3D and input reference
+
+The current [FSM_UserIO BLACKOUT PROTOCOL source](https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/blackout-protocol.html) acquires a native WebGL context through canvas.getContext("webgl", ...) and owns its shader program, projection/view/model matrices, depth-tested scene draw, and animation loop. It is a real perspective 3D reference—not a raycast scene. The inspected source also provides a staged camera cinematic, pointer-lock desktop look, keyboard movement, independent mobile movement/look surfaces, world-space interaction prompts, captioned beat text, reduced-motion handling, and an explicit no-WebGL fallback.
+
+Reuse the engineering lessons and semantic interaction patterns only. Do not import the BLACKOUT page as a runtime, copy its renderer into Hermit, or borrow its military/alien narrative. The demo is a technical reference owned by FSM_UserIO, not a replacement for the Renderer/Visualize rendering boundary.
+
+### Visualize: browser WebGPU samples and verified progress
+
+The current Visualize development branch includes three distinct browser WebGPU samples:
+
+- [Starbase 01](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/Starbase01/WebGpuRunner) is a procedural 3D exterior/interior scene with depth testing, perspective camera, host-supplied observer pose/projection/viewport, a bounded camera-only hangar walkabout, deterministic camera arrival and explicit limits (no Physics locomotion/collision, no live Renderer frame).
+- [Soldier Field](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/SoldierField/WebGpuRunner) has a validated host observer API and a generated Renderer policy snapshot that selects the Visualize workload. The browser consumes that generated matrix; it does not dynamically execute the Renderer scheduler or prove live Renderer bucket publication.
+- [Array-First](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/ArrayFirstWorkload/WebGpuRunner) validates and exercises shared-array transport; it is not a renderer for the visualize.browser-submission.v1 frame envelope.
+
+Visualize's browser-submission decoder now rejects values that overflow the declared float32 upload representation, including geometry positions, transforms, observer vectors and material/instance colors. The exact-source commit [435c540](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/commit/435c5408efe51883c34d7f9c53b0ad44cba2e909) passed Build/Test [#49978097830](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978097830), observer-driven Renderer→Visualize presentation [#49978097760](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978097760), Capsule Clinic Renderer proof [#49978097806](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978097806), Sith Policy [#49978097886](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978097886), and Pages artifact build [#49978098085](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49978098085). The Pages artifact build succeeded; deployment was skipped by the explicit manual gate. The subsequent Visualize development head is a documentation handoff refresh; do not transfer those exact-source results to another SHA.
+
+These are meaningful WebGPU and Renderer integration advances, but the browser-submission envelope still has no generic WebGPU consumer that creates resources, uploads revisions, issues its indexed draw, proves browser pixels, and owns surface/device resize, loss and disposal. The Starbase/SoldierField samples are not yet that reusable frame backend. Hermit should consume the shared Visualize contract, not copy either sample's GPU pipeline.
+
+### Current implementation decision
+
+Hermit remains on the existing 2.5D root route until the shared frame/backend contract, canonical StoryBuilder first-contact manifest, and host-owned navigation/embodiment/accessibility gates are satisfied. The next Hermit-owned work is to specify and test the scene composition and interaction contract against those owner seams—not to add a second WebGL/WebGPU renderer or invent StoryBuilder canon.
