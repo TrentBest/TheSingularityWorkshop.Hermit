@@ -30,7 +30,7 @@ function boundedList(value, label, minimum, maximum, itemMaximum = 800) {
   }
   const descriptors = Object.getOwnPropertyDescriptors(value);
   const keys = Reflect.ownKeys(descriptors);
-  if (keys.some(key => key !== "length" && (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key))) ||
+  if (keys.some(key => key !== "length" && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key))) ||
       !descriptors.length || !Object.hasOwn(descriptors.length, "value") ||
       Array.from({ length: value.length }, (_, index) => String(index)).some(key =>
         !Object.hasOwn(descriptors, key) || !descriptors[key].enumerable ||
@@ -90,7 +90,7 @@ export function createSurpsQuestDraft(value, { campaign, sourceCampaignRef } = {
   const branchDescriptors = Object.getOwnPropertyDescriptors(branchesInput);
   const branchKeys = Reflect.ownKeys(branchDescriptors);
   if (branchKeys.some(key => key !== "length" &&
-      (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key))) ||
+      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key))) ||
       !branchDescriptors.length || !Object.hasOwn(branchDescriptors.length, "value") ||
       Array.from({ length: branchesInput.length }, (_, index) => String(index)).some(key =>
         !Object.hasOwn(branchDescriptors, key) || !branchDescriptors[key].enumerable ||
@@ -111,7 +111,7 @@ export function createSurpsQuestDraft(value, { campaign, sourceCampaignRef } = {
   }
   const ruleQuestionDescriptors = Object.getOwnPropertyDescriptors(ruleQuestionsInput);
   if (Reflect.ownKeys(ruleQuestionDescriptors).some(key => key !== "length" &&
-      (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key))) ||
+      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key))) ||
       !Object.hasOwn(ruleQuestionDescriptors.length, "value") ||
       Array.from({ length: ruleQuestionsInput.length }, (_, index) => String(index)).some(key =>
         !Object.hasOwn(ruleQuestionDescriptors, key) || !ruleQuestionDescriptors[key].enumerable ||
