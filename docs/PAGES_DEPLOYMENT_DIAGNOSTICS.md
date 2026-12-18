@@ -37,3 +37,20 @@ The failure appears to occur before the deployment job executes its first step: 
 5. If these settings match, capture the failing deploy job's UI message and check GitHub Actions runner/service status; the missing job steps and logs point to a failure before `actions/deploy-pages` begins.
 
 Do not change the working GUI workflow to compensate for a Hermit-specific setting until the differing control is identified. Do not claim deployment success merely because artifact upload succeeds.
+
+
+## Artifact integrity gate — 2026-12-17
+
+The Pages build now runs `scripts/verify-pages-artifact.mjs _site` after the static showcase and .NET browser-host output have been assembled, and before the artifact is uploaded.
+
+The audit walks the assembled artifact and checks:
+- local `href`, `src`, and `poster` references in HTML;
+- CSS `url(...)` references in HTML and stylesheet files;
+- relative static/dynamic JavaScript module imports;
+- same-document fragment links;
+- path traversal attempts that would escape the artifact root;
+- presence of the root `index.html` and primary `first-person.html` entry.
+
+The audit is intentionally a deployment-integrity check, not a visual/browser test and not a 3D maturity claim. A successful artifact audit proves only that the checked local references resolve in the assembled output. It does not prove browser rendering, device compatibility, true-3D embodiment, or a live Pages deployment.
+
+The deployment gate remains explicit: ordinary pushes and pull requests build and upload a verified artifact; the deploy job runs only for a manual `workflow_dispatch` with `deploy: true`. Do not remove or bypass that authorization gate as part of artifact hardening.
