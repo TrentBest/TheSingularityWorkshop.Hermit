@@ -162,17 +162,15 @@ export function createSingularityBunniesObservation(value = {}) {
   const population = normalizePopulation(root.population);
   const sample = record(root.rabbitSample, ["mode", "rabbits"], ["mode", "rabbits"], "rabbitSample");
   if (!["selected", "complete"].includes(sample.mode)) fail("rabbitSample.mode must be selected or complete.");
-  if (!Array.isArray(sample.rabbits) || sample.rabbits.length > MAX_RABBITS) {
-    fail(`rabbitSample.rabbits must contain at most ${MAX_RABBITS} entries.`);
-  }
-  if (sample.mode === "complete" && sample.rabbits.length !== population.count) {
+  const sampledRabbits = denseDataArray(sample.rabbits, MAX_RABBITS, "rabbitSample.rabbits");
+  if (sample.mode === "complete" && sampledRabbits.length !== population.count) {
     fail("a complete rabbit sample must contain exactly population.count entries.");
   }
-  if (sample.mode === "selected" && sample.rabbits.length > population.count) {
+  if (sample.mode === "selected" && sampledRabbits.length > population.count) {
     fail("a selected rabbit sample cannot exceed population.count.");
   }
   const seen = new Set();
-  const rabbits = sample.rabbits.map((rabbit, index) => normalizeRabbit(rabbit, index, seen));
+  const rabbits = sampledRabbits.map((rabbit, index) => normalizeRabbit(rabbit, index, seen));
 
   return deepFreeze({
     schema: SCHEMA,
