@@ -86,6 +86,26 @@ test("rejects duplicate IDs, unsupported behavior, non-finite coordinates, and o
   })), /at most 128/);
 });
 
+test("rejects sparse and accessor-backed rabbit sample arrays without invoking getters", () => {
+  const sparse = [];
+  sparse.length = 1;
+  assert.throws(() => createSingularityBunniesObservation(observation({
+    population: { ...stats, count: 1 },
+    rabbitSample: { mode: "complete", rabbits: sparse }
+  })), /must not be sparse/);
+
+  const accessor = [null];
+  Object.defineProperty(accessor, "0", {
+    enumerable: true,
+    configurable: true,
+    get() { throw new Error("must not run"); }
+  });
+  assert.throws(() => createSingularityBunniesObservation(observation({
+    population: { ...stats, count: 1 },
+    rabbitSample: { mode: "complete", rabbits: accessor }
+  })), /data entries only/);
+});
+
 test("read adapter enforces session identity, monotonic revisions, and cancellation", async () => {
   let revision = 1;
   const adapter = createSingularityBunniesObservationAdapter({
