@@ -89,8 +89,8 @@ test("rejects duplicate IDs, unsupported behavior, non-finite coordinates, and o
 test("read adapter enforces session identity, monotonic revisions, and cancellation", async () => {
   let revision = 1;
   const adapter = createSingularityBunniesObservationAdapter({
-    async readObservation(sessionId) {
-      return observation({ sessionId, revision });
+    async readObservation() {
+      return observation({ sessionId: "visitor-1", revision });
     }
   });
   assert.equal((await adapter.observe("visitor-1")).revision, 1);
