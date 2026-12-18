@@ -73,7 +73,7 @@ export async function verifyPagesArtifact(rootDirectory) {
     if (/\\.(?:html|css)$/i.test(file)) {
       for (const match of source.matchAll(CSS_REFERENCE)) references.push(match[2] ?? match[3] ?? "");
     }
-    if (/\\.(?:js|mjs)$/i.test(file)) {
+    if (/\\.(?:html|js|mjs)$/i.test(file)) {
       for (const match of source.matchAll(MODULE_REFERENCE)) references.push(match[1] ?? match[2]);
     }
     for (const reference of references) {
