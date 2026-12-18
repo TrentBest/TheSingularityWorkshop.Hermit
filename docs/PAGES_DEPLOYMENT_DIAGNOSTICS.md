@@ -43,7 +43,7 @@ Do not change the working GUI workflow to compensate for a Hermit-specific setti
 
 The Pages build now runs `scripts/verify-pages-artifact.mjs _site` after the static showcase and .NET browser-host output have been assembled, and before the artifact is uploaded.
 
-The audit walks the assembled artifact and checks:
+The audit receives the repository-name Pages base path (for example, `/TheSingularityWorkshop.Hermit/`) so project-site root-absolute URLs are mapped back into the artifact before checking. It walks the assembled artifact and checks:
 - local `href`, `src`, and `poster` references in HTML;
 - CSS `url(...)` references in HTML and stylesheet files;
 - relative static/dynamic JavaScript module imports;
