@@ -14,7 +14,8 @@ async function fixture(t) {
   await writeFile(path.join(root, "first-person.html"), [
     '<main id="arrival"></main>',
     '<script type="module" src="./assets/host.js"></script>',
-    '<link rel="stylesheet" href="./assets/site.css">',\n    '<script type="module">import "./src/runtime.js";</script>'
+    '<link rel="stylesheet" href="./assets/site.css">',
+    '<script type="module">import "./src/runtime.js";</script>'
   ].join("\n"));
   await writeFile(path.join(root, "assets/site.css"), 'main { background-image: url("./room.svg"); }');
   await writeFile(path.join(root, "assets/room.svg"), '<svg></svg>');
