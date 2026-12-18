@@ -16,7 +16,7 @@ async function fixture(t) {
     '<script type="module" src="./assets/host.js"></script>',
     '<link rel="stylesheet" href="./assets/site.css">',
     '<script type="module">import "./src/runtime.js";</script>'
-  ].join("\\n"));
+  ].join("\n"));
   await writeFile(path.join(root, "assets/site.css"), 'main { background-image: url("./room.svg"); }');
   await writeFile(path.join(root, "assets/room.svg"), '<svg></svg>');
   await writeFile(path.join(root, "assets/host.js"), 'import { start } from "../src/runtime.js"; start();');
@@ -43,7 +43,7 @@ test("Pages artifact audit resolves GitHub project-site root references", async 
 test("Pages artifact audit rejects a missing local asset", async t => {
   const root = await fixture(t);
   await writeFile(path.join(root, "first-person.html"), '<main id="arrival"></main><img src="./assets/missing.png">');
-  await assert.rejects(verifyPagesArtifact(root), /Missing local reference: "\\.\/assets\/missing\\.png"/);
+  await assert.rejects(verifyPagesArtifact(root), /Missing local reference: "\.\/assets\/missing\.png"/);
 });
 
 test("Pages artifact audit rejects references that escape the artifact root", async t => {
