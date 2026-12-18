@@ -3,9 +3,9 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const EXTERNAL_SCHEMES = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
-const ATTRIBUTE_REFERENCE = /\\b(?:src|href|poster)\\s*=\\s*(["'])(.*?)\\1/gi;
-const CSS_REFERENCE = /url\\(\\s*(?:(["'])(.*?)\\1|([^)'"]+))\\s*\\)/gi;
-const MODULE_REFERENCE = /\\b(?:import|export)\\s+(?:[^'";]*?\\s+from\\s*)?["'](\\.{1,2}\\/[^"']+)["']|\\bimport\\(\\s*["'](\\.{1,2}\\/[^"']+)["']\\s*\\)/g;
+const ATTRIBUTE_REFERENCE = /\b(?:src|href|poster)\s*=\s*(["'])(.*?)\1/gi;
+const CSS_REFERENCE = /url\(\s*(?:(["'])(.*?)\1|([^)'"]+))\s*\)/gi;
+const MODULE_REFERENCE = /\b(?:import|export)\s+(?:[^'";]*?\s+from\s*)?["'](\.{1,2}\/[^"']+)["']|\bimport\(\s*["'](\.{1,2}\/[^"']+)["']\s*\)/g;
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -60,20 +60,20 @@ export async function verifyPagesArtifact(rootDirectory) {
   let referenceCount = 0;
 
   for (const file of allFiles) {
-    if (!/\\.(?:html|css|js|mjs)$/i.test(file)) continue;
+    if (!/\.(?:html|css|js|mjs)$/i.test(file)) continue;
     const source = await readFile(file, "utf8");
     const references = [];
     if (file.endsWith(".html")) {
       for (const match of source.matchAll(ATTRIBUTE_REFERENCE)) references.push(match[2]);
-      const ids = new Set([...source.matchAll(/\\bid=["']([^"']+)["']/gi)].map(match => match[1]));
-      for (const match of source.matchAll(/\\bhref=["']#([^"']+)["']/gi)) {
+      const ids = new Set([...source.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]));
+      for (const match of source.matchAll(/\bhref=["']#([^"']+)["']/gi)) {
         if (!ids.has(match[1])) errors.push(`Missing in-page anchor "#${match[1]}" in ${path.relative(root, file)}`);
       }
     }
-    if (/\\.(?:html|css)$/i.test(file)) {
+    if (/\.(?:html|css)$/i.test(file)) {
       for (const match of source.matchAll(CSS_REFERENCE)) references.push(match[2] ?? match[3] ?? "");
     }
-    if (/\\.(?:html|js|mjs)$/i.test(file)) {
+    if (/\.(?:html|js|mjs)$/i.test(file)) {
       for (const match of source.matchAll(MODULE_REFERENCE)) references.push(match[1] ?? match[2]);
     }
     for (const reference of references) {
@@ -89,7 +89,7 @@ export async function verifyPagesArtifact(rootDirectory) {
     errors.push("Artifact is missing the primary first-person.html entry.");
   }
   if (errors.length) {
-    throw new Error(`Pages artifact audit failed with ${errors.length} issue(s):\\n- ${errors.join("\\n- ")}`);
+    throw new Error(`Pages artifact audit failed with ${errors.length} issue(s):\n- ${errors.join("\n- ")}`);
   }
   return { files: allFiles.length, htmlFiles: htmlFiles.length, localReferences: referenceCount };
 }
@@ -98,9 +98,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const root = process.argv[2] ?? "_site";
   try {
     const result = await verifyPagesArtifact(root);
-    process.stdout.write(`Pages artifact audit passed: ${result.files} files, ${result.htmlFiles} HTML documents, ${result.localReferences} local references checked.\\n`);
+    process.stdout.write(`Pages artifact audit passed: ${result.files} files, ${result.htmlFiles} HTML documents, ${result.localReferences} local references checked.\n`);
   } catch (error) {
-    process.stderr.write(`${error.message}\\n`);
+    process.stderr.write(`${error.message}\n`);
     process.exitCode = 1;
   }
 }
