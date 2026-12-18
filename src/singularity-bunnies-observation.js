@@ -1,5 +1,6 @@
 const SCHEMA = "hermit.singularity-bunnies-observation.v1";
 const MAX_RABBITS = 128;
+const MAX_SESSIONS = 1_024;
 const MAX_ID = 128;
 const COMMIT = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i;
 const ID = /^[a-zA-Z0-9][a-zA-Z0-9._:-]*$/;
@@ -56,6 +57,27 @@ function finite(value, label, minimum = -Infinity) {
     fail(`${label} must be finite and >= ${minimum}.`);
   }
   return value;
+}
+
+function denseDataArray(value, maximum, label) {
+  if (!Array.isArray(value) || value.length > maximum) {
+    fail(`${label} must be an array with at most ${maximum} entries.`);
+  }
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  const keys = Reflect.ownKeys(descriptors).filter(key => key !== "length");
+  if (keys.length !== value.length) fail(`${label} must not be sparse.`);
+  const items = [];
+  for (let index = 0; index < value.length; index++) {
+    const descriptor = descriptors[String(index)];
+    if (!descriptor || !descriptor.enumerable || !Object.hasOwn(descriptor, "value")) {
+      fail(`${label} must contain enumerable data entries only.`);
+    }
+    items.push(descriptor.value);
+  }
+  if (keys.some(key => typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length)) {
+    fail(`${label} contains unsupported array properties.`);
+  }
+  return items;
 }
 
 function deepFreeze(value) {
