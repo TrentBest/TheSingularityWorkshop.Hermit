@@ -48,6 +48,12 @@ Hermit's creative direction is a tool-led, narrated production session: StoryBui
 
 This does not move media authoring into CreatorNetwork. CreatorNetwork remains publication, provenance/rights declaration, discovery and migration. Actual audio/video/image authoring and capture stay with registered authoring tools and host adapters. A bounded local text-publication handoff now exists as a host-owned adapter; it does not add media generation, capture, remote hosting, or production identity/rights enforcement.
 
+## Creator-authored world contributions
+
+The next proposed extension is not another publisher or editor: visitors should be able to use CreatorNetwork tooling to create new world content (or an authorized immutable revision), then ask a destination host to stage and approve that exact revision for insertion into an environment. CreatorNetwork owns creator drafts/revisions and portable asset references; the destination owns import, placement, activation, and domain capabilities; StoryBuilder owns canon; Hermit assists and narrates without granting authority. The initial content envelope should be declarative and bounded, not arbitrary scripts or executable behavior. See [Creator-authored world contributions](WORLD_CONTRIBUTIONS.md) and [CreatorNetwork #10](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/10).
+
+The baseball-bat example is a useful negative test: a visitor may create a bat prop or bat-and-ball activity, but the destination must not grant it authority to strike or distress Bunnies. Protected-entity and collision/interaction semantics belong to Bunnies and are not implemented by the current core.
+
 ## Mapping to CreatorNetwork
 
 CreatorNetwork has one authoritative publication contract, `creator-network.channel/1`, based on its existing `ChannelPublication` DTO. Hermit does not define a competing channel/publication DTO.
