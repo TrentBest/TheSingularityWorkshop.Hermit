@@ -42,7 +42,7 @@ Environment shell (desktop / web / server / IDE / ...)
   | Task orchestration        |
   | Planning and routing      |
   | Capability discovery      |
-  | Memory coordination       |
+  | Memory coordination      |
   | Policy and approval       |
   | Action execution          |
   | Evidence and audit        |
@@ -63,6 +63,10 @@ This is a target architecture, not a claim that every integration is already imp
 ## Singularity Bunnies participation
 
 Hermit is being integrated as a bounded, embodied participant in the [Singularity Bunnies Living Field Station](https://github.com/TrentBest/SingularityBunnies): observing real rabbit behavior, narrating discoveries, proposing host-authorized interactions, and letting visitors influence Hermit's goals without giving them direct simulation control. The [integration contract](docs/SINGULARITY_BUNNIES_INTEGRATION.md) defines ownership, observation/provenance requirements, visitor safeguards, and the staged delivery plan. Hermit's bounded, read-only observation projection and revision-checking adapter are implemented and tested as a consumer contract; no live Bunnies host/provider, embodied actor, or visitor-command path is connected.
+
+## Creator-authored world contributions
+
+Visitors should eventually be able to step into [CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork), create something the environment does not yet contain, and request that an exact immutable revision be brought back into the world. CreatorNetwork owns creator drafts/revisions and portable asset references; the destination host owns validation, staging, approval, placement, activation, and interaction capabilities. Hermit can help create and interpret contributions but cannot authorize their import or execute arbitrary creator code. This is a proposed cross-repository direction, not an implemented pipeline. The [world-contribution boundary](docs/WORLD_CONTRIBUTIONS.md) tracks the design and links [CreatorNetwork #10](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/10), [Hermit #15](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/15), [Bunnies #4](https://github.com/TrentBest/SingularityBunnies/issues/4), and [StoryBuilder #57](https://github.com/TrentBest/StoryBuilder/issues/57). A visitor-created bat may be a prop or bat-and-ball activity; it must not gain authority to strike or distress rabbits. That protection is a required Bunnies-owned policy, not a current simulation feature.
 
 ## Publisher-content workflow
 
@@ -107,8 +111,6 @@ The broader runtime progression is:
 4. Host-controlled permissions, approval, memory and audit.
 5. First real Workshop shell.
 6. Additional portable shells after the first proves the contracts.
-
-The neural-network lesson is a separate educational presentation. It does not imply that neural inference is integrated into Hermit's assistant runtime. The Workshop playground exercises the existing deterministic runtime against local fixture objects; it is not a live model, physical robot, GPU motion system, or host-computer integration.
 
 Every milestone must distinguish implemented, tested, specified and planned functionality. No NuGet publication without explicit authorization.
 
