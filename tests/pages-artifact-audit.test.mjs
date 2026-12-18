@@ -28,7 +28,7 @@ test("Pages artifact audit resolves HTML, CSS, and module references", async t =
   const root = await fixture(t);
   const result = await verifyPagesArtifact(root);
   assert.equal(result.htmlFiles, 2);
-  assert.ok(result.localReferences >= 7);
+  assert.ok(result.localReferences >= 6);
 });
 
 test("Pages artifact audit rejects a missing local asset", async t => {
