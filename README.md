@@ -62,7 +62,7 @@ This is a target architecture, not a claim that every integration is already imp
 
 ## Singularity Bunnies participation
 
-Hermit is being integrated as a bounded, embodied participant in the [Singularity Bunnies Living Field Station](https://github.com/TrentBest/SingularityBunnies): observing real rabbit behavior, narrating discoveries, proposing host-authorized interactions, and letting visitors influence Hermit's goals without giving them direct simulation control. The [integration contract](docs/SINGULARITY_BUNNIES_INTEGRATION.md) defines ownership, observation/provenance requirements, visitor safeguards, and the staged delivery plan. This is an active integration proposal—not a claim that a live Bunnies host or provider is connected.
+Hermit is being integrated as a bounded, embodied participant in the [Singularity Bunnies Living Field Station](https://github.com/TrentBest/SingularityBunnies): observing real rabbit behavior, narrating discoveries, proposing host-authorized interactions, and letting visitors influence Hermit's goals without giving them direct simulation control. The [integration contract](docs/SINGULARITY_BUNNIES_INTEGRATION.md) defines ownership, observation/provenance requirements, visitor safeguards, and the staged delivery plan. Hermit's bounded, read-only observation projection and revision-checking adapter are implemented and tested as a consumer contract; no live Bunnies host/provider, embodied actor, or visitor-command path is connected.
 
 ## Publisher-content workflow
 
