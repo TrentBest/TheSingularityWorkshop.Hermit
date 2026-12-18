@@ -14,7 +14,7 @@ async function fixture(t) {
   await writeFile(path.join(root, "first-person.html"), [
     '<main id="arrival"></main>',
     '<script type="module" src="./assets/host.js"></script>',
-    '<link rel="stylesheet" href="./assets/site.css">'
+    '<link rel="stylesheet" href="./assets/site.css">',\n    '<script type="module">import "./src/runtime.js";</script>'
   ].join("\n"));
   await writeFile(path.join(root, "assets/site.css"), 'main { background-image: url("./room.svg"); }');
   await writeFile(path.join(root, "assets/room.svg"), '<svg></svg>');
@@ -27,7 +27,7 @@ test("Pages artifact audit resolves HTML, CSS, and module references", async t =
   const root = await fixture(t);
   const result = await verifyPagesArtifact(root);
   assert.equal(result.htmlFiles, 2);
-  assert.ok(result.localReferences >= 6);
+  assert.ok(result.localReferences >= 7);
 });
 
 test("Pages artifact audit rejects a missing local asset", async t => {
