@@ -192,7 +192,7 @@ jobs:
           grep -F '<script type="module" src="./assets/hermit-portable-build.js"></script>' _site/guide.html
 
       - name: Audit the assembled Pages artifact and every local reference
-        run: node scripts/verify-pages-artifact.mjs _site
+        run: node scripts/verify-pages-artifact.mjs _site "/${GITHUB_REPOSITORY#*/}/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # pinned commit SHA
