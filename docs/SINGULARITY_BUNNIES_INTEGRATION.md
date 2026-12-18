@@ -1,6 +1,6 @@
 # Singularity Bunnies integration
 
-**Status: architecture proposal and integration plan. No live Bunnies host, simulation bridge, Hermit actor, or visitor-command path is implemented by this document.**
+**Status: consumer-side read-only observation validator and adapter implemented on `development`; no live Bunnies host, simulation bridge, Hermit actor, or visitor-command path is connected.**
 
 ## Purpose
 
@@ -17,6 +17,22 @@ This is a cross-repository integration, not a transfer of simulation ownership.
 - **Renderer / Visualize** own observer-relative representation and presentation. They do not own rabbit truth or Hermit's plans.
 - **Physics / Gestures** own physical outcomes and motion procedures when their real supported integration is present. A requested pose or animation is not proof of achieved physical state.
 - **CreatorNetwork** owns creator publication contracts. Hermit content remains a private, reviewable draft until the creator explicitly authorizes publication.
+
+## Implemented consumer-side observation contract
+
+Hermit now exports `createSingularityBunniesObservation` and `createSingularityBunniesObservationAdapter` from `src/singularity-bunnies-observation.js`.
+
+The v1 host projection pins:
+- exact Bunnies source commit, host, visitor session, scenario, world-frame identity, capture timestamp, and strictly increasing observation revision;
+- population tick/count/capacity, births, age/energy deaths, age/energy aggregates, resting count, and completed wandering/resting rabbit-ticks;
+- an explicitly labelled `selected` rabbit subset or `complete` sample, bounded to 128 rabbit snapshots;
+- stable positive rabbit IDs, age, finite 2D coordinates, non-negative energy, and the currently implemented `Wandering` / `Resting` behavior values.
+
+The validator rejects unknown properties, accessor-backed records/array entries, sparse arrays, duplicate IDs, malformed source commits, inconsistent population statistics, unsupported behavior values, non-finite coordinates, oversized samples, and mismatched complete-sample counts. It returns a deeply frozen projection. The adapter wraps a host-owned `readObservation` callback, checks visitor-session identity, cancellation, and strictly increasing revisions, and bounds its process-local session map.
+
+This is a consumer contract and deterministic validation boundary only. It does not implement transport, authentication, visitor identity, durable replay protection, native .NET hosting, observation filtering, capability authorization, simulation mutation, or a live Bunnies provider. The host must construct this projection from actual native `RabbitPopulation.CaptureSnapshot()` and `CaptureStatistics()` results and must not label the current Pages JavaScript port as native-core evidence.
+
+Tests: `tests/singularity-bunnies-observation.test.mjs` (included in `npm test`).
 
 ## Interaction model
 
