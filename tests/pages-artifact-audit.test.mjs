@@ -47,6 +47,6 @@ test("Pages artifact audit rejects references that escape the artifact root", as
 
 test("Pages artifact audit rejects broken in-page anchors", async t => {
   const root = await fixture(t);
-  await writeFile(path.join(root, "index.html"), '<a href="./first-person.html#missing">Enter</a>');
+  await writeFile(path.join(root, "index.html"), '<a href="#missing">Enter</a>');
   await assert.rejects(verifyPagesArtifact(root), /Missing in-page anchor "#missing"/);
 });
