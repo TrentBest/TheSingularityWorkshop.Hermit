@@ -197,15 +197,18 @@ export function createSingularityBunniesObservationAdapter({ readObservation } =
   }
   const latestRevision = new Map();
   const activeSessions = new Set();
+  const firstObservationReservations = new Set();
   return Object.freeze({
     async observe(sessionId, { signal } = {}) {
       id(sessionId, "sessionId");
       if (signal?.aborted) throw signal.reason ?? new Error("Observation cancelled.");
       if (activeSessions.has(sessionId)) fail("an observation for this session is already in progress.");
-      if (!latestRevision.has(sessionId) && latestRevision.size >= MAX_SESSIONS) {
+      const isNewSession = !latestRevision.has(sessionId);
+      if (isNewSession && latestRevision.size + firstObservationReservations.size >= MAX_SESSIONS) {
         fail("tracked session capacity reached; release a completed session before observing a new one.");
       }
       activeSessions.add(sessionId);
+      if (isNewSession) firstObservationReservations.add(sessionId);
       try {
         const raw = await readObservation(sessionId, { signal });
         if (signal?.aborted) throw signal.reason ?? new Error("Observation cancelled.");
@@ -217,6 +220,7 @@ export function createSingularityBunniesObservationAdapter({ readObservation } =
         return observation;
       } finally {
         activeSessions.delete(sessionId);
+        firstObservationReservations.delete(sessionId);
       }
     },
     releaseSession(sessionId) {
