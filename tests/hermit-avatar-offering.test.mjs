@@ -102,3 +102,16 @@ test("rejects out-of-budget and invalid accessibility fallback declarations", ()
     accessibility: { fallbackFormId: "missing", description: "fallback" }
   })), error => error.code === "UNKNOWN_FORM");
 });
+
+
+test("rejects accessor-backed asset array entries without evaluating getters", () => {
+  const input = offering();
+  let invoked = false;
+  Object.defineProperty(input.assets, "0", {
+    enumerable: true,
+    configurable: true,
+    get() { invoked = true; return offering().assets[0]; }
+  });
+  assert.throws(() => validateHermitAvatarOffering(input), error => error.code === "INVALID_ASSETS");
+  assert.equal(invoked, false);
+});
