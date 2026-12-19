@@ -67,7 +67,7 @@ function safeHttpsUrl(value, label, { githubRepository = false, optional = false
   let url;
   try { url = new URL(value); } catch { fail(`${label} must be a valid HTTPS URL.`); }
   if (url.protocol !== "https:" || url.username || url.password || url.hash) {
-    fail(`${label} must use HTTPS and contain no credentials or fragment.`);
+    fail(`${label} must be a valid HTTPS URL with no credentials or fragment.`);
   }
   if (githubRepository && (url.hostname.toLowerCase() !== "github.com" ||
       !/^\/[a-z0-9_.-]+\/[a-z0-9_.-]+\/?$/i.test(url.pathname) ||
