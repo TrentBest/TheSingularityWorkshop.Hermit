@@ -85,11 +85,12 @@ Leaving an Experience releases transient assets and rig instances without deleti
 
 **Implemented source foundations**
 - src/hermit-embodiment.js defines stable semantic identity, validated semantic expression requests and a host-selected active-rig adapter. submitted means request accepted by the adapter, not animation/physical success.
+- src/hermit-avatar-profile.js defines a strict data-only `hermit.companion-profile.v1` preference snapshot and a pure explicit-selection transition with stale-revision rejection. It stores only the stable semantic form ID; it does not persist data or load assets. Regression tests cover identity preservation, unknown fields, accessors, invalid forms and stale revisions.
 - src/hermit-rig-catalog.js defines eleven conceptual forms and form-specific toy affordances.
 - src/continuity-protocol.js, src/continuity-service.js and src/continuity-store.js establish a versioned cross-device continuity protocol/service and an explicitly in-memory reference store.
 
 **Not yet implemented or proven**
-- persistent avatar preference/profile schema and its integration with an authenticated durable host store;
+- integration of the new avatar profile contract with an authenticated durable host store and atomic CAS adapter;
 - Experience-scoped avatar MicroBundle descriptor, catalog resolver and exact digest verification;
 - production 3D avatar assets and mesh/skin/skeleton import;
 - complete reference-rig mapping and full-body Gestures contract;
