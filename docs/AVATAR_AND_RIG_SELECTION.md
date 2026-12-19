@@ -44,7 +44,15 @@ The Experience may offer, hide or recommend forms. The user chooses. Hermit can 
 
 The host must resolve and validate bundle dependencies and authorize asset loading. Avatar bundles are data/assets and declared capabilities; they must not smuggle executable code, new permissions, host commands or a replacement companion identity. Reject duplicate, stale, digest-mismatched, incompatible, unlicensed or resource-excessive offerings. A failed load or rig mapping must leave the current embodiment intact.
 
-## 4. 3D rigging and motion ownership
+## 4. A working 3D experience benchmark
+
+[SingularityBunnies — The Living Field Station](https://trentbest.github.io/SingularityBunnies/) is now the Workshop's concrete experience-quality reference: a navigable first-person habitat with real WebGL canvas presentation, procedural rabbit geometry, spatially placed field-station interactions, live population telemetry, and a browser automation gate that checks rendered pixels and advancing simulation state. It demonstrates the kind of spatial presence and visitor engagement Hermit's Pages experience should aspire to—not merely a future mock-up.
+
+The Bunnies repository documents an important implementation boundary: its current Pages exhibit still uses a temporary Three.js presentation loop and a separate browser-side simulation. Its native .NET 10 population snapshots and Renderer → Visualize CPU/SVG composition proof are separate, verified paths; they are not yet the exhibit's live browser renderer. The current Bunnies experience is therefore a valid visual/interaction benchmark and a real 3D browser experience, but not evidence that Hermit can already consume a Workshop-native browser renderer or that Three.js is an approved production dependency.
+
+Hermit's direction is to match the Bunnies experience's spatial ambition while improving the ownership and integration story: host-owned movement/camera/input, native domain truth, Renderer observer-relative frames, Visualize manifestation, Gestures articulation, Physics outcomes, and StoryBuilder-authored narrative. Reuse the experience lessons—clear field assignment, world-space discovery, readable individual inspection, responsive HUD restraint, and a meaningful visitor journey—without copying Bunnies' domain or temporary renderer implementation.
+
+## 5. 3D rigging and motion ownership
 
 - **Hermit:** companion identity, form preference, semantic expression/behavior intent, selection policy and lifecycle.
 - **Experience / host:** authentication, MicroBundle resolution, asset loading, permissions, lifecycle and durable persistence.
