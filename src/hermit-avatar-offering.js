@@ -121,16 +121,21 @@ export function validateHermitAvatarOffering(input) {
   if (!Array.isArray(value.assets) || value.assets.length < 1 || value.assets.length > 64) {
     fail("INVALID_ASSETS", "assets must contain 1 through 64 declared asset references.");
   }
-  const assets = value.assets.map((asset, index) => {
+  const assets = [];
+  for (let index = 0; index < value.assets.length; index += 1) {
     if (!Object.hasOwn(value.assets, index)) fail("INVALID_ASSETS", "assets cannot be sparse.");
-    const item = record(asset, `assets[${index}]`, new Set(["assetId", "role", "mediaType", "sha256"]));
-    return Object.freeze({
+    const assetDescriptor = Object.getOwnPropertyDescriptor(value.assets, String(index));
+    if (!assetDescriptor || !("value" in assetDescriptor)) {
+      fail("INVALID_ASSETS", "assets cannot contain accessors.");
+    }
+    const item = record(assetDescriptor.value, `assets[${index}]`, new Set(["assetId", "role", "mediaType", "sha256"]));
+    assets.push(Object.freeze({
       assetId: requiredString(item.assetId, `assets[${index}].assetId`, { identifier: true, max: 192 }),
       role: requiredString(item.role, `assets[${index}].role`, { identifier: true, max: 64 }),
       mediaType: requiredString(item.mediaType, `assets[${index}].mediaType`, { max: 128 }),
       sha256: digest(item.sha256, `assets[${index}].sha256`)
-    });
-  });
+    }));
+  }
   if (new Set(assets.map(x => x.assetId)).size !== assets.length) fail("DUPLICATE_ASSET", "Asset IDs must be unique.");
   if (Reflect.ownKeys(value.assets).some(key => key !== "length" &&
       !(typeof key === "string" && /^(0|[1-9][0-9]*)$/.test(key) && Number(key) < value.assets.length))) {
