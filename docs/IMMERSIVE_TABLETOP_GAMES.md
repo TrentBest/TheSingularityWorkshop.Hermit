@@ -70,10 +70,16 @@ GitHackforFun's active development branch contains a .NET 10 Blazor WebAssembly 
 
 Renderer has observer-relative frame contracts; Visualize's proven paths include CPU/SVG artifact output and offscreen GPU evidence. Those are not, by themselves, a browser-hosted interactive 3D table. The shared browser manifestation path is tracked upstream in Visualize #62. Do not introduce a competing renderer or copy a temporary third-party browser engine into production.
 
+## Implemented spatial foundation
+
+`src/tabletop-grid-mapping.js` now provides the provider-neutral `hermit.tabletop-grid.v1` coordinate contract. `createTabletopGridMapping` defines a centered table-local XZ plane, bounded rectangular grid dimensions, and physical table extents. `mapTabletopCell` maps a caller-supplied stable game cell ID and row/column to the center and size of its tile. `resolveTabletopCellAtPoint` maps a table-local hit point back to a row/column, including the outer edge. The mapping is deterministic and independent of camera/world transforms; the host remains responsible for transforming world-space input into table-local coordinates and for applying the table's world transform.
+
+Tests cover square and rectangular boards, stable identity preservation, edge behavior, deterministic results, invalid dimensions and out-of-bounds input. This is a spatial math/identity foundation only: it is not a renderer, scene graph, hit-test provider, game adapter, or browser 3D proof. GitHackforFun must still supply its own authoritative stable cell identity and permitted observation contract.
+
 ## Staged acceptance
 
-1. Pin the actual Renderer/Visualize browser submission contract and prove a table-plane scene with stable entity/resource identity.
-2. Define a common table-space mapping for board coordinates, cell/piece transforms, visitor and Hermit observer views, and resize.
+1. **Implemented foundation:** provider-neutral table-local grid mapping and hit-point resolution (`hermit.tabletop-grid.v1`); deterministic tests pass.
+2. Pin the actual Renderer/Visualize browser submission contract and prove a table-plane scene with stable entity/resource identity.
 3. Connect Checkers state to the table surface without changing its authoritative rules engine.
 4. Establish GitHackforFun's versioned Mine Keeper observation/action/result contract; preserve the C# engine as the only rules authority.
 5. Project real Minesweeper observations onto the table, including revealed cells and raised/retracted flags.
