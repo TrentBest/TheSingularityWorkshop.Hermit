@@ -178,3 +178,26 @@ test("adapter does not release a session while its observation is in flight", as
   await pending;
   assert.equal(adapter.releaseSession("visitor-pending"), true);
 });
+
+
+test("adapter reserves capacity for concurrent first observations", async () => {
+  const resolvers = new Map();
+  const adapter = createSingularityBunniesObservationAdapter({
+    readObservation(sessionId) {
+      return new Promise(resolve => resolvers.set(sessionId, resolve));
+    }
+  });
+  const pending = Array.from(
+    { length: SINGULARITY_BUNNIES_OBSERVATION_MAX_SESSIONS },
+    (_, index) => adapter.observe(`pending-${index}`)
+  );
+  assert.equal(resolvers.size, SINGULARITY_BUNNIES_OBSERVATION_MAX_SESSIONS);
+  await assert.rejects(adapter.observe("pending-overflow"), /capacity reached/);
+  for (let index = 0; index < pending.length; index++) {
+    const sessionId = `pending-${index}`;
+    resolvers.get(sessionId)(observation({ sessionId, revision: 1 }));
+  }
+  await Promise.all(pending);
+  assert.equal(adapter.releaseSession("pending-0"), true);
+  assert.equal((await adapter.observe("pending-overflow")).revision, 1);
+});
