@@ -272,3 +272,12 @@ The Pages fixture now emits immutable snapshots through `src/world-state.js`. Th
 - the snapshot is immutable after construction.
 
 This is a fixture contract, not yet a complete world ontology or perception model. It does not infer affordances, model joints/forces, authorize actions, or replace the host's authoritative world. Future Gestures/Physics adapters should extend through separately versioned, domain-owned contracts rather than expanding this neutral snapshot into a physics engine.
+
+
+## 15. Persistent avatar identity and Experience rig offerings
+
+Hermit's identity is persistent while its embodiment is replaceable. The existing semantic identity/expression adapter and conceptual rig catalog are source-backed foundations, not durable avatar persistence or a 3D asset pipeline.
+
+The avatar domain is specified in [Avatar identity, persistence and rig selection](AVATAR_AND_RIG_SELECTION.md). It reuses the existing authenticated, owner-scoped cross-device continuity direction rather than creating a second persistence system. The host owns durable storage and authentication; Hermit owns profile semantics and form preference. Experience-scoped avatar MicroBundles offer compatible forms but cannot replace companion identity or grant permissions. Gestures owns supported articulated-motion/rig contracts; Physics owns physical outcomes; Renderer/Visualize owns manifestation and resource lifecycle.
+
+Current limitations remain explicit: no durable avatar preference integration, Experience avatar MicroBundle resolver, production 3D asset pipeline, full-body rig mapping, or production browser 3D integration is claimed.
