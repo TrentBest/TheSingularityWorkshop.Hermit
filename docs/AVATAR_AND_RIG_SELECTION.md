@@ -114,16 +114,7 @@ The current Pages character and its 2D SVG assets are not evidence of a 3D avata
 - Kinematic evaluation, rendered pose and Physics outcomes are separately reported.
 - Keyboard, touch, reduced-motion and no-audio alternatives remain available.
 
-## Coordination
-
-- Hermit: [#17 — persistent identity and Experience avatar MicroBundles](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/17).
-- Gestures: [#39 — full articulated reference-rig mapping](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/39) and [#32 — teachable planar armature](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/32).
-- Hermit's true-3D Pages acceptance remains [#14](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/14); StoryBuilder #48 and Visualize #62 remain external inputs.
-
-No package release, NuGet publication, Pages deployment, merge, branch deletion or master mutation is authorized by this design document.
-
-
-## 10. Experience avatar offering descriptor — implemented Hermit boundary
+## 9. Experience avatar offering descriptor — implemented Hermit boundary
 
 Hermit now has a strict data-only validator in `src/hermit-avatar-offering.js` for an Experience's declaration that it offers a particular avatar embodiment. This is deliberately **not** an implementation of `IMicroBundle`: MicroBundleDomain's runtime contract describes executable capabilities (identity, dependencies, providers, load and arbitration), while this Hermit record describes content/assets and their compatibility. The portable MicroBundle reference shape is followed conceptually: canonical ontology identity, exact version and mandatory SHA-256 for byte pinning. The descriptor does not invent a repository handle, runtime numeric ID, or executable capability.
 
@@ -141,3 +132,11 @@ The `hermit.avatar-offering.v1` record requires:
 The validator rejects unknown fields, accessors, sparse/duplicate arrays, malformed or missing digests, unsafe portable identities, unknown forms, incompatible profile schemas and invalid resource bounds. It returns frozen normalized data. It does **not** retrieve or hash artifacts, authenticate publishers, interpret license grants, prove that a declared Gestures or Renderer contract exists, load assets, or activate a rig. The host must resolve exact artifact bytes, verify every digest and trust/license policy, negotiate the actual installed public contract versions, enforce resource ceilings during import, and stage/activate only after all checks pass. A failed stage must leave the current embodiment intact.
 
 This descriptor is a Hermit-owned consumer contract. It does not extend or change the published MicroBundleDomain package, and no MicroBundle package version or release is being changed. The exact motion-mapping and renderer contract IDs are declaration fields only until the corresponding upstream public contracts are audited and pinned.
+
+## Coordination
+
+- Hermit: [#17 — persistent identity and Experience avatar MicroBundles](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/17).
+- Gestures: [#39 — full articulated reference-rig mapping](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/39) and [#32 — teachable planar armature](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/32).
+- Hermit's true-3D Pages acceptance remains [#14](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/14); StoryBuilder #48 and Visualize #62 remain external inputs.
+
+No package release, NuGet publication, Pages deployment, merge, branch deletion or master mutation is authorized by this design document.
