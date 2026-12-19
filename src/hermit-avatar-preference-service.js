@@ -66,7 +66,8 @@ export function createHermitAvatarPreferenceService({
       : validateHermitAvatarProfile(stored);
     return Object.freeze({
       profile,
-      continuityRevision: result.state.revision
+      continuityRevision: result.state.revision,
+      values: result.state.values
     });
   }
 
@@ -81,9 +82,7 @@ export function createHermitAvatarPreferenceService({
       preferredFormId,
       expectedProfileRevision
     );
-    const values = {
-      ...currentStateValues(current, await readRawState(context))
-    };
+    const values = { ...current.values };
     values[STATE_KEY] = next;
 
     const written = await continuityService.handleStateWrite({
