@@ -48,6 +48,23 @@ Hermit's creative direction is a tool-led, narrated production session: StoryBui
 
 This does not move media authoring into CreatorNetwork. CreatorNetwork remains publication, provenance/rights declaration, discovery and migration. Actual audio/video/image authoring and capture stay with registered authoring tools and host adapters. A bounded local text-publication handoff now exists as a host-owned adapter; it does not add media generation, capture, remote hosting, or production identity/rights enforcement.
 
+## Semantic GUI authoring — planned consumer capability
+
+Hermit is intended to create and revise interfaces by composing **data-only semantic GUI proposals** against the Workshop [GUI](https://github.com/TrentBest/TheSingularityWorkshop.GUI) contract. This is a planned integration, not a claim that Hermit currently generates or renders arbitrary interfaces. Track implementation in [Hermit #16](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/16), with the consumer-side semantic contract in [GUI #52](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/52) and editor interaction work in [GUI #75](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/75).
+
+The intended loop is:
+
+1. Discover the installed GUI package/contract version and the active host's declared adapter capabilities.
+2. Translate a bounded creator request into a versioned semantic proposal: stable node identities, semantic roles, typed properties, labels, layout intent, accessibility text, and explicit interaction intents.
+3. Validate the proposal against GUI's public model, supported adapter capabilities, resource policy, and host-registered action catalog. Unknown or unsupported features must be rejected or shown as unsupported; they must not be silently dropped.
+4. Preview through a supported GUI adapter, then preserve creator edits as immutable, provenance-linked revisions.
+5. Route interaction intents to the trusted host. The host authenticates, authorizes, resolves targets, invokes domain-owned commands, and verifies outcomes. A rendered control or model proposal is never permission to execute.
+6. Keep domain facts and derived values supplied by their owning repositories; GUI/Hermit may present them but must not invent equations or become a second source of truth.
+
+The first specimen is a property inspector for one pinned artifact/instance contract, with creator overrides distinguished from domain-derived facts and measured runtime values. A deterministic fixture may prove the proposal/rendering path before a live model provider exists, but it must be labelled as a fixture. Raw executable HTML/CSS/JavaScript generation, arbitrary resource URLs, direct domain mutation, and model-granted permissions are explicitly outside this integration.
+
+The host capability catalog remains descriptive, not executable and not an authorization grant. A future GUI capability descriptor should identify the GUI contract/package version, shell/adapter, supported semantic vocabulary, and limitations; actual package loading, persistence, lifecycle, and action dispatch remain host-owned. Adaptive layout work in [GUI PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109) is a candidate dependency only after acceptance and package availability.
+
 ## Creator-authored world contributions
 
 The next proposed extension is not another publisher or editor: visitors should be able to use CreatorNetwork tooling to create new world content (or an authorized immutable revision), then ask a destination host to stage and approve that exact revision for insertion into an environment. CreatorNetwork owns creator drafts/revisions and portable asset references; the destination owns import, placement, activation, and domain capabilities; StoryBuilder owns canon; Hermit assists and narrates without granting authority. The initial content envelope should be declarative and bounded, not arbitrary scripts or executable behavior. See [Creator-authored world contributions](WORLD_CONTRIBUTIONS.md) and [CreatorNetwork #10](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/10).
