@@ -44,3 +44,18 @@ No generic move schema, turn scheduler, player matchmaking, score system, clocks
 ## Verification
 
 Run `npm test`. Contract tests cover immutability, participant membership, lifecycle consistency, bounded payloads, optimistic revisions, and the distinction between intent, application, and verification. Adapter tests cover chess/checkers projections, turn ownership, stale proposals, legal-engine enforcement, and rejected illegal moves.
+
+
+## Mine Keeper participant adapter — 2026-12-19
+
+Hermit now has a game-specific proposal adapter in `src/minesweeper-game-adapter.js`. It consumes GitHackforFun's versioned `MinesweeperObservation` contract `1.0.0` and emits the existing immutable `createGameActionProposal` envelope. It does not implement Minesweeper rules or execute actions.
+
+The observation JSON uses camel-case field names and these values:
+
+- Session: `contractVersion`, `gameType` (`minesweeper`), `sessionId`, `revision`, `width`, `height`, `mineCount`, `flagCount`, `remainingSafeCells`, and `status` (`InProgress`, `Won`, or `Lost`).
+- Cell: `row`, `column`, `state` (`Hidden`, `Flagged`, or `Revealed`), nullable `isMine`, and nullable `adjacentMines`.
+- Hidden and flagged cells must carry null for both mine truth and adjacent count. A revealed cell must state whether it is a mine; a revealed safe cell carries its visible adjacent count. The adapter rejects observations that violate these redaction rules, contain duplicate/missing/out-of-range coordinates, or use an unsupported contract version.
+
+Supported action types are `reveal-cell`, `toggle-flag`, and `chord-cell`, each with a `{ row, column }` payload. The adapter checks only the visible preconditions: reveal a hidden cell, toggle a hidden/flagged cell, or chord a revealed numbered safe cell. Every proposal copies the observation's `sessionId` and `revision` into the shared envelope.
+
+This is proposal construction and validation only. The host must still authenticate and bind the participant, authorize every invocation, atomically compare the expected revision, deduplicate action IDs, dispatch through GitHackforFun's existing FSM_UserIO authorizer/dispatcher, and reconcile a fresh C# observation. No live transport or gameplay connection is claimed. Tests are in `tests/minesweeper-game-adapter.test.mjs`; run `npm test`.
