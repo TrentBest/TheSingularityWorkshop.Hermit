@@ -91,4 +91,4 @@ A stage is labeled implemented, prototype, blocked or planned according to evide
 
 ## Governance
 
-Work on development. Preserve development and master. No merge, release, NuGet publication, Pages deployment, branch deletion, master mutation or privileged workflow dispatch is authorized by this design document.
+Work on development. Preserve development and master. Successful development pushes may publish the verified Pages artifact through the repository's shared deployment workflow. Pull requests remain build-only. No merge, release, NuGet publication, branch deletion, master mutation or unrelated privileged workflow dispatch is authorized by this design document.
