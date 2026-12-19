@@ -101,23 +101,5 @@ export function createHermitAvatarPreferenceService({
     });
   }
 
-  async function readRawState(context) {
-    const result = await continuityService.handleSync({
-      context,
-      body: {
-        schemaVersion: SCHEMA_VERSION,
-        deviceId,
-        hostType,
-        cursor: null,
-        limit: 1
-      }
-    });
-    return result.state;
-  }
-
   return Object.freeze({ read, select });
-}
-
-function currentStateValues(_current, state) {
-  return state.values;
 }
