@@ -62,11 +62,28 @@ function quietMoves(board, side) {
   return result;
 }
 function normalizeState(state) {
-  if (!state || !Array.isArray(state.board) || state.board.length!==SIZE ||
-      state.board.some(row=>!Array.isArray(row)||row.length!==SIZE||
-        row.some(piece=>piece!==null&&!["r","R","b","B"].includes(piece))) ||
-      !SIDES.includes(state.turn) || !Number.isSafeInteger(state.ply) || state.ply<0)
-    throw new TypeError("Invalid checkers state.");
+  let valid = Boolean(state && Array.isArray(state.board) && state.board.length === SIZE &&
+    SIDES.includes(state.turn) && Number.isSafeInteger(state.ply) && state.ply >= 0);
+  if (valid) {
+    for (let rowIndex = 0; rowIndex < SIZE && valid; rowIndex++) {
+      const rowDescriptor = Object.getOwnPropertyDescriptor(state.board, String(rowIndex));
+      if (!rowDescriptor || !("value" in rowDescriptor) ||
+          !Array.isArray(rowDescriptor.value) || rowDescriptor.value.length !== SIZE) {
+        valid = false;
+        break;
+      }
+      const row = rowDescriptor.value;
+      for (let colIndex = 0; colIndex < SIZE; colIndex++) {
+        const cellDescriptor = Object.getOwnPropertyDescriptor(row, String(colIndex));
+        if (!cellDescriptor || !("value" in cellDescriptor) ||
+            (cellDescriptor.value !== null && !["r", "R", "b", "B"].includes(cellDescriptor.value))) {
+          valid = false;
+          break;
+        }
+      }
+    }
+  }
+  if (!valid) throw new TypeError("Invalid checkers state.");
   return state;
 }
 export function createInitialCheckersState() {
