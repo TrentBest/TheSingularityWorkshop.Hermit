@@ -1,3 +1,5 @@
+> **Development publishing policy (2026-12-19):** every successful push to `development` now builds, verifies, and deploys the Pages artifact through the shared CiAi deployment workflow. Pull requests remain build-only. A published prototype is a visible checkpoint, not a claim that its outstanding 3D or integration acceptance gates have passed. NuGet publication remains separately controlled and is not part of this workflow.
+
 # Hermit Pages experience
 
 > **Direction change — 2026-12-12:** the owner has made a true 3D immersive environment mandatory for the primary Pages introduction. The current raycast-style 2.5D first-person scene is a prototype and does **not** meet this requirement. It must not be graded as complete, described as 3D, or treated as the final visitor experience. The next implementation is tracked in [Hermit issue #14](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/14), with canonical narrative planning requested from StoryBuilder in [StoryBuilder issue #48](https://github.com/TrentBest/StoryBuilder/issues/48). See [the 3D first-contact brief](HERMIT_3D_PAGES_BRIEF.md).
