@@ -97,7 +97,7 @@ test("continuity CAS conflicts fail closed without overwriting the current state
   assert.deepEqual(getState().values, { theme: "dark" });
 });
 
-test("authentication and device authorization remain enforced by continuity", async () => {
+test("authentication remains enforced by continuity", async () => {
   const { service } = fixture();
   await assert.rejects(
     service.read({ context: {} }),
