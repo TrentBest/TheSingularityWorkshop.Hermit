@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {
   createSingularityBunniesObservation,
   createSingularityBunniesObservationAdapter,
-  SINGULARITY_BUNNIES_OBSERVATION_SCHEMA
+  SINGULARITY_BUNNIES_OBSERVATION_SCHEMA,
+  SINGULARITY_BUNNIES_OBSERVATION_MAX_SESSIONS
 } from "../src/singularity-bunnies-observation.js";
 
 const stats = {
@@ -125,4 +126,55 @@ test("read adapter enforces session identity, monotonic revisions, and cancellat
   const controller = new AbortController();
   controller.abort(new Error("visitor left"));
   await assert.rejects(cancelled.observe("visitor-1", { signal: controller.signal }), /visitor left/);
+});
+
+
+test("adapter rejects concurrent reads for one session instead of racing revision checks", async () => {
+  let finish;
+  const adapter = createSingularityBunniesObservationAdapter({
+    readObservation() {
+      return new Promise(resolve => { finish = resolve; });
+    }
+  });
+  const first = adapter.observe("visitor-race");
+  await Promise.resolve();
+  await assert.rejects(adapter.observe("visitor-race"), /already in progress/);
+  finish(observation({ sessionId: "visitor-race", revision: 1 }));
+  assert.equal((await first).revision, 1);
+});
+
+test("adapter bounds tracked sessions and requires explicit release before admitting another", async () => {
+  let reads = 0;
+  const adapter = createSingularityBunniesObservationAdapter({
+    async readObservation(sessionId) {
+      reads++;
+      return observation({ sessionId, revision: 1 });
+    }
+  });
+  assert.equal(SINGULARITY_BUNNIES_OBSERVATION_MAX_SESSIONS, 1024);
+  for (let index = 0; index < SINGULARITY_BUNNIES_OBSERVATION_MAX_SESSIONS; index++) {
+    await adapter.observe(`visitor-${index}`);
+  }
+  assert.equal(reads, SINGULARITY_BUNNIES_OBSERVATION_MAX_SESSIONS);
+  await assert.rejects(adapter.observe("visitor-overflow"), /capacity reached/);
+  assert.equal(reads, SINGULARITY_BUNNIES_OBSERVATION_MAX_SESSIONS);
+  assert.equal(adapter.releaseSession("visitor-0"), true);
+  assert.equal((await adapter.observe("visitor-overflow")).revision, 1);
+  assert.equal(adapter.releaseSession("visitor-1"), true);
+  assert.equal(adapter.releaseSession("visitor-1"), false);
+});
+
+test("adapter does not release a session while its observation is in flight", async () => {
+  let finish;
+  const adapter = createSingularityBunniesObservationAdapter({
+    readObservation() {
+      return new Promise(resolve => { finish = resolve; });
+    }
+  });
+  const pending = adapter.observe("visitor-pending");
+  await Promise.resolve();
+  assert.throws(() => adapter.releaseSession("visitor-pending"), /observation is in progress/);
+  finish(observation({ sessionId: "visitor-pending", revision: 1 }));
+  await pending;
+  assert.equal(adapter.releaseSession("visitor-pending"), true);
 });
