@@ -74,7 +74,7 @@ function denseDataArray(value, maximum, label) {
     }
     items.push(descriptor.value);
   }
-  if (keys.some(key => typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length)) {
+  if (keys.some(key => typeof key !== "string" || !/^(0|[1-9][0-9]*)$/.test(key) || Number(key) >= value.length)) {
     fail(`${label} contains unsupported array properties.`);
   }
   return items;
