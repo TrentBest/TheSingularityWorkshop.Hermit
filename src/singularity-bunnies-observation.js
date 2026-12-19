@@ -74,7 +74,7 @@ function denseDataArray(value, maximum, label) {
     }
     items.push(descriptor.value);
   }
-  if (keys.some(key => typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length)) {
+  if (keys.some(key => typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length)) {
     fail(`${label} contains unsupported array properties.`);
   }
   return items;
@@ -188,28 +188,45 @@ export function createSingularityBunniesObservation(value = {}) {
 
 /**
  * Creates a read-only adapter around a trusted host observation callback.
- * The adapter enforces session matching and strictly increasing revisions.
+ * Session revision state is process-local and bounded. Hosts must release a
+ * session when its trusted lifecycle ends; this is not durable replay storage.
  */
 export function createSingularityBunniesObservationAdapter({ readObservation } = {}) {
   if (typeof readObservation !== "function") {
     throw new TypeError("A host-owned readObservation function is required.");
   }
   const latestRevision = new Map();
+  const activeSessions = new Set();
   return Object.freeze({
     async observe(sessionId, { signal } = {}) {
       id(sessionId, "sessionId");
       if (signal?.aborted) throw signal.reason ?? new Error("Observation cancelled.");
-      const raw = await readObservation(sessionId, { signal });
-      if (signal?.aborted) throw signal.reason ?? new Error("Observation cancelled.");
-      const observation = createSingularityBunniesObservation(raw);
-      if (observation.sessionId !== sessionId) fail("host returned a different visitor session.");
-      const previous = latestRevision.get(sessionId) ?? 0;
-      if (observation.revision <= previous) fail("observation revision did not advance.");
-      latestRevision.set(sessionId, observation.revision);
-      return observation;
+      if (activeSessions.has(sessionId)) fail("an observation for this session is already in progress.");
+      if (!latestRevision.has(sessionId) && latestRevision.size >= MAX_SESSIONS) {
+        fail("tracked session capacity reached; release a completed session before observing a new one.");
+      }
+      activeSessions.add(sessionId);
+      try {
+        const raw = await readObservation(sessionId, { signal });
+        if (signal?.aborted) throw signal.reason ?? new Error("Observation cancelled.");
+        const observation = createSingularityBunniesObservation(raw);
+        if (observation.sessionId !== sessionId) fail("host returned a different visitor session.");
+        const previous = latestRevision.get(sessionId) ?? 0;
+        if (observation.revision <= previous) fail("observation revision did not advance.");
+        latestRevision.set(sessionId, observation.revision);
+        return observation;
+      } finally {
+        activeSessions.delete(sessionId);
+      }
+    },
+    releaseSession(sessionId) {
+      id(sessionId, "sessionId");
+      if (activeSessions.has(sessionId)) fail("cannot release a session while its observation is in progress.");
+      return latestRevision.delete(sessionId);
     }
   });
 }
 
 export const SINGULARITY_BUNNIES_OBSERVATION_SCHEMA = SCHEMA;
 export const SINGULARITY_BUNNIES_OBSERVATION_MAX_RABBITS = MAX_RABBITS;
+export const SINGULARITY_BUNNIES_OBSERVATION_MAX_SESSIONS = MAX_SESSIONS;
