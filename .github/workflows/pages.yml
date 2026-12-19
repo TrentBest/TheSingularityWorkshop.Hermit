@@ -200,7 +200,8 @@ jobs:
           path: _site
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
+    # Publish every verified development push; manual dispatch remains an explicit opt-in.
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true)
     needs: build
     permissions:
       pages: write
