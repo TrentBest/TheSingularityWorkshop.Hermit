@@ -66,7 +66,7 @@ Hermit must not assume Unity object names, fixed bone paths, a humanoid skeleton
 
 Gestures #32 is the bounded two-link planar armature contract; it is not a full humanoid rig. Gestures #39 tracks full articulated reference-rig mapping and source/license audit. Hermit will consume only a tested public contract and exact compatible revision.
 
-## 5. Selection and activation lifecycle
+## 6. Selection and activation lifecycle
 
 1. Discover the current Experience's declared avatar offerings.
 2. Resolve exact immutable bundle revisions and dependencies.
@@ -81,7 +81,7 @@ Gestures #32 is the bounded two-link planar armature contract; it is not a full 
 
 Leaving an Experience releases transient assets and rig instances without deleting the durable preference. Switching devices restores preferences but never transfers device permissions or active session authority.
 
-## 6. Current implementation versus next work
+## 7. Current implementation versus next work
 
 **Implemented source foundations**
 - src/hermit-embodiment.js defines stable semantic identity, validated semantic expression requests and a host-selected active-rig adapter. submitted means request accepted by the adapter, not animation/physical success.
@@ -99,7 +99,7 @@ Leaving an Experience releases transient assets and rig instances without deleti
 
 The current Pages character and its 2D SVG assets are not evidence of a 3D avatar. A procedural proxy may be used for a future 3D slice only when clearly labelled as a proxy and rendered through the approved shared path.
 
-## 7. Acceptance tests
+## 8. Acceptance tests
 
 - Form selection never changes companion identity.
 - A profile snapshot is data-only, schema-versioned, immutable and revisioned.
