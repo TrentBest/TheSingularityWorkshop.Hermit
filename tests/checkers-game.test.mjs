@@ -46,3 +46,18 @@ test("winner is detected when a side has no pieces",()=>{
  const board=Array.from({length:8},()=>Array(8).fill(null)); board[2][1]="r";
  assert.equal(getCheckersWinner({board,turn:"black",ply:0}),"red");
 });
+
+test("sparse board rows and cells are rejected as malformed states", () => {
+ const outer = Array(8);
+ assert.throws(() => getLegalCheckersMoves({board:outer,turn:"red",ply:0}), /Invalid checkers state/);
+ const board = Array.from({length:8}, () => Array(8).fill(null));
+ delete board[3][4];
+ assert.throws(() => getLegalCheckersMoves({board,turn:"red",ply:0}), /Invalid checkers state/);
+});
+test("accessor-backed board cells are rejected without invoking the getter", () => {
+ const board = Array.from({length:8}, () => Array(8).fill(null));
+ let invoked = false;
+ Object.defineProperty(board[2], "3", { configurable:true, enumerable:true, get() { invoked = true; return "r"; } });
+ assert.throws(() => getLegalCheckersMoves({board,turn:"red",ply:0}), /Invalid checkers state/);
+ assert.equal(invoked, false);
+});
