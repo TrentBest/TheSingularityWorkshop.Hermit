@@ -37,6 +37,10 @@ The evaluation is deliberately simple. It is a first working opponent, not a cla
 
 The Pages workflow runs the full Node test suite, assembles the game page and runtime modules, and validates the browser entry point before uploading the artifact. Deployment is delegated to the shared CiAi reusable workflow.
 
+## Embodied tabletop direction
+
+The intended next presentation is a shared 3D table with the visitor on one side and Hermit on the other using its selected embodiment. The board lies on the tabletop plane; pieces are spatial objects, and Hermit's reach accompanies only a move accepted by the checkers rules authority. The current browser scene is still a raycast-style 2.5D presentation, not the production Renderer/Visualize browser path. See [Immersive tabletop games](IMMERSIVE_TABLETOP_GAMES.md) and [Hermit issue #20](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/20). Do not claim the 3D tabletop or rigged hand interaction is implemented until browser interaction and rendered-pixel evidence passes.
+
 ## Deliberate next work
 
 1. Add repetition and no-progress draw rules.
