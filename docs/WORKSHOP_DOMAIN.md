@@ -107,3 +107,10 @@ Hermit is a co-builder, not the owner of the user's creative work.
 5. One companion, many coordinated manifestations.
 6. Creator control.
 7. Spectacle is an explanation layer, never a substitute for evidence.
+
+
+## Avatar identity and changing form
+
+Hermit's companion identity persists while its body form is replaceable. The eleven entries in the current rig catalog are conceptual form/play definitions, not proof of available 3D assets. An Experience may offer compatible avatar-form MicroBundles; the user chooses among validated offerings, and the Experience cannot silently overwrite the companion's persistent preference. Durable profile storage remains authenticated-host responsibility and must reuse the existing cross-device continuity boundary.
+
+See [Avatar identity, persistence and rig selection](AVATAR_AND_RIG_SELECTION.md) for the versioned profile direction, offering validation, activation lifecycle, ownership boundaries and current implementation gaps. Full-body rigging is coordinated with Gestures #39; the existing two-link planar armature remains a separate bounded proof.
