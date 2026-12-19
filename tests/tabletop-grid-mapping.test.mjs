@@ -49,3 +49,25 @@ test("rejects invalid extents, dimensions, cell identities, and coordinates", ()
   assert.throws(() => mapTabletopCell(mapping, { cellId: "x", row: 8, column: 0 }), /Cell row/);
   assert.throws(() => resolveTabletopCellAtPoint(mapping, { x: NaN, z: 0 }), /finite/);
 });
+
+test("rejects forged derived dimensions and unsupported coordinate frames", () => {
+  const valid = createTabletopGridMapping({ rows: 4, columns: 2, width: 2, depth: 1 });
+  const forgedWidth = { ...valid, cellWidth: 99 };
+  const forgedDepth = { ...valid, cellDepth: 99 };
+  const wrongPlane = { ...valid, plane: "xy" };
+  assert.throws(() => mapTabletopCell(forgedWidth, { cellId: "x", row: 0, column: 0 }), /derived cell dimensions/);
+  assert.throws(() => resolveTabletopCellAtPoint(forgedDepth, { x: 0, z: 0 }), /derived cell dimensions/);
+  assert.throws(() => mapTabletopCell(wrongPlane, { cellId: "x", row: 0, column: 0 }), /coordinate frame/);
+});
+
+test("rejects accessor-backed and non-plain inputs without invoking getters", () => {
+  let getterCalled = false;
+  const accessorInput = Object.defineProperty({}, "rows", {
+    enumerable: true,
+    get() { getterCalled = true; return 1; }
+  });
+  assert.throws(() => createTabletopGridMapping(accessorInput), /accessors/);
+  assert.equal(getterCalled, false);
+  assert.throws(() => createTabletopGridMapping(Object.create({ rows: 1 })), /plain data object/);
+  assert.throws(() => mapTabletopCell(null, { cellId: "x", row: 0, column: 0 }), /plain data object/);
+});
