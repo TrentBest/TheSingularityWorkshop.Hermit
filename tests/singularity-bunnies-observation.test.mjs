@@ -199,5 +199,7 @@ test("adapter reserves capacity for concurrent first observations", async () => 
   }
   await Promise.all(pending);
   assert.equal(adapter.releaseSession("pending-0"), true);
-  assert.equal((await adapter.observe("pending-overflow")).revision, 1);
+  const replacement = adapter.observe("pending-overflow");
+  resolvers.get("pending-overflow")(observation({ sessionId: "pending-overflow", revision: 1 }));
+  assert.equal((await replacement).revision, 1);
 });
