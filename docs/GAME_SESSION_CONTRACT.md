@@ -59,3 +59,12 @@ The observation JSON uses camel-case field names and these values:
 Supported action types are `reveal-cell`, `toggle-flag`, and `chord-cell`, each with a `{ row, column }` payload. The adapter checks only the visible preconditions: reveal a hidden cell, toggle a hidden/flagged cell, or chord a revealed numbered safe cell. Every proposal copies the observation's `sessionId` and `revision` into the shared envelope.
 
 This is proposal construction and validation only. The host must still authenticate and bind the participant, authorize every invocation, atomically compare the expected revision, deduplicate action IDs, dispatch through GitHackforFun's existing FSM_UserIO authorizer/dispatcher, and reconcile a fresh C# observation. No live transport or gameplay connection is claimed. Tests are in `tests/minesweeper-game-adapter.test.mjs`; run `npm test`.
+
+
+## C# proposal dispatch boundary — 2026-12-19
+
+GitHackforFun now provides an in-process C# consumer for the exact proposal envelope produced here: `MinesweeperParticipantActionProposal` and `MinesweeperParticipantActionDispatcher`. The DTO carries `contractVersion`, `actionId`, `sessionId`, `expectedRevision`, `participantId`, `actionType`, and nested `payload: { row, column }`.
+
+The C# adapter checks the contract version, session identity, and expected revision; requires a host-supplied participant authorizer; maps only the three supported action types into the existing FSM_UserIO semantic intent names; then invokes the existing dispatcher with its separate host policy authorizer. It returns the fresh redacted observation after the decision. The session's synchronous mutation gate serializes compare-and-dispatch for callers using these dispatchers.
+
+The host must still authenticate and bind the participant, durably deduplicate `actionId` before dispatch, own session lifecycle/persistence, and reconcile the returned observation before reporting `verified`. Direct mutation of the public Core game object bypasses the dispatcher gate and is not a supported host path. No network transport or live Hermit runtime connection exists yet. The adapter's `applied` result is not the shared envelope's `verified` status.
