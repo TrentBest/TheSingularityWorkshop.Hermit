@@ -128,9 +128,10 @@ export function validateCapabilityCatalog(value) {
   const capabilities = value.capabilities.map((entry, index) => {
     ownDataObject(entry, "capability " + index);
     const id = text(entry.id, "capability id", 96);
-    if (!ID_PATTERN.test(id) || ids.has(id)) fail("capability ids must be unique stable identifiers.");
-    ids.add(id);
     const shell = text(entry.shell, "capability shell", 64);
+    const scopedIdentity = shell + "\\u0000" + id;
+    if (!ID_PATTERN.test(id) || ids.has(scopedIdentity)) fail("capability ids must be unique stable identifiers within each shell.");
+    ids.add(scopedIdentity);
     const title = text(entry.title, "capability title", 120);
     const description = text(entry.description, "capability description");
     if (!RISK_LEVELS.has(entry.risk)) fail("capability risk must be read-only, reversible, consequential, or external.");
