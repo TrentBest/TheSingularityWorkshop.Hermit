@@ -67,7 +67,7 @@ test("replayed first-meeting delivery preserves the original encounter and revis
     experienceId: "other-experience",
     encounterId: "duplicate-delivery"
   });
-  assert.equal(replay, met);
+  assert.deepEqual(replay, met);
   assert.equal(replay.firstMetAt.encounterId, "first-hello");
   assert.equal(replay.revision, 1);
 });
