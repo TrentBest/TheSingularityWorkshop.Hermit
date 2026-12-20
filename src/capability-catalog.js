@@ -129,7 +129,7 @@ export function validateCapabilityCatalog(value) {
     ownDataObject(entry, "capability " + index);
     const id = text(entry.id, "capability id", 96);
     const shell = text(entry.shell, "capability shell", 64);
-    const scopedIdentity = shell + "\\u0000" + id;
+    const scopedIdentity = JSON.stringify([shell, id]);
     if (!ID_PATTERN.test(id) || ids.has(scopedIdentity)) fail("capability ids must be unique stable identifiers within each shell.");
     ids.add(scopedIdentity);
     const title = text(entry.title, "capability title", 120);
