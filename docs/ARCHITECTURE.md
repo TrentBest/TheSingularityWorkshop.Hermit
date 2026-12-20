@@ -212,7 +212,11 @@ A green build is not proof of correct authorization. A successful inference requ
 5. What is shared across shells, and what remains local to each host?
 6. How should multiple Hermit instances coordinate without sharing authority or private context?
 
-## 12. Implemented deterministic runtime slice (development)
+## 12. Five-host portability boundary
+
+The consumer-side shell labels are `anyapp`, `webapp`, `myvr`, `serverapp` and `consoleapp`. They share the declarative capability catalog and host-owned dispatcher contracts; each host supplies its own capabilities, trusted handlers, identity, policy and approval. The same capability ID does not transfer authority between shells. This is a tested provider-neutral contract, not evidence of five production host integrations. Canonical session/Experience manifests remain owned by Experiences, composition by FSM_COS, and execution by FSM_Execution. See [Five-host convergence](FIVE_HOST_CONVERGENCE.md).
+
+## 13. Implemented deterministic runtime slice (development)
 
 The first executable slice lives in `src/hermit-runtime.js` and is intentionally independent of the Pages neural-network lesson.
 
