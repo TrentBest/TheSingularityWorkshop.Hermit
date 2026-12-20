@@ -30,7 +30,7 @@ Hermit needs to discover what the current shell can actually present and do. A b
 
 `src/capability-catalog.js` provides:
 
-- `validateCapabilityCatalog(catalog)` — validates version 1, stable unique IDs, bounded descriptions/examples, risk and approval metadata, optional scalar-only input schemas, and presentation hints. The returned snapshot is frozen.
+- `validateCapabilityCatalog(catalog)` — validates version 1, stable IDs unique within each shell (the same ID may be reused by another shell for the same shared meaning), bounded descriptions/examples, risk and approval metadata, optional scalar-only input schemas, and presentation hints. The returned snapshot is frozen.
 - `discoverCapabilities(catalog, shell)` — returns only entries declared for the active shell.
 - `findCapability(catalog, shell, id)` — resolves an ID only within that shell.
 - `validateCapabilityInput(catalog, shell, id, input)` — validates untrusted arguments against the selected capability's declared schema, rejects unknown/missing properties, accessors, symbols, wrong scalar types, bounds and enum violations, then returns a detached frozen snapshot.
@@ -38,7 +38,7 @@ Hermit needs to discover what the current shell can actually present and do. A b
 
 The next boundary is [`CAPABILITY_DISPATCH.md`](CAPABILITY_DISPATCH.md): the host-owned dispatcher validates inputs, requires host authorization on every invocation, requires approval when either host policy or catalog metadata says so, and invokes only host-injected handlers. Catalog metadata never grants permission or supplies executable code.
 
-The schema is intentionally a small supported subset, not a general JSON Schema engine. `validateCapabilityInput` is the argument gate before a trusted host adapter is called; it is not an authorization decision. Unknown fields and schema keywords fail closed. Catalogs are bounded to 64 entries; examples to 8 per entry; input properties to 32. Argument validation accepts only own data properties and returns a frozen copy so host adapters do not receive the caller's mutable object. Capability descriptions contain no handler, callback, URL, script, or executable payload.
+The schema is intentionally a small supported subset, not a general JSON Schema engine. Capability identity is scoped by the pair `(shell, id)`: two hosts may advertise the same stable ID to represent the same portable semantic capability, while duplicate IDs inside one shell are rejected. `validateCapabilityInput` is the argument gate before a trusted host adapter is called; it is not an authorization decision. Unknown fields and schema keywords fail closed. Catalogs are bounded to 64 entries; examples to 8 per entry; input properties to 32. Argument validation accepts only own data properties and returns a frozen copy so host adapters do not receive the caller's mutable object. Capability descriptions contain no handler, callback, URL, script, or executable payload.
 
 ## Authority boundary
 
