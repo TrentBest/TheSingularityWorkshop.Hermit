@@ -24,6 +24,10 @@ Hermit's Checkers engine and game-session adapters already provide deterministic
 
 Hermit is also being developed as a visitor's guide through the Workshop repository and experience ecosystem. The first deterministic, source-pinned recommendation contract is documented in [Hermit's repository guide](docs/REPOSITORY_GUIDE.md) and tracked in [issue #18](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/18). A trusted host must supply the current repository catalog; Hermit does not yet crawl GitHub or claim an omniscient, always-current directory. The preferred SURPS-shop introduction and “show you around” encounter is being authored by StoryBuilder in [#57](https://github.com/TrentBest/StoryBuilder/issues/57).
 
+## Five-host convergence
+
+Hermit's consumer-side host contract now explicitly covers AnyApp, WebApp, MyVR, ServerApp and optional ConsoleApp. The provider-neutral catalog and dispatcher are tested across all five shell labels with independent host authority; production host integrations and canonical manifest loading remain separate work. See [Five-host convergence](docs/FIVE_HOST_CONVERGENCE.md) and [Hermit #21](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/21).
+
 ## What Hermit owns
 
 - Task orchestration, planning and bounded reasoning.
