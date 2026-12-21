@@ -238,7 +238,7 @@ Use the existing, verified SingularitySFX → CreatorNetwork integration as the 
 
 #### Executable evidence handoff
 
-The first-principles lesson now has a source-pinned CI path rather than a hand-authored success story:
+The first-principles lesson now has a source-pinned CI path rather than a hand-authored success story. It pins SingularitySFX at `60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a` and CreatorNetwork at `934e69f364e454faf0bfba188915adca2e65db62`:
 
 - CreatorNetwork's `SfxToCreatorProjectRevisionTests` runs the real SingularitySFX source pinned to `60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a`. It renders the 440 Hz sine, applies the seven named DSP stages in order, encodes mono PCM16 WAV, uploads the bytes to a local Creator Node, commits an immutable creator-project revision, replays the same commit, and independently reads the bytes back.
 - When `SINGULARITY_SFX_EVIDENCE_PATH` is supplied by the trusted CI host, that integration test emits a bounded JSON evidence report containing the exact input descriptor/digest, source revision, processing order, WAV metadata/digest, CreatorNetwork project revision, replay result, and independent read-back digest. It does not export audio bytes, credentials, or a public asset URL.
