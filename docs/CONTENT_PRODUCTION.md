@@ -217,3 +217,42 @@ Production event `occurredAt` values must be ISO 8601 date-times with an explici
 ### Bounded inference execution details
 
 The core inference evidence envelope has a strict allowlist: model identity/revision, input/output/trace SHA-256 digests, the explicit `inference` execution kind, optional exact six-repository source revisions, and optional `executionDetails`. The latter is a separate, exact-shape reach-evaluation record: numeric adapter/observation schema versions, scenario and episode IDs, seed and step indices, finite numeric vectors for inputs/proposals/accepted/achieved state, positive finite correction/time bounds, and explicit trace metadata plus a four-field non-negative timing diagnostic record (validation, inference, command mapping, and Gestures advance ticks). Unknown nested fields, non-finite vector values, and malformed execution metadata are rejected. This preserves the browser reach lab's inspectable measurements without making the general inference envelope an unrestricted evidence bag.
+
+
+## Workshop teaching program — Hermit learns by making, then teaches
+
+**Coordination:** [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) · [CreatorNetwork #1](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/1) · [SingularitySFX #5](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/issues/5) · [SingularitySFX #4](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/issues/4)
+
+The long-term editorial objective is to teach people how to make things across the Workshop by having Hermit actually make them. Hermit is a persistent creator/teacher: it explains the problem, discovers the relevant domain tools, performs a bounded real task, shows the inputs and outputs, explains failures and trade-offs, and publishes a reviewable lesson. The content should be useful as a tutorial, field note, narrated episode, podcast/video script, or interactive learning experience without forcing every lesson into a video-first format.
+
+### First episode: make a sound from first principles
+
+Use the existing, verified SingularitySFX → CreatorNetwork integration as the first concrete demonstration. The episode should walk through:
+
+1. **Choose a sound objective.** State the desired result and the measurable constraints before rendering.
+2. **Select a real source model.** Demonstrate an implemented source such as sine, harmonic, seeded-noise, or swept-sine generation. Explain its actual parameters and limits.
+3. **Shape the signal.** Apply the supported ordered offline processing stages, such as ADSR envelope, gain, tremolo, and the available biquad filters. Explain stage order and units.
+4. **Encode the artifact.** Produce the supported mono PCM16 RIFF/WAVE output and report sample rate, frame count, format, byte length, and SHA-256 digest.
+5. **Preserve creative lineage.** Pass the exact SFX output through the existing CreatorNetwork local integration path and show the immutable project-revision record, specialist tool/source revision, independent byte/digest read-back, and idempotent replay evidence.
+6. **Teach the limits.** Explicitly distinguish offline synthesis from live recording, device capture, playback, real-time scheduling, a complete DAW, or measured-venue simulation. Do not imply capabilities the exact source revision and tests do not prove.
+
+SFX remains authoritative for sound models, synthesis, DSP and encoding. CreatorNetwork remains authoritative for creator projects, immutable revisions, rights/provenance declarations and publication. Hermit owns the lesson plan consumed from StoryBuilder where applicable, orchestration, narration, draft revisions and evidence aggregation. StoryBuilder owns canonical story/episode identities and beats. The trusted host owns capability registration, consent, authorization, budgets, durable workflow execution and artifact storage.
+
+### Repeatable curriculum
+
+After the first SFX lesson, expand by following real Workshop capabilities rather than inventing a fixed marketing syllabus. Candidate lesson families include:
+- making and inspecting sound, instruments, and acoustic spaces;
+- building a small simulation and measuring what actually happened;
+- creating a visual/diagram from a domain-owned artifact;
+- composing a playable Experience from existing MicroBundles;
+- creating a game, world contribution, or interactive tutorial;
+- researching a technical question and separating source facts, experiments, and interpretation;
+- packaging, revising, rights-reviewing, and distributing creator work.
+
+Each lesson should include a learner outcome, prerequisite knowledge, exact source revisions, tool/capability versions, reproducible inputs, actual outputs, tests or verification evidence, limitations, and a small exercise the learner can try. Where a step is only a proposal or illustration, label it as such. Never claim Hermit performed a tool action unless the host supplied the corresponding invocation and result evidence.
+
+### Publication and distribution gates
+
+The first deliverable is a complete, reviewable, unpublished lesson draft with source links and exact artifact lineage. Reuse Hermit's existing immutable creator journal/review and local CreatorNetwork adapter; do not create another publication DTO or a parallel media pipeline. Human creator review, resource-scoped rights review, host authorization and explicit publication approval remain required. The current local adapter is private/create-only and loopback-only; it is not public distribution. Public hosting, discovery, production identity/audience enforcement, general media rendering and independent rights verification remain separate implementation gates.
+
+The editorial ambition is broad—teach how to do everything—but each individual lesson must remain narrow, reproducible, source-grounded and honest about what is implemented today.
