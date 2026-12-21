@@ -56,7 +56,11 @@ function validateEvidence(input) {
   if (typeof input.sourceRevision !== "string" || !/^[a-f0-9]{64}$/.test(input.sourceRevision)) {
     throw new TypeError("SingularitySFX source revision must be a full SHA-256 Git object ID.");
   }
-  if (typeof input.creatorNetworkSourceRevision !== "string" || !/^[a-f0-9]{40}$/.test(input.creatorNetworkSourceRevision)) {\n    throw new TypeError("CreatorNetwork source revision must be a full lowercase Git commit SHA.");\n  }\n  const creatorNetworkSourceRevision = input.creatorNetworkSourceRevision;\n  const inputDescriptor = text(input.inputDescriptor, "Input descriptor", 1200);
+  if (typeof input.creatorNetworkSourceRevision !== "string" || !/^[a-f0-9]{40}$/.test(input.creatorNetworkSourceRevision)) {
+    throw new TypeError("CreatorNetwork source revision must be a full lowercase Git commit SHA.");
+  }
+  const creatorNetworkSourceRevision = input.creatorNetworkSourceRevision;
+  const inputDescriptor = text(input.inputDescriptor, "Input descriptor", 1200);
   const inputDigest = digest(input.inputDigest, "Input digest");
   const calculatedInputDigest = "sha-256:" + createHash("sha256").update(inputDescriptor, "utf8").digest("hex");
   if (inputDigest !== calculatedInputDigest) throw new TypeError("Input descriptor digest does not match the supplied parameters.");
@@ -84,6 +88,7 @@ function validateEvidence(input) {
   return Object.freeze({
     occurredAt,
     sourceRevision: input.sourceRevision,
+    creatorNetworkSourceRevision,
     inputDescriptor,
     inputDigest,
     sampleRateHz: input.sampleRateHz,
@@ -192,6 +197,7 @@ export function createHermitSfxFirstPrinciplesLesson({ evidence, draftId } = {})
           proof.projectId + " revision " + proof.projectRevision + "; a fresh read-back matched SHA-256 " +
           proof.artifactDigest + ", and replaying the same commit returned " + proof.replayStatus +
           ". The tested SingularitySFX source revision is " + proof.sourceRevision +
+ and CreatorNetwork source revision " + proof.creatorNetworkSourceRevision +
           ". This proves offline synthesis, processing, WAV encoding, local project storage, integrity read-back, and idempotent revision commit. It does not prove live recording, device playback, real-time processing, public distribution, or a complete DAW."
       }
     ]
