@@ -363,3 +363,32 @@ test("failed tool results cannot be described as verified", () => {
     plan: plan(), events: [invocation, result, verification]
   }), /cannot be marked verified/);
 });
+
+
+test("tool results and verification cannot cross production-segment boundaries", () => {
+  const invocation = {
+    eventId: "segment-invoke", sequence: 1, kind: "tool-invocation", segmentId: "experiment",
+    occurredAt: "2026-12-08T00:00:00.000Z", summary: "Render the diagram.",
+    evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", inputDigest: digest }
+  };
+  const result = {
+    eventId: "segment-result", sequence: 2, kind: "tool-result", segmentId: "opening",
+    occurredAt: "2026-12-08T00:00:01.000Z", summary: "The renderer returned an SVG.",
+    causationId: "segment-invoke", outcome: "succeeded",
+    evidence: { capabilityId: "diagram.render", capabilityVersion: "1.0.0", inputDigest: digest,
+      artifactRefs: [{ artifactId: "svg-1", artifactType: "image/svg+xml", revision: "1", digest }] }
+  };
+  assert.throws(() => createHermitContentProductionJournal({
+    plan: plan(), events: [invocation, result]
+  }), /same production segment/);
+
+  const sameSegmentResult = { ...result, segmentId: "experiment" };
+  const crossSegmentVerification = {
+    eventId: "segment-verification", sequence: 3, kind: "verification", segmentId: "opening",
+    occurredAt: "2026-12-08T00:00:02.000Z", summary: "Verify the returned SVG.",
+    causationId: "segment-result", outcome: "verified"
+  };
+  assert.throws(() => createHermitContentProductionJournal({
+    plan: plan(), events: [invocation, sameSegmentResult, crossSegmentVerification]
+  }), /same production segment/);
+});
