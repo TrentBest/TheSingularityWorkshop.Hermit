@@ -71,10 +71,11 @@ export function createMusicResponsePolicy(options) {
   let latestRevision = 0;
   return Object.freeze({
     evaluate(value) {
-      if (!value || !Number.isSafeInteger(value.revision) || value.revision <= latestRevision) return null;
-      const response = evaluateMusicObservation(value, options);
+      const observation = validateMusicObservation(value);
+      if (!observation || observation.revision <= latestRevision) return null;
+      const response = evaluateMusicObservation(observation, options);
       if (!response) return null;
-      latestRevision = value.revision;
+      latestRevision = observation.revision;
       return response;
     },
     get latestRevision() {
