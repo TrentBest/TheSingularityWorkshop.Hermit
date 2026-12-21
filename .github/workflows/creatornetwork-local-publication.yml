@@ -25,6 +25,18 @@ jobs:
           ref: development
           path: CreatorNetwork
 
+      - name: Check out the exact SingularitySFX source used by the creator proof
+        uses: actions/checkout@v4
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: init.defaultObjectFormat
+          GIT_CONFIG_VALUE_0: sha256
+        with:
+          repository: TrentBest/TheSingularityWorkshop.SingularitySFX
+          ref: 60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a
+          path: CreatorNetwork/dependencies/TheSingularityWorkshop.SingularitySFX
+          persist-credentials: false
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -34,6 +46,23 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+
+      - name: Run the source-pinned SingularitySFX → CreatorNetwork project proof
+        env:
+          SINGULARITY_SFX_EVIDENCE_PATH: ${{ runner.temp }}/sfx-creator-proof.json
+        run: dotnet test CreatorNetwork/tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false
+
+      - name: Turn verified SFX output into Hermit's unpublished tutorial draft
+        run: node scripts/create-sfx-first-principles-draft.mjs "$RUNNER_TEMP/sfx-creator-proof.json" "$RUNNER_TEMP/sfx-first-principles-draft.md"
+
+      - name: Preserve the generated lesson and its source evidence for creator review
+        uses: actions/upload-artifact@v4
+        with:
+          name: hermit-sfx-first-principles-lesson
+          path: |
+            ${{ runner.temp }}/sfx-creator-proof.json
+            ${{ runner.temp }}/sfx-first-principles-draft.md
+          if-no-files-found: error
 
       - name: Build the existing CreatorNetwork Node
         run: dotnet build CreatorNetwork/src/CreatorNetwork.Node/CreatorNetwork.Node.csproj --configuration Release
