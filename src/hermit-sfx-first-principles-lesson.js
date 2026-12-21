@@ -37,7 +37,7 @@ function text(value, label, maximum = 200) {
 function validateEvidence(input) {
   record(input, "SingularitySFX proof");
   const keys = [
-    "schema", "occurredAt", "sourceRevision", "inputDescriptor", "inputDigest",
+    "schema", "occurredAt", "sourceRevision", "creatorNetworkSourceRevision", "inputDescriptor", "inputDigest",
     "sampleRateHz", "frequencyHz", "durationSeconds", "amplitude", "phaseRadians",
     "stageIds", "frameCount", "contentType", "byteLength", "artifactId",
     "artifactDigest", "readBackDigest", "projectId", "projectRevision",
@@ -56,7 +56,7 @@ function validateEvidence(input) {
   if (typeof input.sourceRevision !== "string" || !/^[a-f0-9]{64}$/.test(input.sourceRevision)) {
     throw new TypeError("SingularitySFX source revision must be a full SHA-256 Git object ID.");
   }
-  const inputDescriptor = text(input.inputDescriptor, "Input descriptor", 1200);
+  if (typeof input.creatorNetworkSourceRevision !== "string" || !/^[a-f0-9]{40}$/.test(input.creatorNetworkSourceRevision)) {\n    throw new TypeError("CreatorNetwork source revision must be a full lowercase Git commit SHA.");\n  }\n  const creatorNetworkSourceRevision = input.creatorNetworkSourceRevision;\n  const inputDescriptor = text(input.inputDescriptor, "Input descriptor", 1200);
   const inputDigest = digest(input.inputDigest, "Input digest");
   const calculatedInputDigest = "sha-256:" + createHash("sha256").update(inputDescriptor, "utf8").digest("hex");
   if (inputDigest !== calculatedInputDigest) throw new TypeError("Input descriptor digest does not match the supplied parameters.");
