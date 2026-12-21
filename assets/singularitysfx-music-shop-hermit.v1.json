@@ -1,0 +1,312 @@
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "80000000-0000-4000-8000-000000000001",
+  "sceneId": "80000000-0000-4000-8000-000000000002",
+  "sceneRevisionId": "80000000-0000-4000-8000-000000000003",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "SingularitySFX Music Shop — Hermit's Signal Foundry Welcome",
+  "location": "SingularitySFX Music Shop / Signal Foundry",
+  "placeId": null,
+  "purpose": "Welcome visitors to the Music Shop, orient them to browser-reference instruments and visitor-controlled local recording, and offer a truthful bridge from experimentation to a private creator draft.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "80000000-0000-4000-8000-000000000100",
+      "sequence": 1,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The Music Shop threshold opens into the Signal Foundry. The visitor may look around, skip the guided sequence, or leave at any time.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the entrance, with the instrument stations and recording booth visible.",
+      "emotionalTone": "Curiosity",
+      "captureNote": "Authored proposal only. Browser instrument behavior, microphone permission, recording lifecycle, completed takes, downloads, creator persistence, rights status, and publication are host/domain observations. Do not claim any such outcome without exact evidence.",
+      "intent": "Establish a welcoming destination without implying that the visitor has activated any device.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "80000000-0000-4000-8000-000000001000",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Welcome to the Music Shop. Nothing here starts recording until you choose it.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "80000000-0000-4000-8000-000000001001",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A music-shop interior has several instrument stations and a separate recording booth; all areas remain independently explorable.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000101",
+      "sequence": 2,
+      "kind": "dialogue",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit approaches as the shop steward, pauses at a comfortable distance, and offers orientation. Recognition is based only on host-provided session context; absent that context, he gives a neutral welcome.",
+      "reaction": null,
+      "dialogue": "Welcome in. I'm Hermit, the shop steward. Want a quick tour, or shall we follow your curiosity?",
+      "poseOrPosition": "Near the entrance, leaving a clear path to the stations.",
+      "emotionalTone": "Warm, curious",
+      "captureNote": "Authored proposal only. Browser instrument behavior, microphone permission, recording lifecycle, completed takes, downloads, creator persistence, rights status, and publication are host/domain observations. Do not claim any such outcome without exact evidence.",
+      "intent": "Introduce Hermit as a guide, not an authority over host capabilities.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "80000000-0000-4000-8000-000000001002",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Welcome in. I'm Hermit, the shop steward. Want a quick tour, or shall we follow your curiosity?",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "80000000-0000-4000-8000-000000001003",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Hermit stands near the entrance. A text greeting and an optional spoken version convey the same welcome.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000102",
+      "sequence": 3,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit points out the browser-reference instrument stations and distinguishes playful demonstrations from production SFX rendering. The visitor chooses whether to approach a station.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the instrument-station aisle.",
+      "emotionalTone": "Playful",
+      "captureNote": "Authored proposal only. Browser instrument behavior, microphone permission, recording lifecycle, completed takes, downloads, creator persistence, rights status, and publication are host/domain observations. Do not claim any such outcome without exact evidence.",
+      "intent": "Orient the visitor while making the technical boundary explicit.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "80000000-0000-4000-8000-000000001004",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "These are browser-reference instruments—perfect for trying ideas. They aren't the production SFX renderer.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "80000000-0000-4000-8000-000000001005",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Several instrument stations are labelled as browser-reference demonstrations; no production-render claim is made.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000103",
+      "sequence": 4,
+      "kind": "dialogue",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit suggests one small experiment: compare two notes, a rhythm, or a short phrase, then notice what changed. He does not claim a sound was generated until the host reports an actual interaction.",
+      "reaction": null,
+      "dialogue": "Try two notes, then change one thing. Listen for what your change actually does.",
+      "poseOrPosition": "Beside a visitor-selected instrument station.",
+      "emotionalTone": "Encouraging",
+      "captureNote": "Authored proposal only. Browser instrument behavior, microphone permission, recording lifecycle, completed takes, downloads, creator persistence, rights status, and publication are host/domain observations. Do not claim any such outcome without exact evidence.",
+      "intent": "Invite a low-pressure experiment while keeping observed results separate from authored suggestions.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "80000000-0000-4000-8000-000000001006",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Try two notes, then change one thing. Listen for what your change actually does.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "80000000-0000-4000-8000-000000001007",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The visitor may choose a simple note or rhythm experiment, or skip it; no sound is required.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000104",
+      "sequence": 5,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor",
+      "action": "If the visitor chooses the recording booth, the host presents the microphone permission and recording controls. Recording begins only after the visitor's explicit action and successful host permission.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the recording booth controls.",
+      "emotionalTone": "Careful agency",
+      "captureNote": "Authored proposal only. Browser instrument behavior, microphone permission, recording lifecycle, completed takes, downloads, creator persistence, rights status, and publication are host/domain observations. Do not claim any such outcome without exact evidence.",
+      "intent": "Make capture permission and recording lifecycle host-owned and visitor-controlled.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "80000000-0000-4000-8000-000000001008",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The booth is yours to control. You decide whether to grant microphone access and when to record.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "80000000-0000-4000-8000-000000001009",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The recording booth exposes permission, record, stop, playback, and download controls with text labels.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000105",
+      "sequence": 6,
+      "kind": "reaction",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit waits for host-observed recording completion. If permission is denied, unavailable, or recording is skipped, he offers a text-only field-note path instead. He never infers a take from silence or dialogue.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Beside the booth, without obstructing controls.",
+      "emotionalTone": "Respectful patience",
+      "captureNote": "Authored proposal only. Browser instrument behavior, microphone permission, recording lifecycle, completed takes, downloads, creator persistence, rights status, and publication are host/domain observations. Do not claim any such outcome without exact evidence.",
+      "intent": "Provide an honest alternate path for unavailable or declined capture.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "80000000-0000-4000-8000-000000001010",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "No recording? No problem. We can write down what you tried instead.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "80000000-0000-4000-8000-000000001011",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A completed local take may be played or downloaded by the visitor; if capture is unavailable, a text field note remains available.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000106",
+      "sequence": 7,
+      "kind": "narration",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit offers to turn the visitor's own description and any explicitly supplied take metadata into a private field note, tutorial outline, or creator-draft proposal. He labels observations, interpretation, and open questions separately.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At a small creator-notes counter near the booth.",
+      "emotionalTone": "Thoughtful",
+      "captureNote": "Authored proposal only. Browser instrument behavior, microphone permission, recording lifecycle, completed takes, downloads, creator persistence, rights status, and publication are host/domain observations. Do not claim any such outcome without exact evidence.",
+      "intent": "Bridge experimentation to creator work without claiming persistence or inventing evidence.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "80000000-0000-4000-8000-000000001012",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "We can make a draft from what you tell me. I'll keep the observed facts separate from my interpretation.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "80000000-0000-4000-8000-000000001013",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A draft outline can be reviewed as text; its claims identify visitor-provided details or host evidence, and unknowns remain marked.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000107",
+      "sequence": 8,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit points toward CreatorNetwork as the place where a creator may later manage immutable revisions, rights and provenance, and publication. This authored beat does not upload, persist, clear rights, or publish anything.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the exit, with the Music Shop still accessible behind the visitor.",
+      "emotionalTone": "Open-ended invitation",
+      "captureNote": "Authored proposal only. Browser instrument behavior, microphone permission, recording lifecycle, completed takes, downloads, creator persistence, rights status, and publication are host/domain observations. Do not claim any such outcome without exact evidence.",
+      "intent": "End with an accurate handoff and preserve the visitor's control over any later creator action.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "80000000-0000-4000-8000-000000001014",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "When you're ready, CreatorNetwork can help manage a revision and its rights. Nothing leaves this shop just because we talked about it.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "80000000-0000-4000-8000-000000001015",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A sign points to CreatorNetwork as a separate creator workflow; no upload or publication state is implied.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    }
+  ]
+}
