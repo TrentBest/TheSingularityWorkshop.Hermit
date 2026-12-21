@@ -4,6 +4,18 @@
 **Coordination:** [Hermit #13 — observable content creator](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) · [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) · [StoryBuilder #32 — canonical scene/beat contract](https://github.com/TrentBest/StoryBuilder/issues/32) · [StoryBuilder #48 — Hermit first-contact scene](https://github.com/TrentBest/StoryBuilder/issues/48)
 
 
+## Inspecting the first SFX lesson
+
+The first source-pinned SingularitySFX → CreatorNetwork → Hermit proof produces the CI artifact `hermit-sfx-first-principles-lesson` with:
+- `sfx-first-principles-draft.md`: the unpublished text-only lesson and ordered production ledger;
+- `sfx-creator-proof.json`: exact source revisions, synthesis parameters, DSP stage order, WAV metadata, artifact/read-back digests, project revision, and idempotent replay status.
+
+The artifact is currently available from [Hermit integration run #299](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/50721575081). Download and extract it, then open the [local Creator Review viewer](../creator-review.html) from the Hermit Pages experience and select both files together. The viewer validates the evidence locally, displays the draft and source lineage, and never uploads or publishes the files. It also accepts a WAV file in a future package and verifies its SHA-256 digest and byte length before enabling playback.
+
+**Current media limitation:** the present CI artifact contains the Markdown draft and JSON proof only; it does not contain the WAV bytes. The integration test generated the WAV, uploaded it to the local CreatorNetwork Node, independently read it back, and verified the digest, but the bytes are not yet retained in the downloadable review artifact. The viewer therefore reports that playback is unavailable rather than implying that audio is included.
+
+This is a browser-local review aid, not the durable CreatorNetwork library. Revisions remain unpublished pending creator review, rights review, trusted-host authorization, and explicit publication approval.
+
 ## Purpose
 
 Hermit should create useful, entertaining, technically honest content by using the Workshop's real building blocks. It should be able to make a podcast/tutorial about a technology while demonstrating that technology, then turn the result into a reviewable episode draft.
