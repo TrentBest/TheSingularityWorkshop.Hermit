@@ -132,6 +132,9 @@ jobs:
           test -s _site/assets/hermit-checkers.js
           test -s _site/assets/hermit-chess.js
           test -s _site/assets/hermit-creator-workbench.js
+          test -s _site/assets/hermit-storybuilder-scene-panel.js
+          test -s _site/assets/singularitysfx-music-shop-hermit.v1.json
+          test -s _site/src/hermit-storybuilder-scene.js
           test -s _site/assets/hermit-production-export.js
           test -s _site/src/checkers-game.js
           test -s _site/src/chess-game.js
