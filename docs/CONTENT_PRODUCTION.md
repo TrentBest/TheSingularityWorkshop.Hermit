@@ -236,6 +236,17 @@ Use the existing, verified SingularitySFX → CreatorNetwork integration as the 
 5. **Preserve creative lineage.** Pass the exact SFX output through the existing CreatorNetwork local integration path and show the immutable project-revision record, specialist tool/source revision, independent byte/digest read-back, and idempotent replay evidence.
 6. **Teach the limits.** Explicitly distinguish offline synthesis from live recording, device capture, playback, real-time scheduling, a complete DAW, or measured-venue simulation. Do not imply capabilities the exact source revision and tests do not prove.
 
+#### Executable evidence handoff
+
+The first-principles lesson now has a source-pinned CI path rather than a hand-authored success story:
+
+- CreatorNetwork's `SfxToCreatorProjectRevisionTests` runs the real SingularitySFX source pinned to `60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a`. It renders the 440 Hz sine, applies the seven named DSP stages in order, encodes mono PCM16 WAV, uploads the bytes to a local Creator Node, commits an immutable creator-project revision, replays the same commit, and independently reads the bytes back.
+- When `SINGULARITY_SFX_EVIDENCE_PATH` is supplied by the trusted CI host, that integration test emits a bounded JSON evidence report containing the exact input descriptor/digest, source revision, processing order, WAV metadata/digest, CreatorNetwork project revision, replay result, and independent read-back digest. It does not export audio bytes, credentials, or a public asset URL.
+- `src/hermit-sfx-first-principles-lesson.js` validates that report against the known demonstrator parameters, ordered DSP stages, WAV frame/byte arithmetic, pinned SFX source, digest equality, first project revision, and idempotent replay. It then uses Hermit's existing production plan, event journal, and creator-draft factories to create an evidence-linked, unpublished tutorial.
+- `scripts/create-sfx-first-principles-draft.mjs` writes the resulting Markdown draft. The Hermit × CreatorNetwork workflow preserves the evidence JSON and draft as a review artifact so the creator can inspect the exact run.
+
+This is a CI-backed integration demonstration, not a live production tool session. The WAV is generated and verified by the integration test; the Hermit adapter consumes that test's evidence report. The resulting lesson remains unpublished, and creator review, rights review, host authorization, and explicit publication approval are still required. It does not claim live recording, device playback, real-time audio, or a complete DAW.
+
 SFX remains authoritative for sound models, synthesis, DSP and encoding. CreatorNetwork remains authoritative for creator projects, immutable revisions, rights/provenance declarations and publication. Hermit owns the lesson plan consumed from StoryBuilder where applicable, orchestration, narration, draft revisions and evidence aggregation. StoryBuilder owns canonical story/episode identities and beats. The trusted host owns capability registration, consent, authorization, budgets, durable workflow execution and artifact storage.
 
 ### Repeatable curriculum
