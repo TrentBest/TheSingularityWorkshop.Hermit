@@ -42,7 +42,7 @@ test("verified SFX and CreatorNetwork evidence becomes an unpublished evidence-l
   assert.equal(result.draft.format, "tutorial");
   assert.equal(result.draft.publication.status, "not-published");
   assert.match(result.draft.body, /440 Hz/);
-  assert.match(result.draft.body, /6,000 mono frames/);
+  assert.match(result.draft.body, /6000 mono frames/);
   assert.match(result.draft.body, /does not prove live recording/);
   assert.match(result.draft.body, /creatornetwork\.singularitysfx\.project-revision-proof/);
 });
