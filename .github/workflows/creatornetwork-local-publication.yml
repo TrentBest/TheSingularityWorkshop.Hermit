@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: TrentBest/TheSingularityWorkshop.CreatorNetwork
-          ref: development
+          ref: 934e69f364e454faf0bfba188915adca2e65db62
           path: CreatorNetwork
 
       - name: Check out the exact SingularitySFX source used by the creator proof
@@ -50,6 +50,7 @@ jobs:
       - name: Run the source-pinned SingularitySFX → CreatorNetwork project proof
         env:
           SINGULARITY_SFX_EVIDENCE_PATH: ${{ runner.temp }}/sfx-creator-proof.json
+          CREATORNETWORK_SOURCE_REVISION: 934e69f364e454faf0bfba188915adca2e65db62
         run: dotnet test CreatorNetwork/tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false
 
       - name: Turn verified SFX output into Hermit's unpublished tutorial draft
