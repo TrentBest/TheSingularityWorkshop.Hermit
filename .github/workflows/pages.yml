@@ -99,6 +99,7 @@ jobs:
       - name: Verify the runtime, playground, and learning modules
         run: |
           npm test
+          node --test tests/hermit-surps-shopping-vlog.test.mjs
           node examples/deterministic-inspection.mjs
           node --test tests/checkers-game.test.mjs
 
@@ -135,8 +136,11 @@ jobs:
           test -s _site/assets/hermit-chess.js
           test -s _site/assets/hermit-creator-workbench.js
           test -s _site/assets/hermit-storybuilder-scene-panel.js
+          test -s _site/assets/hermit-surps-shopping-vlog-panel.js
+          test -s _site/assets/surps-shop-to-table-hermit.v1.json
           test -s _site/assets/singularitysfx-music-shop-hermit.v1.json
           test -s _site/src/hermit-storybuilder-scene.js
+          test -s _site/tests/fixtures/surps-shop-to-table-hermit.v1.json
           test -s _site/assets/hermit-production-export.js
           test -s _site/src/checkers-game.js
           test -s _site/src/chess-game.js
