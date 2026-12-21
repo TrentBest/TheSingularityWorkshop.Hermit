@@ -18,6 +18,7 @@ export function validateLessonEvidence(value) {
   return errors;
 }
 
+if (typeof document !== "undefined") {
 function node(tag, text, className) {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = String(text);
@@ -106,3 +107,4 @@ fileInput?.addEventListener("change", async () => {
     status.className = "bad";
   }
 });
+}
