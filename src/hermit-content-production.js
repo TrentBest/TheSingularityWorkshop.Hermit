@@ -370,16 +370,17 @@ export function createHermitContentProductionJournal({ plan, events = [] } = {})
     if (event.kind === "tool-result") {
       const invocation = byId.get(event.causationId);
       if (invocation?.kind !== "tool-invocation" ||
+          invocation.segmentId !== event.segmentId ||
           invocation.evidence.capabilityId !== event.evidence.capabilityId ||
           invocation.evidence.capabilityVersion !== event.evidence.capabilityVersion ||
           invocation.evidence.inputDigest !== event.evidence.inputDigest) {
-        throw new TypeError("Tool result must match its exact preceding capability invocation.");
+        throw new TypeError("Tool result must match its exact preceding capability invocation in the same production segment.");
       }
     }
     if (event.kind === "verification") {
       const result = byId.get(event.causationId);
-      if (result?.kind !== "tool-result") {
-        throw new TypeError("Verification must reference a preceding tool result.");
+      if (result?.kind !== "tool-result" || result.segmentId !== event.segmentId) {
+        throw new TypeError("Verification must reference a preceding tool result in the same production segment.");
       }
       if (event.outcome === "verified" && result.outcome !== "succeeded") {
         throw new TypeError("A failed or cancelled tool result cannot be marked verified.");
