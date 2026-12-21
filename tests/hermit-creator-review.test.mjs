@@ -11,6 +11,7 @@ const valid = {
   stageIds: ["adsr-envelope","linear-gain","tremolo","low-pass","high-pass","band-pass","notch"],
   frameCount: 6000, contentType: "audio/wav", byteLength: 12044,
   artifactId: "hermit-tone-440hz-pcm16",
+  inputDigest: "sha-256:cb320db28b3fa149cf419e47e753278500120a4b5e6c292cd19bc754a12fd9cd",
   artifactDigest: "sha-256:5bc94eff77aff970a9d7eb12e10462c1da8a0287f5e98d04e3e4b4334d06ce5e",
   readBackDigest: "sha-256:5bc94eff77aff970a9d7eb12e10462c1da8a0287f5e98d04e3e4b4334d06ce5e",
   projectId: "hermit-audio-proof", projectRevision: 1, operationId: "sfx-render-and-encode-001", replayStatus: "Replayed"
