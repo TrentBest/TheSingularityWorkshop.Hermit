@@ -11,6 +11,7 @@ const proof = () => ({
   schema: "singularitysfx.creator-project-proof/1",
   occurredAt: "2026-12-20T12:00:00.000Z",
   sourceRevision: "1".repeat(64),
+  creatorNetworkSourceRevision: "2".repeat(40),
   inputDescriptor: descriptor,
   inputDigest: digest(descriptor),
   sampleRateHz: 48_000,
@@ -79,4 +80,12 @@ test("rejects an input descriptor whose digest or source revision is not pinned"
   assert.throws(() => createHermitSfxFirstPrinciplesLesson({
     evidence: wrongSource, draftId: "draft:bad-source"
   }), /full SHA-256 Git object ID/);
+});
+
+test("rejects a lesson report without an exact CreatorNetwork source commit", () => {
+  const unpinned = proof();
+  unpinned.creatorNetworkSourceRevision = "development";
+  assert.throws(() => createHermitSfxFirstPrinciplesLesson({
+    evidence: unpinned, draftId: "draft:unpinned-creatornetwork"
+  }), /CreatorNetwork source revision/);
 });
