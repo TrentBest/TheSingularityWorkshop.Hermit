@@ -59,7 +59,7 @@ test("rejects altered DSP order, incorrect metadata, and non-matching independen
   wrongFrames.frameCount += 1;
   assert.throws(() => createHermitSfxFirstPrinciplesLesson({
     evidence: wrongFrames, draftId: "draft:bad-frames"
-  }), /frame and byte counts/);
+  }), /frame and byte-length expectations/);
 
   const wrongReadBack = proof();
   wrongReadBack.readBackDigest = digest("different-bytes");
