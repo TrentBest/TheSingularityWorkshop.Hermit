@@ -148,6 +148,10 @@ The creator journal records immutable revisions and host-attributed review decis
 
 See [the Pages experience guide](docs/PAGES_EXPERIENCE.md) for the scene model, capability boundary, host approval behavior, build assembly, and current limitations.
 
+## Music Shop companion integration
+
+See [Music Shop Companion Integration](docs/MUSIC_SHOP_COMPANION.md) for Hermit's planned steward role in the SingularitySFX destination, current browser-preview limits, and StoryBuilder/CreatorNetwork/host ownership boundaries.
+
 ## Development
 
 The repository follows the Workshop Sith branch policy: `master` and `development` only. Active work and local dependency integration belong on `development`; `master` is the stable line.
