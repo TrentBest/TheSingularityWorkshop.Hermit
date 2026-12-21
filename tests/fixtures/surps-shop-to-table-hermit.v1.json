@@ -1,0 +1,386 @@
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "81000000-0000-4000-8000-000000000001",
+  "sceneId": "81000000-0000-4000-8000-000000000002",
+  "sceneRevisionId": "81000000-0000-4000-8000-000000000003",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "SURPS Shop to Table — Hermit's Shopping Vlog",
+  "location": "Singularity Games Shop, SURPS",
+  "placeId": null,
+  "purpose": "Author one evidence-gated shop-to-table journey and private shopping-vlog proposal without inventing catalogue, dice, basket, checkout, or receipt outcomes.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "81000000-0000-4000-8000-000000000064",
+      "sequence": 1,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The visitor enters the first-person SURPS Singularity Games Shop. Hermit offers a welcome and makes clear this is a simulated Workshop environment.",
+      "reaction": null,
+      "dialogue": "Welcome to the shop. Want to browse together, or explore at your own pace?",
+      "poseOrPosition": null,
+      "emotionalTone": "Curious and visitor-led",
+      "captureNote": "Entry and orientation only; no catalogue availability, ownership, basket, purchase, or runtime capability is inferred. Enter only when the host reports the pinned shop experience is loaded. If unavailable, show a plain text welcome and allow exit. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Entry and orientation only; no catalogue availability, ownership, basket, purchase, or runtime capability is inferred. Transition/failure/alternate behavior: Enter only when the host reports the pinned shop experience is loaded. If unavailable, show a plain text welcome and allow exit. Visitor agency: A low-motion static orientation and text-only greeting are equivalent alternatives.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-00000000012c",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Welcome to the shop. Want to browse together, or explore at your own pace?",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-00000000012d",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 1: The visitor enters the first-person SURPS Singularity Games Shop. Hermit offers a welcome and makes clear this is a simulated Workshop environment. Enter only when the host reports the pinned shop experience is loaded. If unavailable, show a plain text welcome and allow exit.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "81000000-0000-4000-8000-000000000065",
+      "sequence": 2,
+      "kind": "dialogue",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit offers a guided browse of the currently pinned SURPS book catalogue and visible shop layout. He points only to items returned by the host's catalogue projection.",
+      "reaction": null,
+      "dialogue": "Let's start with the shelves. I'll stick to what the shop actually shows us.",
+      "poseOrPosition": null,
+      "emotionalTone": "Curious and visitor-led",
+      "captureNote": "Expected observation: host-provided catalogue projection and visible layout revision. Do not invent miniatures, terrain, stock, prices, or availability. If the catalogue projection is missing or stale, pause item-specific narration and offer a general tour or skip. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Expected observation: host-provided catalogue projection and visible layout revision. Do not invent miniatures, terrain, stock, prices, or availability. Transition/failure/alternate behavior: If the catalogue projection is missing or stale, pause item-specific narration and offer a general tour or skip. Visitor agency: Visitor may browse freely, skip the guide, or request quiet mode.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-00000000012e",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Let's start with the shelves. I'll stick to what the shop actually shows us.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-00000000012f",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 2: Hermit offers a guided browse of the currently pinned SURPS book catalogue and visible shop layout. He points only to items returned by the host's catalogue projection. If the catalogue projection is missing or stale, pause item-specific narration and offer a general tour or skip.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "81000000-0000-4000-8000-000000000066",
+      "sequence": 3,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit invites the visitor to inspect a selected book. Its title, canonical identity, edition, content and availability are read from the SURPS participant-facing projection.",
+      "reaction": null,
+      "dialogue": "This one caught my eye. Let's see what the book actually contains.",
+      "poseOrPosition": null,
+      "emotionalTone": "Curious and visitor-led",
+      "captureNote": "Expected observation: selected catalogue item identity and any returned content/provenance. Opinions must be labelled as Hermit's opinion. If content is unavailable, say so; do not infer contents from a title, cover, or artwork. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Expected observation: selected catalogue item identity and any returned content/provenance. Opinions must be labelled as Hermit's opinion. Transition/failure/alternate behavior: If content is unavailable, say so; do not infer contents from a title, cover, or artwork. Visitor agency: Inspection may be skipped; expose text labels and an accessible content summary when supplied.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-000000000130",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "This one caught my eye. Let's see what the book actually contains.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-000000000131",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 3: Hermit invites the visitor to inspect a selected book. Its title, canonical identity, edition, content and availability are read from the SURPS participant-facing projection. If content is unavailable, say so; do not infer contents from a title, cover, or artwork.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "81000000-0000-4000-8000-000000000067",
+      "sequence": 4,
+      "kind": "narration",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit proposes a playful dice roll as a visual interlude. The host may animate a roll, but only SURPS rule adjudication may produce an authoritative rules result.",
+      "reaction": null,
+      "dialogue": "Fancy a roll? We can watch the dice tumble—but a pretty animation isn't a rules result.",
+      "poseOrPosition": null,
+      "emotionalTone": "Playful",
+      "captureNote": "Expected observation: visual animation state, if any. A rules result requires an exact SURPS adjudication reference from the host. If no dice capability is available, offer a narrated explanation or skip. Never manufacture a roll or adjudication. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Expected observation: visual animation state, if any. A rules result requires an exact SURPS adjudication reference from the host. Transition/failure/alternate behavior: If no dice capability is available, offer a narrated explanation or skip. Never manufacture a roll or adjudication. Visitor agency: Offer reduced-motion/static dice and a text announcement.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-000000000132",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Fancy a roll? We can watch the dice tumble—but a pretty animation isn't a rules result.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-000000000133",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 4: Hermit proposes a playful dice roll as a visual interlude. The host may animate a roll, but only SURPS rule adjudication may produce an authoritative rules result. If no dice capability is available, offer a narrated explanation or skip. Never manufacture a roll or adjudication.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "81000000-0000-4000-8000-000000000068",
+      "sequence": 5,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor",
+      "action": "The visitor may stage currently supported catalogue books at the central tabletop. This is a local presentation selection, not a durable basket, purchase, entitlement, or campaign activation.",
+      "reaction": null,
+      "dialogue": "Let's bring a couple of books over and see how they look together.",
+      "poseOrPosition": null,
+      "emotionalTone": "Curious and visitor-led",
+      "captureNote": "Expected observation: host-confirmed selected book identities and table projection. Current inspected shop documentation describes book staging only. If staging is unsupported or rejected, keep the item in view and explain the limitation without claiming it was collected. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Expected observation: host-confirmed selected book identities and table projection. Current inspected shop documentation describes book staging only. Transition/failure/alternate behavior: If staging is unsupported or rejected, keep the item in view and explain the limitation without claiming it was collected. Visitor agency: Allow undo/remove and skip; provide a list-based equivalent to spatial staging.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-000000000134",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Let's bring a couple of books over and see how they look together.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-000000000135",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 5: The visitor may stage currently supported catalogue books at the central tabletop. This is a local presentation selection, not a durable basket, purchase, entitlement, or campaign activation. If staging is unsupported or rejected, keep the item in view and explain the limitation without claiming it was collected.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "81000000-0000-4000-8000-000000000069",
+      "sequence": 6,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit proposes a tabletop arrangement using only the visitor's host-confirmed staged items. He describes the arrangement as a draft, not an authoritative session composition.",
+      "reaction": null,
+      "dialogue": "Here's a possible setup. We can move things around until it feels right.",
+      "poseOrPosition": null,
+      "emotionalTone": "Curious and visitor-led",
+      "captureNote": "Expected observation: current table projection and exact item identities. Rules activation and durable composition remain separate host/domain operations. If the table projection is unavailable, narrate a text-only proposal without persisting it. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Expected observation: current table projection and exact item identities. Rules activation and durable composition remain separate host/domain operations. Transition/failure/alternate behavior: If the table projection is unavailable, narrate a text-only proposal without persisting it. Visitor agency: Visitor can accept, revise, clear, or skip the arrangement.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-000000000136",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Here's a possible setup. We can move things around until it feels right.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-000000000137",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 6: Hermit proposes a tabletop arrangement using only the visitor's host-confirmed staged items. He describes the arrangement as a draft, not an authoritative session composition. If the table projection is unavailable, narrate a text-only proposal without persisting it.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "81000000-0000-4000-8000-00000000006a",
+      "sequence": 7,
+      "kind": "dialogue",
+      "actorId": null,
+      "actorLabel": "Digiten",
+      "action": "Hermit presents the visitor's selected items to Digiten only if the host exposes an authorized basket and a Digiten handoff capability. Hermit does not purchase, pay, or assert a completed handoff.",
+      "reaction": null,
+      "dialogue": "Digiten, here's the selection the visitor asked us to bring over.",
+      "poseOrPosition": null,
+      "emotionalTone": "Curious and visitor-led",
+      "captureNote": "Expected observation: host-confirmed basket identity and accepted handoff acknowledgement. The currently inspected SURPS shop audit does not establish an authoritative basket or checkout path. If no basket/handoff capability exists, state that checkout is not available in this build and return to browsing/tabletop; do not simulate acceptance. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Expected observation: host-confirmed basket identity and accepted handoff acknowledgement. The currently inspected SURPS shop audit does not establish an authoritative basket or checkout path. Transition/failure/alternate behavior: If no basket/handoff capability exists, state that checkout is not available in this build and return to browsing/tabletop; do not simulate acceptance. Visitor agency: Visitor may cancel or return items; no payment interaction is offered by this authored beat.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-000000000138",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Digiten, here's the selection the visitor asked us to bring over.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-000000000139",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 7: Hermit presents the visitor's selected items to Digiten only if the host exposes an authorized basket and a Digiten handoff capability. Hermit does not purchase, pay, or assert a completed handoff. If no basket/handoff capability exists, state that checkout is not available in this build and return to browsing/tabletop; do not simulate acceptance.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "81000000-0000-4000-8000-00000000006b",
+      "sequence": 8,
+      "kind": "reaction",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit waits while the visitor independently completes any future host-authorized simulated checkout. He does not prompt for real payment data and does not infer payment from animation or dialogue.",
+      "reaction": null,
+      "dialogue": "I'll wait. You stay in control; this is only a simulated Workshop exchange.",
+      "poseOrPosition": null,
+      "emotionalTone": "Curious and visitor-led",
+      "captureNote": "Expected observation: host-reported checkout state for the exact presented basket. No real-money or payment-provider action is permitted. If checkout is absent, denied, failed, stale, or cancelled, remain pre-checkout and offer return-to-table/browse alternatives. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Expected observation: host-reported checkout state for the exact presented basket. No real-money or payment-provider action is permitted. Transition/failure/alternate behavior: If checkout is absent, denied, failed, stale, or cancelled, remain pre-checkout and offer return-to-table/browse alternatives. Visitor agency: Quiet mode suppresses reminders; visitor may dismiss or skip.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-00000000013a",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "I'll wait. You stay in control; this is only a simulated Workshop exchange.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-00000000013b",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 8: Hermit waits while the visitor independently completes any future host-authorized simulated checkout. He does not prompt for real payment data and does not infer payment from animation or dialogue. If checkout is absent, denied, failed, stale, or cancelled, remain pre-checkout and offer return-to-table/browse alternatives.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "81000000-0000-4000-8000-00000000006c",
+      "sequence": 9,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "The post-checkout branch is enabled only by a host-verified committed simulated receipt bound to the exact presented basket and operation. Without that evidence, the vlog cannot claim checkout occurred or start as a post-checkout recap.",
+      "reaction": null,
+      "dialogue": "When the host confirms the exact receipt, we can head back to the table. Until then, we're not calling it a purchase.",
+      "poseOrPosition": null,
+      "emotionalTone": "Curious and visitor-led",
+      "captureNote": "Required technical precondition: authoritative host evidence containing committed simulated receipt identity and exact basket binding. Dialogue, animation, local state, or a generic success flag are insufficient. Missing, rejected, failed, replayed without authoritative confirmation, or mismatched receipt keeps the scene on the pre-checkout branch. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Required technical precondition: authoritative host evidence containing committed simulated receipt identity and exact basket binding. Dialogue, animation, local state, or a generic success flag are insufficient. Transition/failure/alternate behavior: Missing, rejected, failed, replayed without authoritative confirmation, or mismatched receipt keeps the scene on the pre-checkout branch. Visitor agency: Provide an accessible text explanation of why the transition is gated.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-00000000013c",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "When the host confirms the exact receipt, we can head back to the table. Until then, we're not calling it a purchase.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-00000000013d",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 9: The post-checkout branch is enabled only by a host-verified committed simulated receipt bound to the exact presented basket and operation. Without that evidence, the vlog cannot claim checkout occurred or start as a post-checkout recap. Missing, rejected, failed, replayed without authoritative confirmation, or mismatched receipt keeps the scene on the pre-checkout branch.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "81000000-0000-4000-8000-00000000006d",
+      "sequence": 10,
+      "kind": "narration",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "After and only after the receipt gate succeeds, Hermit returns with the confirmed selection and proposes a private shopping-vlog draft. The draft separates observed catalogue/checkout facts, visitor choices, Hermit's opinions, and unknowns; publication remains a separate creator-authorized action.",
+      "reaction": null,
+      "dialogue": "Back at the table! I'll tell the story of what we actually saw, what you chose, and what I thought—without pretending the unknowns are facts.",
+      "poseOrPosition": null,
+      "emotionalTone": "Curious and visitor-led",
+      "captureNote": "Expected observation: exact committed receipt, basket contents, selected catalogue evidence, and any host-confirmed table projection. CreatorNetwork receives a private reviewable draft proposal only. Without receipt evidence, no post-checkout vlog; a separate pre-checkout field note may be offered, clearly labelled as such. Never publish from this scene. Pinned source revisions consumed for authoring: SURPS development commit 7a9b4aad2f675297b85a05273c9c6b59c690d555; shop experience docs/game-store-fps.html blob 9aefbe80a54741fa49a116c9dee34145dc89f5d4; canonical book catalogue docs/assets/game-store-catalog.json blob ecfb0a2f10b81eedb55b81a712e192298c833b66; Hermit development commit fcacd44c7eed047224d847526dcbf879a9430d67; Hermit capability catalog src/capability-catalog.js blob fc2090dbd5fadf9515ba85a0294fb17bdb677bcb. These pins identify inspected source, not proof of live checkout, Digiten handoff, durable basket, stock, ownership, or receipt.",
+      "intent": "Preconditions and expected observations: Expected observation: exact committed receipt, basket contents, selected catalogue evidence, and any host-confirmed table projection. CreatorNetwork receives a private reviewable draft proposal only. Transition/failure/alternate behavior: Without receipt evidence, no post-checkout vlog; a separate pre-checkout field note may be offered, clearly labelled as such. Never publish from this scene. Visitor agency: Visitor may review, edit, discard, or defer the private draft. Text transcript and low-motion recap are available.",
+      "intendedDurationMilliseconds": null,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "81000000-0000-4000-8000-00000000013e",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Back at the table! I'll tell the story of what we actually saw, what you chose, and what I thought—without pretending the unknowns are facts.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        },
+        {
+          "id": "81000000-0000-4000-8000-00000000013f",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Beat 10: After and only after the receipt gate succeeds, Hermit returns with the confirmed selection and proposes a private shopping-vlog draft. The draft separates observed catalogue/checkout facts, visitor choices, Hermit's opinions, and unknowns; publication remains a separate creator-authorized action. Without receipt evidence, no post-checkout vlog; a separate pre-checkout field note may be offered, clearly labelled as such. Never publish from this scene.",
+          "attribution": "StoryBuilder authored proposal; awaiting owner review",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    }
+  ]
+}
