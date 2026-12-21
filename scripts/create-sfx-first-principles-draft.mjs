@@ -17,6 +17,7 @@ process.stdout.write(JSON.stringify({
   publicationStatus: result.draft.publication.status,
   productionId: result.journal.productionId,
   sourceRevision: result.proof.sourceRevision,
+  creatorNetworkSourceRevision: result.proof.creatorNetworkSourceRevision,
   artifactDigest: result.proof.artifactDigest,
   creatorProjectId: result.proof.projectId,
   creatorProjectRevision: result.proof.projectRevision
