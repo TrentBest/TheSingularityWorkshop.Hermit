@@ -197,7 +197,7 @@ export function createHermitSfxFirstPrinciplesLesson({ evidence, draftId } = {})
           proof.projectId + " revision " + proof.projectRevision + "; a fresh read-back matched SHA-256 " +
           proof.artifactDigest + ", and replaying the same commit returned " + proof.replayStatus +
           ". The tested SingularitySFX source revision is " + proof.sourceRevision +
- and CreatorNetwork source revision " + proof.creatorNetworkSourceRevision +
+          "; the CreatorNetwork source revision is " + proof.creatorNetworkSourceRevision +
           ". This proves offline synthesis, processing, WAV encoding, local project storage, integrity read-back, and idempotent revision commit. It does not prove live recording, device playback, real-time processing, public distribution, or a complete DAW."
       }
     ]
