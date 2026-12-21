@@ -25,7 +25,7 @@ jobs:
           ref: 934e69f364e454faf0bfba188915adca2e65db62
           path: CreatorNetwork
 
-      - name: Check out the exact SingularitySFX source used by the creator proof
+      - name: Check out the SingularitySFX SHA-256 repository history
         uses: actions/checkout@v4
         env:
           GIT_CONFIG_COUNT: 1
@@ -33,9 +33,15 @@ jobs:
           GIT_CONFIG_VALUE_0: sha256
         with:
           repository: TrentBest/TheSingularityWorkshop.SingularitySFX
-          ref: 60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a
+          ref: development
+          fetch-depth: 0
           path: CreatorNetwork/dependencies/TheSingularityWorkshop.SingularitySFX
           persist-credentials: false
+
+      - name: Select and verify the exact SingularitySFX source revision
+        run: |
+          git -C CreatorNetwork/dependencies/TheSingularityWorkshop.SingularitySFX checkout 60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a
+          test "$(git -C CreatorNetwork/dependencies/TheSingularityWorkshop.SingularitySFX rev-parse HEAD)" = "60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
