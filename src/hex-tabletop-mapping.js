@@ -162,5 +162,7 @@ export function resolveHexTabletopCellAtPoint(mapping, point) {
     Math.abs(0.5 * dxWorld + Math.sqrt(3) / 2 * dzWorld),
     Math.abs(0.5 * dxWorld - Math.sqrt(3) / 2 * dzWorld)
   );
-  return normalizedDistance <= size ? Object.freeze({ cellId: cell.cellId, locationId: cell.locationId }) : null;
+  return normalizedDistance <= Math.sqrt(3) / 2 * size
+    ? Object.freeze({ cellId: cell.cellId, locationId: cell.locationId })
+    : null;
 }
