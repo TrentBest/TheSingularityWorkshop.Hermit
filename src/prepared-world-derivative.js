@@ -45,6 +45,21 @@ function text(value, label, max = 256) {
   return value;
 }
 
+function denseArray(value, label, maximum) {
+  if (!Array.isArray(value) || value.length > maximum) {
+    throw new RangeError(label + " must be a bounded array.");
+  }
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  const keys = Reflect.ownKeys(descriptors);
+  if (keys.length !== value.length + 1 || keys.some(key =>
+    key !== "length" && (typeof key !== "string" || !/^(0|[1-9][0-9]*)$/.test(key) ||
+      Number(key) >= value.length || !descriptors[key].enumerable ||
+      !Object.hasOwn(descriptors[key], "value")))) {
+    throw new TypeError(label + " must be a dense data array without extra properties.");
+  }
+  return value;
+}
+
 function freezeDeep(value) {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
     for (const child of Object.values(value)) freezeDeep(child);
@@ -88,8 +103,8 @@ export function createPreparedWorldDerivative(input) {
   const title = text(input.title, "Derivative title", 120);
   const description = text(input.description, "Derivative description", 1024);
 
-  if (!Array.isArray(input.allowedQuestArchetypes) || input.allowedQuestArchetypes.length === 0 ||
-      input.allowedQuestArchetypes.length > QUEST_ARCHETYPES.size) {
+  denseArray(input.allowedQuestArchetypes, "Allowed quest archetypes", QUEST_ARCHETYPES.size);
+  if (input.allowedQuestArchetypes.length === 0) {
     throw new RangeError("Allowed quest archetypes must be a non-empty bounded array.");
   }
   const archetypes = [];
@@ -100,8 +115,8 @@ export function createPreparedWorldDerivative(input) {
     archetypes.push(item);
   }
 
-  if (!Array.isArray(input.locations) || input.locations.length === 0 ||
-      input.locations.length > MAX_LOCATIONS) {
+  denseArray(input.locations, "Prepared world derivative locations", MAX_LOCATIONS);
+  if (input.locations.length === 0) {
     throw new RangeError("Prepared world derivative locations must contain 1 to " + MAX_LOCATIONS + " entries.");
   }
   const locationIds = new Set();
@@ -129,7 +144,8 @@ export function createPreparedWorldDerivative(input) {
     return { locationId, sourceLocationId, name, description: detail, q: item.q, r: item.r };
   });
 
-  if (!Array.isArray(input.slots) || input.slots.length > MAX_SLOTS) {
+  denseArray(input.slots, "Prepared world derivative slots", MAX_SLOTS);
+  if (input.slots.length > MAX_SLOTS) {
     throw new RangeError("Prepared world derivative slots exceed their bound.");
   }
   const slotIds = new Set();
