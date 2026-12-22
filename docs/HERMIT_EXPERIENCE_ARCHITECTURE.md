@@ -20,6 +20,8 @@ The existing scrolling page remains useful as documentation, an accessible fallb
 
 **3D requirement (2026-12-12):** the primary scene must use a true perspective 3D renderer with world-space geometry, depth, camera movement and spatially anchored interaction. CSS perspective, raycast-style 2.5D, flat stages, billboards and DOM character cards do not satisfy the primary route. See [the implementation brief](HERMIT_3D_PAGES_BRIEF.md) and [issue #14](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/14).
 
+**December 23 quest-slice presentation decision:** the overall Hermit primary-environment 3D direction above remains intact. The first bounded SURPS quest is a deliberately scoped tabletop-first Experience mode, not a replacement for the 3D primary environment and not a claim that a flat DOM stage satisfies the 3D requirement. GUI owns the diegetic table, paper quest book, character sheet, top-down hex map, readable labels, selection, and contextual controls. This lets the quest loop become playable while Renderer and Visualize continue to mature. A first-person scene can be entered where an existing host already supports it, but the P0 quest loop does not depend on complete 3D manifestation of every map cell. See [Prepared-world quest slice](PREPARED_WORLD_QUEST_SLICE.md) and [Hermit #24](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/24).
+
 The initial browser implementation should use a full-viewport application shell with three persistent concepts:
 
 1. **World surface:** the largest area, showing the active room/scene and its objects. It supports camera movement and object focus as the renderer evolves.
