@@ -100,3 +100,15 @@ test("rejects unbounded collections, invalid archetypes, and executable accessor
   assert.throws(() => createPreparedWorldDerivative(hostile), /executable properties/);
   assert.equal(invoked, false);
 });
+
+test("rejects sparse and decorated arrays", () => {
+  const sparseLocations = sample();
+  sparseLocations.locations = new Array(1);
+  assert.throws(() => createPreparedWorldDerivative(sparseLocations), /dense data array/);
+  const decoratedSlots = sample();
+  decoratedSlots.slots.extra = "not allowed";
+  assert.throws(() => createPreparedWorldDerivative(decoratedSlots), /dense data array/);
+  const sparseArchetypes = sample();
+  sparseArchetypes.allowedQuestArchetypes = new Array(1);
+  assert.throws(() => createPreparedWorldDerivative(sparseArchetypes), /dense data array/);
+});
