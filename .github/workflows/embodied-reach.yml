@@ -36,7 +36,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks
-          ref: 5b8c9163c8f33e3d5c26940942d96cb9316b9e2c
+          ref: d4ec0dabd3f6e317ad20039275371eaf8cf5858c
           path: integration/dependencies/NeuralNetworks
 
       - name: Check out pinned Visualize source
