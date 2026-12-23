@@ -14,7 +14,7 @@ test("Pages publishes the browser app from the same pinned domain sources as con
   const conformance = read(".github/workflows/embodied-reach.yml");
   const project = read("integration/embodied-reach/browser/Hermit.EmbodiedReach.Browser.csproj");
 
-  for (const sha of ["8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8", "5b8c9163c8f33e3d5c26940942d96cb9316b9e2c"]) {
+  for (const sha of ["8ee61dc6bf07cc5dca072d6e7b91601ae9e807e8", "d4ec0dabd3f6e317ad20039275371eaf8cf5858c"]) {
     assert.ok(pages.includes(sha), "Pages must use the exact pinned source snapshots.");
     assert.ok(conformance.includes(sha), "Conformance must use the same source snapshots.");
   }
