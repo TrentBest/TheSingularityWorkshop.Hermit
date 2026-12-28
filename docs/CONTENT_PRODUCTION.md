@@ -279,3 +279,27 @@ Each lesson should include a learner outcome, prerequisite knowledge, exact sour
 The first deliverable is a complete, reviewable, unpublished lesson draft with source links and exact artifact lineage. Reuse Hermit's existing immutable creator journal/review and local CreatorNetwork adapter; do not create another publication DTO or a parallel media pipeline. Human creator review, resource-scoped rights review, host authorization and explicit publication approval remain required. The current local adapter is private/create-only and loopback-only; it is not public distribution. Public hosting, discovery, production identity/audience enforcement, general media rendering and independent rights verification remain separate implementation gates.
 
 The editorial ambition is broad—teach how to do everything—but each individual lesson must remain narrow, reproducible, source-grounded and honest about what is implemented today.
+
+## First Lap — source-pinned private script draft
+
+Hermit's first concrete video subject is **Hermit's First Lap**, a 25-second, six-beat Model Railway making-of sequence. The canonical authored scene is StoryBuilder revision `42000000-0000-4000-8000-000000000003`, from source commit `2b1046fa73c8e36bcdc0f9f6dae0b7631e696d51`; the exact checked-in manifest SHA-256 is `3d1b5e3b1eda7bfa97bb7a2228920203ade8da4070bf249645cfcce2c2043712`.
+
+The new `src/hermit-first-lap-production.js` composes existing contracts rather than introducing a second creator pipeline:
+
+- `createStoryBuilderSceneProductionPlan` consumes the exact v1 manifest bytes and pins the StoryBuilder source commit, scene revision and manifest digest.
+- `createHermitContentProductionJournal` records the canonical production plan with a zero-tool-call budget. An empty event list is intentional: this initial package has not run an Experience observation, Visualize export, capture, or encoder.
+- `createHermitCreatorDraft` creates a private `video-script` draft from the six authored beats. It preserves StoryBuilder narration/captions and capture gates; it does not invent runtime facts.
+- `createHermitCreatorRevision` and `createHermitCreatorJournal` wrap the draft in an immutable first revision. Creator review, rights review and publication remain pending.
+
+Run the example with the exact manifest file and source commit:
+
+```bash
+node examples/hermits-first-lap-production.mjs \
+  ../StoryBuilder/docs/examples/hermits-first-lap.v1.json \
+  2b1046fa73c8e36bcdc0f9f6dae0b7631e696d51 \
+  ./hermits-first-lap-private-draft.json
+```
+
+The command creates a local JSON script/journal package and refuses to overwrite an existing output. It does **not** persist to a production CreatorNetwork account.
+
+**This is a script/journal proof, not a video.** The Experiences #100 observation is not yet supplied to Hermit; beat 4 remains conditional and must use the authored still-frame fallback when no movement observation exists. Visualize #69 and CreatorNetwork #12 prove an SVG frame-sequence/animatic ingestion path, not an encoded MP4. AnyApp #79 now owns the trusted-host video-encoding investigation. No capture, media encoding, creator acceptance, rights clearance, YouTube upload or public publication is claimed.
