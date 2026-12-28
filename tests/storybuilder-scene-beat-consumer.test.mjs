@@ -125,3 +125,32 @@ test("requires exact manifest bytes, trusted source SHA, and Web Crypto", async 
     cryptoProvider: {}
   }), /Web Crypto/);
 });
+
+test("bounds long canonical beat titles without losing the full authored purpose", async () => {
+  const source = manifest();
+  source.beats[0].action = "A deliberately long authored action that exceeds the concise production segment title limit while retaining its complete original meaning in the purpose field. ".repeat(2);
+  source.beats[0].intent = "The complete authored purpose remains available to the production segment even when its display title is shortened.";
+  const result = await createStoryBuilderSceneProductionPlan({
+    manifestJson: JSON.stringify(source), sourceCommit: commit, productionId: "long-title",
+    cryptoProvider: webcrypto
+  });
+  assert.ok(result.plan.segments[0].title.length <= 180);
+  assert.ok(result.plan.segments[0].title.endsWith("…") || result.plan.segments[0].title.endsWith("."));
+  assert.equal(result.plan.segments[0].purpose, source.beats[0].intent);
+});
+
+test("normalizes whitespace-only optional authored fields and supplies a stable beat label", async () => {
+  const source = manifest();
+  Object.assign(source.beats[0], {
+    action: "   ", dialogue: "  ", reaction: " ",
+    intent: " ", captureNote: " ", poseOrPosition: " ", emotionalTone: " "
+  });
+  const result = await createStoryBuilderSceneProductionPlan({
+    manifestJson: JSON.stringify(source), sourceCommit: commit, productionId: "blank-fields",
+    cryptoProvider: webcrypto
+  });
+  assert.equal(result.plan.segments[0].title, "Beat 1");
+  assert.equal(result.plan.segments[0].purpose, "Authored beat 1");
+  assert.equal(result.plan.segments[0].visualIntent, "");
+  assert.equal(result.plan.segments[0].audioIntent, "");
+});
