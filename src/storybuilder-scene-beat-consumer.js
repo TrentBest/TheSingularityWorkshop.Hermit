@@ -179,7 +179,7 @@ export async function createStoryBuilderSceneProductionPlan({
   const conciseTitle = (value, fallback) => {
     const source = firstText(value, fallback);
     if (source.length <= 180) return source;
-    const sentenceEnd = source.search(/[.!?](?:\\s|$)/);
+    const sentenceEnd = source.search(/[.!?](?:\s|$)/);
     if (sentenceEnd >= 0 && sentenceEnd < 180) return source.slice(0, sentenceEnd + 1);
     const boundary = source.lastIndexOf(" ", 177);
     return source.slice(0, boundary > 120 ? boundary : 177).trimEnd() + "…";
