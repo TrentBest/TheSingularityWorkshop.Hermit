@@ -75,3 +75,32 @@ test("fails closed on a changed StoryBuilder source pin, altered manifest bytes,
     manifestJson, sourceCommit: HERMIT_FIRST_LAP_SOURCE_COMMIT, cryptoProvider: webcrypto
   }), /creation timestamp/);
 });
+
+test("the local example emits a new private package and refuses to overwrite it", async () => {
+  const { mkdtemp, readFile, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const { spawnSync } = await import("node:child_process");
+  const directory = await mkdtemp(join(tmpdir(), "hermit-first-lap-"));
+  const outputPath = join(directory, "private-draft.json");
+  const manifestPath = fileURLToPath(new URL("./fixtures/hermits-first-lap.v1.json", import.meta.url));
+  const examplePath = fileURLToPath(new URL("../examples/hermits-first-lap-production.mjs", import.meta.url));
+  try {
+    const first = spawnSync(process.execPath, [
+      examplePath, manifestPath, HERMIT_FIRST_LAP_SOURCE_COMMIT, outputPath, createdAt
+    ], { encoding: "utf8" });
+    assert.equal(first.status, 0, first.stderr);
+    const output = JSON.parse(await readFile(outputPath, "utf8"));
+    assert.equal(output.creatorJournal.revisions[0].draft.format, "video-script");
+    assert.equal(output.readiness.encodedVideo, "not-produced");
+    assert.equal(output.readiness.publication, "not-published");
+
+    const second = spawnSync(process.execPath, [
+      examplePath, manifestPath, HERMIT_FIRST_LAP_SOURCE_COMMIT, outputPath, createdAt
+    ], { encoding: "utf8" });
+    assert.notEqual(second.status, 0);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
