@@ -1,0 +1,238 @@
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "42000000-0000-4000-8000-000000000001",
+  "sceneId": "42000000-0000-4000-8000-000000000002",
+  "sceneRevisionId": "42000000-0000-4000-8000-000000000003",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "Hermit's First Lap",
+  "location": "Model Railway Table, Experimental Workshop",
+  "placeId": null,
+  "purpose": "Author a 20–30 second, evidence-led making-of sequence that introduces the railway, shows only session-supported detail and movement, records one honest production note, and closes with the Experimental Workshop end card.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "40000000-0000-4000-8000-000000000001",
+      "sequence": 1,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "The title resolves over the Model Railway table. The premise is simple: one small railway, one first lap, and a creator's view of how it is being made.",
+      "reaction": null,
+      "dialogue": "A little railway. A first lap. Let's see what we've actually built.",
+      "poseOrPosition": "Workshop title card and miniature railway reveal",
+      "emotionalTone": "Invitation",
+      "captureNote": "Opening moniker, title, and premise; establish this as a short making-of, not a claim of a completed production pipeline.",
+      "intent": "The title and premise are authored intent. The image must come from an approved Experience capture or clearly labelled illustrative artwork.",
+      "intendedDurationMilliseconds": 3000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "41000000-0000-4000-8000-000000000001",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The title resolves over the Model Railway table. The premise is simple: one small railway, one first lap, and a creator's view of how it is being made.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "41000000-0000-4000-8000-000000000002",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A title card gives way to a miniature HO railway table.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000002",
+      "sequence": 2,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Narrator",
+      "action": "The camera frames the complete visible HO layout and its track path, holding long enough for the viewer to understand the small world before moving closer.",
+      "reaction": null,
+      "dialogue": "First, the whole table: the route, the scenery, and the little world the train has to travel through.",
+      "poseOrPosition": "The whole layout comes into view",
+      "emotionalTone": "Orientation",
+      "captureNote": "Use an actual capture of the current Experience layout revision; do not add track, scenery, or operating features absent from that revision.",
+      "intent": "Layout overview is an authored shot intent. The exact layout revision and captured frame must be supplied by the Experience session.",
+      "intendedDurationMilliseconds": 4000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "41000000-0000-4000-8000-000000000003",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The camera frames the complete visible HO layout and its track path, holding long enough for the viewer to understand the small world before moving closer.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "41000000-0000-4000-8000-000000000004",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A wide view shows the complete visible HO layout and track path.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000003",
+      "sequence": 3,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Narrator",
+      "action": "The view moves from the table to the locomotive and the cars currently attached. Any labels or specifications appear only when supplied by the pinned catalogue and current Experience observation.",
+      "reaction": null,
+      "dialogue": "Then the locomotive and its consist. We show the train that's here—not a catalogue guess.",
+      "poseOrPosition": "Locomotive and consist close-up",
+      "emotionalTone": "Discovery",
+      "captureNote": "Bind the shot to the session's locomotive and consist observation; omit unsupported manufacturer, model, or specification callouts.",
+      "intent": "Close-up is a capture instruction. Vehicle identity and consist membership are runtime/catalogue facts and require exact owner evidence.",
+      "intendedDurationMilliseconds": 4000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "41000000-0000-4000-8000-000000000005",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The view moves from the table to the locomotive and the cars currently attached. Any labels or specifications appear only when supplied by the pinned catalogue and current Experience observation.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "41000000-0000-4000-8000-000000000006",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A close view identifies the locomotive and the cars actually present.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000004",
+      "sequence": 4,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Narrator",
+      "action": "If the referenced Experience session contains a movement observation, show that captured movement and its corresponding controller state. If not, hold on the train and show a neutral 'movement not captured in this session' slate; never animate a fabricated lap.",
+      "reaction": null,
+      "dialogue": "And if the session captured it, the first movement. Otherwise, we leave the moment honestly unclaimed.",
+      "poseOrPosition": "The first movement, if the session proves it",
+      "emotionalTone": "Anticipation",
+      "captureNote": "This beat is conditional on an Experience session observation. The browser control is currently a deterministic kinematic preview; it is not yet driven by the separate Physics stepper trace.",
+      "intent": "A requested movement is not proof of movement. Include only the exact session observation and its source revision; otherwise use the specified still-frame fallback.",
+      "intendedDurationMilliseconds": 5000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "41000000-0000-4000-8000-000000000007",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "If the referenced Experience session contains a movement observation, show that captured movement and its corresponding controller state. If not, hold on the train and show a neutral 'movement not captured in this session' slate; never animate a fabricated lap.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "41000000-0000-4000-8000-000000000008",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Either a source-session-backed movement capture is shown, or a still frame and explicit not-captured note are shown.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000005",
+      "sequence": 5,
+      "kind": "narration",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "A concise production note appears beside the footage: the browser train controller is a deterministic kinematic preview; the tested longitudinal Physics stepper and its 120-step trace are separate evidence until a host bridge connects them.",
+      "reaction": null,
+      "dialogue": "A small workshop note: the browser preview and the Physics trace are not connected yet. That's the next piece of track to lay.",
+      "poseOrPosition": "One honest workshop note",
+      "emotionalTone": "Candor",
+      "captureNote": "Use the current StoryBuilder railway runtime handoff wording. This is a verified limitation, not an invented blooper. If a genuine blooper is later captured, it may replace this note only with session evidence.",
+      "intent": "Production note is grounded in the current runtime handoff; it must not be presented as a humorous incident or fabricated blooper.",
+      "intendedDurationMilliseconds": 4000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "41000000-0000-4000-8000-000000000009",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "A concise production note appears beside the footage: the browser train controller is a deterministic kinematic preview; the tested longitudinal Physics stepper and its 120-step trace are separate evidence until a host bridge connects them.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "41000000-0000-4000-8000-000000000010",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A readable production note distinguishes the browser preview from the separate Physics observation trace.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000006",
+      "sequence": 6,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "The railway fades to the Experimental Workshop end card. The making-of closes as a private creator draft awaiting review, not as a published video.",
+      "reaction": null,
+      "dialogue": "That's our first lap. Back to the Workshop—there's more to build.",
+      "poseOrPosition": "Experimental Workshop end card",
+      "emotionalTone": "Completion",
+      "captureNote": "Use the approved Workshop moniker/end-card asset and current CreatorNetwork review state. No auto-publication or playable-video claim.",
+      "intent": "End card is authored intent. The sequence remains a beat plan until a Workshop-owned producer renders media and CreatorNetwork completes review.",
+      "intendedDurationMilliseconds": 5000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "41000000-0000-4000-8000-000000000011",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The railway fades to the Experimental Workshop end card. The making-of closes as a private creator draft awaiting review, not as a published video.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "41000000-0000-4000-8000-000000000012",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The Experimental Workshop end card closes the sequence; publication status is shown as private draft pending creator review.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    }
+  ]
+}
