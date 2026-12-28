@@ -173,16 +173,29 @@ export async function createStoryBuilderSceneProductionPlan({
   } else if (manifest.beats.length > 32) {
     throw new RangeError("This scene exceeds the 32-segment production limit; select the exact beats to include.");
   }
+  const firstText = (...values) => values
+    .map(value => typeof value === "string" ? value.trim() : "")
+    .find(value => value.length > 0) ?? "";
+  const conciseTitle = (value, fallback) => {
+    const source = firstText(value, fallback);
+    if (source.length <= 180) return source;
+    const sentenceEnd = source.search(/[.!?](?:\\s|$)/);
+    if (sentenceEnd >= 0 && sentenceEnd < 180) return source.slice(0, sentenceEnd + 1);
+    const boundary = source.lastIndexOf(" ", 177);
+    return source.slice(0, boundary > 120 ? boundary : 177).trimEnd() + "…";
+  };
   const segments = selectedBeats.map(beat => {
     const preferredText = beat.textAlternatives.find(item => item.kind === "transcript") ??
       beat.textAlternatives.find(item => item.kind === "caption");
     return {
       segmentId: "beat-" + beat.id,
-      title: beat.action || beat.dialogue || beat.reaction || ("Beat " + beat.sequence),
-      purpose: beat.intent || beat.captureNote || beat.action || beat.dialogue || ("Authored beat " + beat.sequence),
-      narrationIntent: preferredText?.text ?? beat.dialogue ?? "",
-      visualIntent: [beat.poseOrPosition, beat.emotionalTone, beat.captureNote].filter(Boolean).join(" — "),
-      audioIntent: beat.dialogue ?? ""
+      title: conciseTitle(beat.action, firstText(beat.dialogue, beat.reaction, "Beat " + beat.sequence)),
+      purpose: firstText(beat.intent, beat.captureNote, beat.action, beat.dialogue, "Authored beat " + beat.sequence),
+      narrationIntent: firstText(preferredText?.text, beat.dialogue),
+      visualIntent: [beat.poseOrPosition, beat.emotionalTone, beat.captureNote]
+        .map(value => typeof value === "string" ? value.trim() : "")
+        .filter(Boolean).join(" — "),
+      audioIntent: firstText(beat.dialogue)
     };
   });
   const plan = createHermitContentProductionPlan({
