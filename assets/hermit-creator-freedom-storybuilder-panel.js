@@ -4,6 +4,7 @@ const SOURCE_COMMIT = "bb2edbc79db744c912d24079253a4777a3c5a1ed";
 const manifestUrl = new URL("../assets/creator-freedom-opening.v1.json", import.meta.url);
 const root = document.querySelector("#creator-freedom-storybuilder-scene");
 const status = root?.querySelector("[data-scene-status]");
+if (!root || !status) throw new Error("Creator Freedom scene panel markup is missing.");
 const list = root?.querySelector("[data-scene-beats]");
 
 function element(tag, className, value) {
@@ -35,10 +36,10 @@ async function render() {
       beats.append(item);
     }
     list.replaceChildren(heading, metadata, beats);
-    status.textContent = "Loaded and SHA-256 verified from exact StoryBuilder manifest bytes. Read-only proposal; no public service, rights approval, or runtime outcome is asserted.";
+    status.textContent = "Loaded; SHA-256 computed from the exact manifest bytes. The source revision is pinned. Read-only proposal; no public service, rights approval, or runtime outcome is asserted.";
     status.dataset.state = "ok";
   } catch (error) {
-    status.textContent = "StoryBuilder creator freedom scene unavailable: " + error.message;
+    if (status) status.textContent = "StoryBuilder creator freedom scene unavailable: " + error.message;
     status.dataset.state = "error";
   }
 }
