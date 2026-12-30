@@ -1,0 +1,238 @@
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "60000000-0000-4000-8000-000000000001",
+  "sceneId": "60000000-0000-4000-8000-000000000002",
+  "sceneRevisionId": "60000000-0000-4000-8000-000000000003",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "Your Work Deserves a World — Creator Freedom Opening",
+  "location": "Creator Workbench and possible creator-owned destinations",
+  "placeId": null,
+  "purpose": "A proposed, caption-first introduction to creator freedom: project ownership, revision history, scoped permission, audience experiences, distribution choice, and an invitation that does not require the creator to appear or record.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "60000000-0000-4000-8000-000000000101",
+      "sequence": 1,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "Work can have a destination beyond the feed. Existing channels remain useful places to discover and share it; they need not be the only place the work can live.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the threshold of a creator-owned workshop",
+      "emotionalTone": "Possibility",
+      "captureNote": "Proposed authored beat only. Use no unlicensed media, invented runtime events, fabricated testimonials, or unverified production claims. Any visual treatment must preserve the distinction between current proof and future possibility.",
+      "intent": "Introduce the central promise without dismissing existing platforms or claiming the destination is already a finished public service.",
+      "intendedDurationMilliseconds": 5000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "60000000-0000-4000-8000-000000000201",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Work deserves a world.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "60000000-0000-4000-8000-000000000202",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A quiet threshold opens toward several possible creative spaces; no specific deployed world or service is implied.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000102",
+      "sequence": 2,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The creator's project, source, revisions, and history remain the organizing record. Current local project-history foundations are not yet a connected browser studio or a complete production service.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the creator's workbench",
+      "emotionalTone": "Agency",
+      "captureNote": "Proposed authored beat only. Use no unlicensed media, invented runtime events, fabricated testimonials, or unverified production claims. Any visual treatment must preserve the distinction between current proof and future possibility.",
+      "intent": "Make ownership of the work and its revision history the center of the story while accurately separating existing local foundations from unfinished integration.",
+      "intendedDurationMilliseconds": 6500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "60000000-0000-4000-8000-000000000203",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The work stays yours.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "60000000-0000-4000-8000-000000000204",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A workbench holds a project and a visible sequence of revisions; the presentation labels this as a model of the intended lifecycle, not a live connected studio.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000103",
+      "sequence": 3,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "A permission decision belongs to an exact asset revision, declared use, context, and attribution. Provenance records can preserve what was declared; they do not by themselves prove ownership or settle legal disputes.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At a rights and provenance station",
+      "emotionalTone": "Care and clarity",
+      "captureNote": "Proposed authored beat only. Use no unlicensed media, invented runtime events, fabricated testimonials, or unverified production claims. Any visual treatment must preserve the distinction between current proof and future possibility.",
+      "intent": "Show that permission is scoped and inspectable, without suggesting metadata is legal verification or universal rights enforcement.",
+      "intendedDurationMilliseconds": 6500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "60000000-0000-4000-8000-000000000205",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Permission has a scope.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "60000000-0000-4000-8000-000000000206",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "An asset revision is shown beside separate fields for use, context, attribution, and declared provenance; no approval badge is fabricated.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000104",
+      "sequence": 4,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "A project might become a workshop, gallery, classroom, stage, or interactive world. These are examples of possible destinations, not claims that each experience is implemented or publicly hosted today.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At a passage with several possible destinations",
+      "emotionalTone": "Invitation",
+      "captureNote": "Proposed authored beat only. Use no unlicensed media, invented runtime events, fabricated testimonials, or unverified production claims. Any visual treatment must preserve the distinction between current proof and future possibility.",
+      "intent": "Make the destination expansive while marking illustrative destinations as possibilities rather than completed integrations.",
+      "intendedDurationMilliseconds": 6500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "60000000-0000-4000-8000-000000000207",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Let people visit the work.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "60000000-0000-4000-8000-000000000208",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Several clearly labelled destination concepts branch from one project; each is presented as an illustrative possibility.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000105",
+      "sequence": 5,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "Creators should be able to choose hosting and distribution paths. Existing platforms can remain discovery channels; public hosting, federation, and a complete creator network are not yet ready.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At a distribution choice point",
+      "emotionalTone": "Freedom and restraint",
+      "captureNote": "Proposed authored beat only. Use no unlicensed media, invented runtime events, fabricated testimonials, or unverified production claims. Any visual treatment must preserve the distinction between current proof and future possibility.",
+      "intent": "Express portability and choice as design goals while clearly stating current deployment limits.",
+      "intendedDurationMilliseconds": 6500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "60000000-0000-4000-8000-000000000209",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Choose where it goes.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "60000000-0000-4000-8000-000000000210",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A project points toward distinct distribution routes, with unready routes visibly marked as future work rather than active services.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000106",
+      "sequence": 6,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The invitation is to make and share something meaningful, not to become a performer. A creator need not appear on camera or record a voice; captions and accessible text can carry the introduction.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the open return path to the creator's workbench",
+      "emotionalTone": "Confidence and welcome",
+      "captureNote": "Proposed authored beat only. Use no unlicensed media, invented runtime events, fabricated testimonials, or unverified production claims. Any visual treatment must preserve the distinction between current proof and future possibility.",
+      "intent": "Close with an accessible, text-first invitation and a truthful status ledger; never imply that a creator must supply a face, voice, or personal story.",
+      "intendedDurationMilliseconds": 6000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "60000000-0000-4000-8000-000000000211",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Make something. Let the work speak.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "60000000-0000-4000-8000-000000000212",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A clear text-led invitation returns to the workbench; no microphone, camera, likeness, or testimonial is requested.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    }
+  ]
+}
