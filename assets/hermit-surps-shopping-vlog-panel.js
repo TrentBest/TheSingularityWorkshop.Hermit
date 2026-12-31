@@ -22,7 +22,7 @@ async function render() {
     const heading = element("h3", "", manifest.title);
     const metadata = element("p", "hint", "StoryBuilder v1 · revision " + reference.sceneRevisionNumber +
       " · " + reference.manifestDigest + " · source " + reference.sourceCommit);
-    const gate = element("aside", "review", "Receipt gate: beat 10 is a proposed post-checkout branch only. It requires authoritative host evidence for a committed simulated receipt bound to the exact presented basket. No receipt means no purchase claim and no post-checkout vlog. This panel does not perform checkout.");
+    const gate = element("aside", "review", "Receipt gate: beat 9 is the transition gate for beat 10, the proposed post-checkout vlog branch. It requires authoritative host evidence for a committed simulated receipt bound to the exact presented basket. No receipt means no purchase claim and no post-checkout vlog. This panel does not perform checkout.");
     const beats = document.createDocumentFragment();
     for (const beat of manifest.beats) {
       const item = element("article", "scene-beat");
