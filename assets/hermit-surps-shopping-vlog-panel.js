@@ -1,6 +1,6 @@
 import { loadHermitStoryBuilderSceneManifest } from "../src/hermit-storybuilder-scene.js";
 
-const SOURCE_COMMIT = "ad2fe58f0c7007273a881456457c581e6fa6c2ae";
+const SOURCE_COMMIT = "6a469404c6adb09132033d0b5d39ac24278abc5";
 const manifestUrl = new URL("./surps-shop-to-table-hermit.v1.json", import.meta.url);
 const root = document.querySelector("#surps-storybuilder-scene");
 const status = root?.querySelector("[data-scene-status]");
