@@ -88,3 +88,10 @@ The controller validates the host frame and receipt as closed plain-data records
 ## Physical outcome verification boundary
 
 `src/physical-environment.js` deliberately distinguishes an environment revision change from proof that a requested action achieved its intended effect. The adapter returns `verified: true` only when all of the following hold: the trusted execution provider reports `achieved`, the post-action observation belongs to the same environment and advances the revision, and an injected domain-owned `verifyOutcome` callback explicitly returns `true` for the exact request and before/after snapshots. Missing, negative or throwing verifiers downgrade the result to `unverified`. The adapter does not invent generic physics semantics; the Physics/environment owner must define what constitutes the requested effect. Regression tests cover revision-only changes and failed verification.
+
+
+## Idle-to-physical dispatch composition
+
+`src/hermit-idle-physical-dispatcher.js` provides an optional host dispatch callback for `createHermitIdleController`. The host supplies the candidate-to-request mapping; Hermit does not infer physical semantics from an idle candidate. The bridge reads a fresh environment observation, validates the host-created physical request against that environment identity and revision, and submits it through the physical-environment adapter. It returns an accepted idle receipt only when the adapter reports `achieved`, `verified: true`, the matching request ID, and a newer observation for the same environment. Unverified, rejected, interrupted, stale, malformed, or failed actions are not acknowledged as completed.
+
+The bridge is a composition boundary, not a live Physics or Gestures integration. The host still owns authorization, capability revocation, human interruption, request mapping, and atomic execution policy. The injected physical adapter must use the actual domain owner's verifier; a test fixture or synthetic observation is not evidence of production-world integration.
