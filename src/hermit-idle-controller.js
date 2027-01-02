@@ -37,13 +37,14 @@ export function createHermitIdleController({ readFrame, dispatch } = {}) {
     if (!frame || typeof frame !== "object" || Array.isArray(frame)) {
       throw new TypeError("Host idle frame must be an object.");
     }
-    const candidate = snapshotCandidate(frame.candidate ?? null);
+    const candidateInput = frame.candidate ?? null;
     const decision = evaluateHermitIdlePolicy({
       nowMs: frame.nowMs,
       budget: frame.budget,
       activity: frame.activity,
-      candidate
+      candidate: candidateInput
     });
+    const candidate = decision.mode === "idle" ? snapshotCandidate(candidateInput) : null;
     return Object.freeze({ candidate, decision, nowMs: frame.nowMs });
   }
 
