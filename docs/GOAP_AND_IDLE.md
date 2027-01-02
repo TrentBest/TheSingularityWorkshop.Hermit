@@ -75,3 +75,11 @@ User speech, a critical interaction, host pause or capability revocation preempt
 
 Regression coverage lives in `tests/hermit-idle-policy.test.mjs`. This is a reusable safety primitive, not yet wired to a production perception, locomotion, Physics, Gestures or host lifecycle adapter.
 
+
+## Host-revalidated idle dispatch
+
+`src/hermit-idle-controller.js` adds a narrow host adapter around the admission guard. A host supplies a fresh frame (clock, budgets, interruption flags and candidate); the controller evaluates it, reads a second fresh frame immediately before dispatch, and rejects a newly interrupted session or any changed candidate. Attempts are serialized within the controller instance. Dispatch is delegated to an injected host callback, and the controller reports acceptance only when that callback returns a matching candidate receipt.
+
+This remains a boundary contract, not an authorization system or physical executor. The host callback must atomically recheck permissions, capability revocation, world revision and physical feasibility at the point of execution. The controller cannot make a non-atomic callback safe, authenticate the host, or prove physical completion. A host receipt means accepted by the host, not that an action was achieved; completion still requires a separately verified environment observation.
+
+Regression coverage lives in `tests/hermit-idle-controller.test.mjs`, including interruption between reads, candidate drift, invalid host frames, unconfirmed receipts and serialized attempts.
