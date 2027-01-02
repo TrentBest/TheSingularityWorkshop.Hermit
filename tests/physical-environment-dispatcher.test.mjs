@@ -28,7 +28,10 @@ function createFixture() {
       assert.equal(before.revision, 4);
       revision += 1;
       return { status: "achieved", observation: snapshot(revision, "workbench") };
-    }
+    },
+    verifyOutcome: async ({ request, before, after }) =>
+      request.actionId === "move" && before.objects[0].location === "floor" &&
+      after.objects[0].location === "workbench" && after.revision > before.revision
   });
   const dispatcher = createCapabilityDispatcher({
     catalog: {
