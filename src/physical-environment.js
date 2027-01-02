@@ -81,9 +81,10 @@ export function createPhysicalActionRequest(value) {
  * protection; the authoritative host must enforce idempotency across restarts
  * and concurrent adapter instances.
  */
-export function createPhysicalEnvironmentAdapter({ observe, execute } = {}) {
-  if (typeof observe !== "function" || typeof execute !== "function") {
-    invalid("observe and execute callbacks are required.");
+export function createPhysicalEnvironmentAdapter({ observe, execute, verifyOutcome } = {}) {
+  if (typeof observe !== "function" || typeof execute !== "function" ||
+      (verifyOutcome !== undefined && typeof verifyOutcome !== "function")) {
+    invalid("observe and execute callbacks are required; verifyOutcome must be a function when supplied.");
   }
   let highestRevision = -1;
   let environmentId = null;
@@ -139,12 +140,25 @@ export function createPhysicalEnvironmentAdapter({ observe, execute } = {}) {
     if (after.environmentId !== before.environmentId || after.revision < before.revision) {
       invalid("post-action observation must belong to the same environment and not regress.");
     }
-    const verified = raw.status === "achieved" && after.revision > before.revision;
+    const evidence = raw.evidence === undefined ? null : scalarParameters(raw.evidence);
+    // Revision advancement proves only that the environment changed. It does
+    // not prove that this request caused its intended effect. A separate,
+    // domain-owned verifier must compare the before/after observations.
+    let verified = false;
+    if (raw.status === "achieved" && after.revision > before.revision &&
+        typeof verifyOutcome === "function") {
+      try {
+        verified = await verifyOutcome(Object.freeze({
+          request, before, after, evidence
+        })) === true;
+      } catch {
+        verified = false;
+      }
+    }
     highestRevision = Math.max(highestRevision, after.revision);
     return Object.freeze({
       status: raw.status === "achieved" && !verified ? "unverified" : raw.status,
-      verified, requestId: request.requestId, observation: after,
-      evidence: raw.evidence === undefined ? null : scalarParameters(raw.evidence)
+      verified, requestId: request.requestId, observation: after, evidence
     });
   }
 
