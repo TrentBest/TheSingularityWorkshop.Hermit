@@ -135,7 +135,8 @@ test("a request ID can be attempted only once within one adapter instance", asyn
     execute: async () => {
       executions += 1;
       return { status: "achieved", observation: snapshot(1, 1) };
-    }
+    },
+    verifyOutcome: async ({ before, after }) => after.revision > before.revision
   });
   const first = await adapter.perform(request(0, "single-use"));
   const replay = await adapter.perform(request(1, "single-use"));
@@ -154,7 +155,8 @@ test("concurrent actions serialize and the second stale revision cannot execute"
       await new Promise(resolve => setTimeout(resolve, 5));
       revision += 1;
       return { status: "achieved", observation: snapshot(revision, revision) };
-    }
+    },
+    verifyOutcome: async ({ before, after }) => after.revision > before.revision
   });
   const [first, second] = await Promise.all([
     adapter.perform(request(0, "concurrent-a")),
