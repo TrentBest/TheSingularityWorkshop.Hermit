@@ -1,5 +1,30 @@
 import { evaluateHermitIdlePolicy } from "./hermit-idle-policy.js";
 
+const FRAME_KEYS = ["nowMs", "budget", "activity", "candidate"];
+const RECEIPT_KEYS = ["accepted", "candidateId"];
+
+function dataRecord(value, allowedKeys, requiredKeys, label) {
+  if (!value || typeof value !== "object" || Array.isArray(value) ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(value))) {
+    throw new TypeError(label + " must be a plain data record.");
+  }
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  const keys = Reflect.ownKeys(descriptors);
+  if (keys.some(key => typeof key !== "string" || !allowedKeys.includes(key))) {
+    throw new TypeError(label + " contains unsupported properties.");
+  }
+  for (const key of keys) {
+    const descriptor = descriptors[key];
+    if (!descriptor.enumerable || !Object.hasOwn(descriptor, "value")) {
+      throw new TypeError(label + " must contain enumerable data properties only.");
+    }
+  }
+  for (const key of requiredKeys) {
+    if (!Object.hasOwn(descriptors, key)) throw new TypeError(label + " is missing " + key + ".");
+  }
+  return Object.fromEntries(keys.map(key => [key, descriptors[key].value]));
+}
+
 function sameCandidate(left, right) {
   if (left === null || right === null) return left === right;
   const keys = [
@@ -33,10 +58,8 @@ export function createHermitIdleController({ readFrame, dispatch } = {}) {
   let queue = Promise.resolve();
 
   async function evaluateFrame() {
-    const frame = await readFrame();
-    if (!frame || typeof frame !== "object" || Array.isArray(frame)) {
-      throw new TypeError("Host idle frame must be an object.");
-    }
+    const rawFrame = await readFrame();
+    const frame = dataRecord(rawFrame, FRAME_KEYS, ["nowMs", "budget", "activity"], "host idle frame");
     const candidateInput = frame.candidate ?? null;
     const decision = evaluateHermitIdlePolicy({
       nowMs: frame.nowMs,
@@ -72,9 +95,9 @@ export function createHermitIdleController({ readFrame, dispatch } = {}) {
       return outcome("rest", "idle-candidate-changed-before-dispatch", current.decision);
     }
 
-    let receipt;
+    let rawReceipt;
     try {
-      receipt = await dispatch(Object.freeze({
+      rawReceipt = await dispatch(Object.freeze({
         candidate: current.candidate,
         decision: current.decision,
         observedAtMs: current.nowMs
@@ -82,8 +105,13 @@ export function createHermitIdleController({ readFrame, dispatch } = {}) {
     } catch {
       return outcome("failed", "host-dispatch-failed", current.decision);
     }
-    if (!receipt || typeof receipt !== "object" || Array.isArray(receipt) ||
-        receipt.accepted !== true || receipt.candidateId !== current.candidate.id) {
+    let receipt;
+    try {
+      receipt = dataRecord(rawReceipt, RECEIPT_KEYS, RECEIPT_KEYS, "host idle receipt");
+    } catch {
+      return outcome("unconfirmed", "host-receipt-invalid", current.decision);
+    }
+    if (receipt.accepted !== true || receipt.candidateId !== current.candidate.id) {
       return outcome("unconfirmed", "host-receipt-did-not-confirm-candidate", current.decision);
     }
     return outcome("accepted-by-host", "host-confirmed-idle-dispatch", current.decision,
