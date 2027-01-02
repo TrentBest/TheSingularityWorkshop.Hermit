@@ -100,3 +100,46 @@ test("controller serializes concurrent idle attempts", async () => {
   assert.equal(results.every(result => result.status === "accepted-by-host"), true);
   assert.equal(maximumActiveDispatches, 1);
 });
+
+
+test("accessor-backed and unknown host-frame fields fail closed without evaluation", async () => {
+  let getterCalls = 0;
+  const accessorFrame = frame();
+  Object.defineProperty(accessorFrame, "nowMs", {
+    enumerable: true,
+    get() { getterCalls += 1; return 1_000; }
+  });
+  const accessorController = createHermitIdleController({
+    readFrame: async () => accessorFrame,
+    dispatch: async () => ({ accepted: true, candidateId: candidate.id })
+  });
+  assert.equal((await accessorController.run()).status, "failed-closed");
+  assert.equal(getterCalls, 0);
+
+  const unknownController = createHermitIdleController({
+    readFrame: async () => frame({ surprise: true }),
+    dispatch: async () => ({ accepted: true, candidateId: candidate.id })
+  });
+  assert.equal((await unknownController.run()).status, "failed-closed");
+});
+
+test("accessor-backed and malformed host receipts are never accepted", async () => {
+  let getterCalls = 0;
+  const accessorReceipt = {};
+  Object.defineProperties(accessorReceipt, {
+    accepted: { enumerable: true, get() { getterCalls += 1; return true; } },
+    candidateId: { enumerable: true, value: candidate.id }
+  });
+  const accessorController = createHermitIdleController({
+    readFrame: async () => frame(),
+    dispatch: async () => accessorReceipt
+  });
+  assert.equal((await accessorController.run()).status, "unconfirmed");
+  assert.equal(getterCalls, 0);
+
+  const extraFieldController = createHermitIdleController({
+    readFrame: async () => frame(),
+    dispatch: async () => ({ accepted: true, candidateId: candidate.id, physicalCompletion: true })
+  });
+  assert.equal((await extraFieldController.run()).status, "unconfirmed");
+});
