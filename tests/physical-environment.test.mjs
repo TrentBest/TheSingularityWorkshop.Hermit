@@ -48,13 +48,43 @@ test("stale observations are rejected before execute is called", async () => {
 test("achievement is verified only against a newer owner-supplied observation", async () => {
   const adapter = createPhysicalEnvironmentAdapter({
     observe: async () => snapshot(0),
-    execute: async () => ({ status: "achieved", observation: snapshot(1, 1), evidence: { contact: true } })
+    execute: async () => ({ status: "achieved", observation: snapshot(1, 1), evidence: { contact: true } }),
+    verifyOutcome: async ({ request, before, after, evidence }) =>
+      request.actionId === "push" && before.revision === 0 &&
+      after.objects[0].position.x > before.objects[0].position.x &&
+      evidence.contact === true
   });
   const result = await adapter.perform(request());
   assert.equal(result.status, "achieved");
   assert.equal(result.verified, true);
   assert.equal(result.observation.revision, 1);
   assert.equal(result.observation.objects[0].position.x, 1);
+});
+
+test("revision advancement alone never verifies the requested physical effect", async () => {
+  const adapter = createPhysicalEnvironmentAdapter({
+    observe: async () => snapshot(0),
+    execute: async () => ({ status: "achieved", observation: snapshot(1, 1) })
+  });
+  const result = await adapter.perform(request());
+  assert.equal(result.status, "unverified");
+  assert.equal(result.verified, false);
+});
+
+test("a domain verifier must affirm the exact before/after outcome", async () => {
+  for (const verifyOutcome of [
+    async () => false,
+    async () => { throw new Error("verification unavailable"); }
+  ]) {
+    const adapter = createPhysicalEnvironmentAdapter({
+      observe: async () => snapshot(0),
+      execute: async () => ({ status: "achieved", observation: snapshot(1, 1) }),
+      verifyOutcome
+    });
+    const result = await adapter.perform(request());
+    assert.equal(result.status, "unverified");
+    assert.equal(result.verified, false);
+  }
 });
 
 test("achievement without a newer observation is downgraded to unverified", async () => {
