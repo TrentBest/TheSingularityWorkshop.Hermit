@@ -57,14 +57,20 @@ export function createHermitIdlePhysicalDispatcher({ environment, createRequest 
     } catch {
       return Object.freeze({ accepted: false, reason: "physical-execution-failed" });
     }
-    if (result?.status !== "achieved" || result.verified !== true ||
-        result.requestId !== request.requestId ||
-        result.observation?.environmentId !== request.environmentId ||
-        result.observation?.revision <= request.expectedRevision) {
+    if (result?.status !== "achieved" || result.verified !== true) {
       return Object.freeze({
         accepted: false,
-        reason: result?.status === "unverified" ? "physical-outcome-unverified" : "physical-outcome-not-achieved"
+        reason: result?.status === "unverified" ||
+          (result?.status === "achieved" && result.verified !== true)
+          ? "physical-outcome-unverified"
+          : "physical-outcome-not-achieved"
       });
+    }
+    if (result.requestId !== request.requestId ||
+        result.observation?.environmentId !== request.environmentId ||
+        !Number.isSafeInteger(result.observation?.revision) ||
+        result.observation.revision <= request.expectedRevision) {
+      return Object.freeze({ accepted: false, reason: "physical-outcome-evidence-mismatch" });
     }
     return Object.freeze({ accepted: true, candidateId: input.candidate.id });
   }
