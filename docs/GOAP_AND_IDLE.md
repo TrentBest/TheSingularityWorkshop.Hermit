@@ -66,3 +66,12 @@ Separate identity and appearance; current task and resumable checkpoints; learne
 ## Failure and interruption
 
 Re-check preconditions immediately before each action. Stop and replan when the world changes. Do not repeat failed actions indefinitely. Respect interruption and collaborator boundaries. Persist safe checkpoints, not partially applied assumptions. If the planner exceeds its budget, return to rest or ask the human rather than expanding without bound.
+
+## Implemented idle admission guard
+
+`src/hermit-idle-policy.js` now provides a deterministic, host-clock-driven admission check for one proposed idle activity. It permits only an explicit low-impact allowlist (look around, inspect, return to rest, sandbox play, watch a machine, bounded exploration or gesture practice) and requires the proposal to be reversible, within host-supplied distance/energy/action/time budgets, non-project-mutating, non-external and not approval-gated.
+
+User speech, a critical interaction, host pause or capability revocation preempts idle before candidate evaluation. Exhausted budgets and unknown action kinds resolve to rest. Inputs are plain data records with accessor and unknown-field rejection. The result identifies an admitted candidate; it does not execute it, prove that an action occurred, or replace host policy. The host must still recheck permissions and conditions at execution time.
+
+Regression coverage lives in `tests/hermit-idle-policy.test.mjs`. This is a reusable safety primitive, not yet wired to a production perception, locomotion, Physics, Gestures or host lifecycle adapter.
+
